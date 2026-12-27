@@ -2787,7 +2787,7 @@ $('checkoutForm')?.addEventListener('submit', async e => {
   statusEl.classList.remove('ok');
 
   try {
-    const res = await fetch(SUPABASE_URL + '/functions/v1/criar-checkout-mp', {
+    const res = await fetch(SUPABASE_URL + '/functions/v1/clever-api', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
