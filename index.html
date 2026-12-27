@@ -375,9 +375,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .result-card .label:hover,.result-card .label:focus-visible{color:var(--gold);text-decoration:underline;outline:none}
 .result-card .value{font:3rem/1.15 var(--serif);color:var(--gold);margin:10px 0;font-variant-numeric:tabular-nums}
 .result-card .method{display:block;margin-top:4px;color:var(--muted);font-size:.72rem;line-height:1.45;font-variant-numeric:tabular-nums;white-space:pre-line}
-.master-badge{display:inline-block;margin:6px 0 2px;padding:3px 9px;border:1px solid rgba(203,183,141,.55);border-radius:999px;color:var(--gold);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
-.master-note{margin:0 0 14px;padding:11px 14px;border-left:2px solid var(--gold);border-radius:8px;background:rgba(203,183,141,.08);color:var(--pale);font-size:.82rem;line-height:1.55}
-.master-note strong{color:var(--gold)}
+.master-badge{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid rgba(203,183,141,.55);border-radius:999px;color:var(--gold);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
 .result-card.master{background:rgba(203,183,141,.07);border-color:rgba(203,183,141,.6)}
 .copy-row{text-align:center;margin-top:22px}
 
@@ -1030,33 +1028,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .mono-kpi.is-master {
   border-color: #8f7e5b;
   background: #efe9dc;
-}
-.mono-master-badge {
-  display: inline-block;
-  margin: 1.5mm auto 1mm;
-  padding: 0.7mm 2.2mm;
-  border: 1px solid #8f7e5b;
-  border-radius: 999px;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 5.8pt;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8f7e5b;
-}
-.mono-master-note {
-  margin: 0 0 4.5mm;
-  padding: 3mm 4mm;
-  border-left: 2px solid #8f7e5b;
-  background: #f5f2ec;
-  border-radius: 4px;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8.2pt;
-  line-height: 1.48;
-  color: #3d4540;
-  text-align: left;
-}
-.mono-master-note strong {
-  color: #8f7e5b;
 }
 
 .mono-kpi-label {
@@ -2209,14 +2180,13 @@ function addCard(label, value, calculation) {
   const formula = document.createElement('div');
   formula.className = 'method';
   formula.textContent = calculation;
-  el.append(a);
+  el.append(a, b, formula);
   if (isMaster) {
     const badge = document.createElement('span');
     badge.className = 'master-badge';
     badge.textContent = 'Número Mestre';
     el.append(badge);
   }
-  el.append(b, formula);
   return el;
 }
 
@@ -2247,21 +2217,7 @@ function renderResultReadings(results) {
 
     const meta = document.createElement('div');
     meta.className = 'reading-number';
-    if (isMaster) {
-      const badge = document.createElement('span');
-      badge.className = 'master-badge';
-      badge.textContent = 'Número Mestre';
-      meta.append(badge);
-    } else {
-      meta.textContent = 'Número ' + value;
-    }
-
-    const masterNote = isMaster ? document.createElement('div') : null;
-    if (masterNote) {
-      masterNote.className = 'master-note';
-      const baseNum = reduceCycle(value);
-      masterNote.innerHTML = '<strong>Sobre o Número Mestre ' + value + ':</strong> na tradição pitagórica, os números mestres (11, 22 e 33) não são reduzidos a um único dígito. Eles amplificam o potencial do seu número-base (' + baseNum + '), trazendo maior sensibilidade, intensidade e responsabilidade no desenvolvimento dessas qualidades.';
-    }
+    meta.textContent = isMaster ? 'Número Mestre' : 'Número ' + value;
 
     const content = i === 0
       ? (resultReadingDB.root[String(value)] || '')
@@ -2290,14 +2246,12 @@ function renderResultReadings(results) {
         const open = full.classList.toggle('visible');
         more.textContent = open ? 'Recolher significado' : 'Ler significado completo';
       });
-      if (masterNote) card.append(title, subtitle, meta, masterNote, excerpt, full, more);
-      else card.append(title, subtitle, meta, excerpt, full, more);
+      card.append(title, subtitle, meta, excerpt, full, more);
     } else {
       const note = document.createElement('p');
       note.className = 'reading-note';
       note.textContent = 'Descrição ainda não preenchida para este resultado.';
-      if (masterNote) card.append(title, subtitle, meta, masterNote, note);
-      else card.append(title, subtitle, meta, note);
+      card.append(title, subtitle, meta, note);
     }
     target.append(card);
   });
@@ -2827,7 +2781,6 @@ function buildOption2ReportMarkup() {
   const readings = [...$('readingCards').querySelectorAll('.reading-card')].map((r, idx) => ({
     title: r.querySelector('h5')?.textContent?.split('·')[0].trim() || '',
     number: cards[idx]?.value || '',
-    master: !!cards[idx]?.master,
     calc: cards[idx]?.calc || '',
     sub: r.querySelector('.reading-subtitle')?.textContent || '',
     bodyHtml: r.querySelector('.reading-full')?.innerHTML || ('<p>' + escapeHtml(r.querySelector('.reading-note')?.textContent || 'Descrição ainda não preenchida para este resultado.') + '</p>')
@@ -2895,7 +2848,6 @@ function buildOption2ReportMarkup() {
       '<div class="mono-kpis">' + cards.map(c =>
         '<div class="mono-kpi' + (c.master ? ' is-master' : '') + '">' +
           '<div class="mono-kpi-label">' + escapeHtml(c.label) + '</div>' +
-          (c.master ? '<div class="mono-master-badge">Número Mestre</div>' : '') +
           '<div class="mono-kpi-val">' + escapeHtml(c.value) + '</div>' +
           '<div class="mono-kpi-calc">' + escapeHtml(c.calc) + '</div>' +
         '</div>'
@@ -2911,27 +2863,21 @@ function buildOption2ReportMarkup() {
     2
   );
 
-  const chapterPages = readings.map((r, i) => {
-    const baseNum = reduceCycle(Number(r.number));
-    const masterNoteHtml = r.master
-      ? '<div class="mono-master-note"><strong>Sobre o Número Mestre ' + escapeHtml(r.number) + ':</strong> na tradição pitagórica, os números mestres (11, 22 e 33) não são reduzidos a um único dígito. Eles amplificam o potencial do seu número-base (' + baseNum + '), trazendo maior sensibilidade, intensidade e responsabilidade no desenvolvimento dessas qualidades.</div>'
-      : '';
-    return wrapPage(
+  const chapterPages = readings.map((r, i) =>
+    wrapPage(
       '<div style="flex:1;display:flex;flex-direction:column;">' +
         '<div class="mono-chapter-top">' +
-          (r.master ? '<div class="mono-master-badge">Número Mestre</div>' : '') +
           '<div class="mono-big-num">' + escapeHtml(r.number) + '</div>' +
           '<h2 class="mono-chapter-title">' + escapeHtml(r.title) + '</h2>' +
           '<div class="mono-diamond-rule"><span></span></div>' +
           '<p class="mono-chapter-sub">' + escapeHtml(r.sub) + '</p>' +
           (r.calc ? '<div class="mono-calc-box">' + escapeHtml(r.calc) + '</div>' : '') +
         '</div>' +
-        masterNoteHtml +
         '<div class="mono-prose">' + r.bodyHtml + '</div>' +
       '</div>',
       3 + i
-    );
-  }).join('');
+    )
+  ).join('');
 
   const page8 = wrapPage(
     '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
@@ -3746,4 +3692,4 @@ ensureDescriptionSlots();
 </script>
 </body>
 </html>
-Exibindo index-v7.html…
+Exibindo index-v6.html…
