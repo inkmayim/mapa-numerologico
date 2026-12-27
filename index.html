@@ -1,3 +1,5 @@
+index-v2.html
+100%
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2724,15 +2726,14 @@ function applyAccessScope() {
   resultsEl.classList.remove('is-sample-mode', 'is-scope-mapa', 'is-scope-ciclos');
   if (isSample) {
     resultsEl.classList.add('is-sample-mode');
-  } else if (scope === 'mapa') {
-    resultsEl.classList.add('is-scope-mapa');
   } else if (scope === 'ciclos') {
     resultsEl.classList.add('is-scope-ciclos');
   }
+  // Quando scope === 'mapa' ou 'combo', tanto a leitura do Mapa quanto os Ciclos ficam liberados.
 
   if ($('sampleLockBox')) $('sampleLockBox').hidden = !isSample;
   if ($('mapaLockedNote')) $('mapaLockedNote').hidden = scope !== 'ciclos';
-  if ($('ciclosLockedNote')) $('ciclosLockedNote').hidden = scope !== 'mapa';
+  if ($('ciclosLockedNote')) $('ciclosLockedNote').hidden = true;
 
   const openReportBtn = $('savePdf');
   const unlockBtn = $('unlockReportBtn');
@@ -2785,6 +2786,9 @@ $('checkoutForm')?.addEventListener('submit', async e => {
   submitBtn.disabled = true;
   statusEl.textContent = 'Gerando link de pagamento no Mercado Pago…';
   statusEl.classList.remove('ok');
+
+  // Salva o e-mail para preencher automaticamente no retorno
+  localStorage.setItem('inkmayim_email_compra', email);
 
   try {
     const res = await fetch(SUPABASE_URL + '/functions/v1/clever-api', {
@@ -3383,55 +3387,38 @@ ensureDescriptionSlots();
 
   if (status !== "approved" || !paymentId) return;
 
-  // Salva o último ID aprovado no navegador (ajuda se o cliente recarregar a página)
   localStorage.setItem("inkmayim_ultimo_payment_id", paymentId);
 
-  // Tenta abrir o modal "Já comprei · Acessar" e preencher o ID automaticamente
   setTimeout(() => {
-    // 1. Procura o botão "Já comprei · Acessar" e clica se o modal ainda não estiver aberto
-    const botoes = Array.from(document.querySelectorAll("button, a"));
-    const btnAcessar = botoes.find((el) =>
-      /j[aá]\s*comprei|acessar/i.test(el.textContent || "")
-    );
-    if (btnAcessar) btnAcessar.click();
+    const dialog = document.getElementById("accessDialog");
+    const campoEmail = document.getElementById("accessEmail");
+    const campoPedido = document.getElementById("accessOrderId");
+    const btnLiberar = document.getElementById("submitAccessBtn");
 
-    // 2. Aguarda um instante para o modal renderizar e preenche o campo de ID do pagamento
-    setTimeout(() => {
-      const inputs = Array.from(document.querySelectorAll("input"));
-      const campoPedido = inputs.find((inp) =>
-        /id|pedido|pagamento|payment/i.test(
-          `${inp.id} ${inp.name} ${inp.placeholder}`
-        )
-      );
-      const campoEmail = inputs.find((inp) =>
-        inp.type === "email" || /e-?mail/i.test(`${inp.id} ${inp.name} ${inp.placeholder}`)
-      );
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
 
-      if (campoPedido) {
-        campoPedido.value = paymentId;
-        campoPedido.dispatchEvent(new Event("input", { bubbles: true }));
-      }
+    if (campoPedido) {
+      campoPedido.value = paymentId;
+      campoPedido.dispatchEvent(new Event("input", { bubbles: true }));
+    }
 
-      // Se você salvar o e-mail no localStorage antes de ir ao checkout, já preenche também
-      const emailSalvo = localStorage.getItem("inkmayim_email_compra");
-      if (campoEmail && emailSalvo && !campoEmail.value) {
-        campoEmail.value = emailSalvo;
-        campoEmail.dispatchEvent(new Event("input", { bubbles: true }));
-      }
+    const emailSalvo = localStorage.getItem("inkmayim_email_compra");
+    if (campoEmail && emailSalvo) {
+      campoEmail.value = emailSalvo;
+      campoEmail.dispatchEvent(new Event("input", { bubbles: true }));
+    }
 
-      // 3. Se ambos os campos estiverem preenchidos, já dispara o clique em "Liberar acesso"
-      if (campoEmail && campoEmail.value && campoPedido && campoPedido.value) {
-        const btnLiberar = Array.from(document.querySelectorAll("button")).find((el) =>
-          /liberar\s*acesso/i.test(el.textContent || "")
-        );
-        if (btnLiberar) btnLiberar.click();
-      }
-    }, 250);
+    // Se ambos os campos estiverem preenchidos, já dispara o envio automático
+    if (campoEmail && campoEmail.value && campoPedido && campoPedido.value && btnLiberar) {
+      btnLiberar.click();
+    }
 
-    // 4. Limpa os parâmetros da URL para manter o endereço limpo
     window.history.replaceState({}, document.title, window.location.pathname);
   }, 300);
 })();
 </script>
 </body>
 </html>
+Exibindo index-v2.html…
