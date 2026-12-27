@@ -3375,5 +3375,63 @@ ensureDescriptionSlots();
   try { if (typeof tryRedeemReportToken === 'function') await tryRedeemReportToken(); } catch (e) { console.error(e); }
 })();
 </script>
+  <script>
+(function tratarRetornoMercadoPago() {
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get("status") || params.get("collection_status");
+  const paymentId = params.get("payment_id") || params.get("collection_id");
+
+  if (status !== "approved" || !paymentId) return;
+
+  // Salva o último ID aprovado no navegador (ajuda se o cliente recarregar a página)
+  localStorage.setItem("inkmayim_ultimo_payment_id", paymentId);
+
+  // Tenta abrir o modal "Já comprei · Acessar" e preencher o ID automaticamente
+  setTimeout(() => {
+    // 1. Procura o botão "Já comprei · Acessar" e clica se o modal ainda não estiver aberto
+    const botoes = Array.from(document.querySelectorAll("button, a"));
+    const btnAcessar = botoes.find((el) =>
+      /j[aá]\s*comprei|acessar/i.test(el.textContent || "")
+    );
+    if (btnAcessar) btnAcessar.click();
+
+    // 2. Aguarda um instante para o modal renderizar e preenche o campo de ID do pagamento
+    setTimeout(() => {
+      const inputs = Array.from(document.querySelectorAll("input"));
+      const campoPedido = inputs.find((inp) =>
+        /id|pedido|pagamento|payment/i.test(
+          `${inp.id} ${inp.name} ${inp.placeholder}`
+        )
+      );
+      const campoEmail = inputs.find((inp) =>
+        inp.type === "email" || /e-?mail/i.test(`${inp.id} ${inp.name} ${inp.placeholder}`)
+      );
+
+      if (campoPedido) {
+        campoPedido.value = paymentId;
+        campoPedido.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      // Se você salvar o e-mail no localStorage antes de ir ao checkout, já preenche também
+      const emailSalvo = localStorage.getItem("inkmayim_email_compra");
+      if (campoEmail && emailSalvo && !campoEmail.value) {
+        campoEmail.value = emailSalvo;
+        campoEmail.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      // 3. Se ambos os campos estiverem preenchidos, já dispara o clique em "Liberar acesso"
+      if (campoEmail && campoEmail.value && campoPedido && campoPedido.value) {
+        const btnLiberar = Array.from(document.querySelectorAll("button")).find((el) =>
+          /liberar\s*acesso/i.test(el.textContent || "")
+        );
+        if (btnLiberar) btnLiberar.click();
+      }
+    }, 250);
+
+    // 4. Limpa os parâmetros da URL para manter o endereço limpo
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }, 300);
+})();
+</script>
 </body>
 </html>
