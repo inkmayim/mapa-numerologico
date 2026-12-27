@@ -1,4 +1,4 @@
-index-v2.html
+index-v3.html
 100%
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -261,7 +261,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .admin-nosave-toggle input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
 .is-locked-section{display:none!important}
 .is-sample-mode .results-balanced-row .personal-cycle:first-child{display:none!important}
-.is-sample-mode .cycle-periods{display:none!important}
+.is-sample-mode .cycle-periods,
+.is-sample-mode .cycle-months-wrap{display:none!important}
 .is-sample-mode .reading-excerpt,
 .is-sample-mode .reading-full,
 .is-sample-mode .reading-more{display:none!important}
@@ -475,6 +476,20 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .cycle-period small{display:block;font-size:.67rem;line-height:1.4;color:var(--muted)}
 .cycle-period .period-formula{display:block;margin:8px 0;font-size:.7rem;line-height:1.4;color:var(--pale)}
 .cycle-period .period-keywords{border-top:1px solid rgba(203,183,141,.18);padding-top:6px}
+
+/* Meses Pessoais do ciclo vigente */
+.cycle-months-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.cycle-months-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cycle-months-head h5{font:400 1.05rem var(--serif);color:var(--pale);margin:0}
+.cycle-months-head span{font-size:.7rem;color:var(--muted)}
+.cycle-months-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cycle-month-pill{border:1px solid var(--line);border-radius:10px;padding:9px 8px;background:rgba(14,20,18,.45);text-align:center}
+.cycle-month-pill.is-active{border-color:var(--gold);background:rgba(203,183,141,.11)}
+.cycle-month-pill small{display:block;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cycle-month-pill b{display:block;font:1.35rem/1.2 var(--serif);color:var(--gold);margin:3px 0}
+.cycle-month-pill span{display:block;font-size:.62rem;color:var(--pale);line-height:1.3}
+@media(max-width:640px){.cycle-months-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 
 /* Passos e Rodapé */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -1387,6 +1402,13 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
             </div>
             <div class="cycle-grid" id="cycleGrid"></div>
             <div class="cycle-periods" id="cyclePeriods"></div>
+            <div class="cycle-months-wrap" id="cycleMonthsWrap">
+              <div class="cycle-months-head">
+                <h5>Meses Pessoais do ciclo</h5>
+                <span>Do último aniversário até o próximo</span>
+              </div>
+              <div class="cycle-months-grid" id="cycleMonthsGrid"></div>
+            </div>
           </section>
         </div>
         <div class="scope-lock-note" id="ciclosLockedNote" hidden>
@@ -1397,7 +1419,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
         <div class="copy-row" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
           <button class="cta" id="savePdf" type="button" hidden disabled>Abrir relatório</button>
-          <button class="cta" id="unlockReportBtn" type="button">Desbloquear relatório completo</button>
           <button class="cta secondary" id="copy" type="button">Copiar resultados</button>
         </div>
       </div>
@@ -2169,9 +2190,7 @@ function renderPersonalCycle(c) {
   };
   const cards = [
     ['Ano Pessoal', c.personalYear, `Ano de referência ${c.referenceYear} (${yearDigitsExpr} = ${c.personalYearRaw} → ${c.personalYear})`, CYCLE_MEANINGS[c.personalYear] || ''],
-    ['Mês Pessoal', c.personalMonth, `Ano pessoal (${c.personalYearRaw}) + mês atual (${c.currentMonthNumber}) = ${c.personalMonthRaw} → ${c.personalMonth}`, CYCLE_MEANINGS[c.personalMonth] || ''],
-    ['Dia Pessoal', c.personalDay, `Mês pessoal (${c.personalMonthRaw}) + dia atual (${c.currentDayNumber}) = ${c.personalDayRaw} → ${c.personalDay}`, CYCLE_MEANINGS[c.personalDay] || ''],
-    ['Idade no início do ciclo', c.age, 'Idade considerada na origem do 1º período (quadrimestre)', 'Base etária do ciclo vigente entre aniversários.']
+    ['Idade no início do ciclo', c.age, 'Idade considerada na origem do 1º período (quadrimestre)', '']
   ];
   for (const [label, value, detail, meaning] of cards) {
     const el = document.createElement('article');
@@ -2238,6 +2257,29 @@ function renderPersonalCycle(c) {
     dates.textContent = dateBR(c.periodStarts[i]) + ' a ' + dateBR(new Date(c.periodEnds[i].getTime() - 86400000));
     el.append(title, obs, value, formula, kw, dates);
     periods.append(el);
+  }
+
+  const monthsGrid = $('cycleMonthsGrid');
+  if (monthsGrid) {
+    monthsGrid.replaceChildren();
+    const MONTH_NAMES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    for (let i = 0; i < 12; i++) {
+      const mDate = new Date(c.start.getFullYear(), c.start.getMonth() + i, 1);
+      const mNum = mDate.getMonth() + 1;
+      const mYear = mDate.getFullYear();
+      const mVal = reduceCycle(c.personalYearRaw + mNum);
+      const isCurrentMonth = (mYear === c.today.getFullYear() && mDate.getMonth() === c.today.getMonth());
+      const pill = document.createElement('div');
+      pill.className = 'cycle-month-pill' + (isCurrentMonth ? ' is-active' : '');
+      const lbl = document.createElement('small');
+      lbl.textContent = MONTH_NAMES[mDate.getMonth()] + '/' + String(mYear).slice(-2) + (isCurrentMonth ? ' · Atual' : '');
+      const val = document.createElement('b');
+      val.textContent = mVal;
+      const kw = document.createElement('span');
+      kw.textContent = (CYCLE_MEANINGS[mVal] || '').split(',')[0];
+      pill.append(lbl, val, kw);
+      monthsGrid.append(pill);
+    }
   }
 }
 
@@ -2490,6 +2532,7 @@ $('clearMapFields').addEventListener('click', () => {
   $('readingCards').replaceChildren();
   $('cycleGrid').replaceChildren();
   $('cyclePeriods').replaceChildren();
+  $('cycleMonthsGrid')?.replaceChildren();
   $('nameFreqList')?.replaceChildren();
   $('nameBalanceGrid').replaceChildren();
   $('cycleDates').textContent = '';
@@ -2736,13 +2779,11 @@ function applyAccessScope() {
   if ($('ciclosLockedNote')) $('ciclosLockedNote').hidden = true;
 
   const openReportBtn = $('savePdf');
-  const unlockBtn = $('unlockReportBtn');
   const buyMapaBtn = $('buyMapaBtn');
   if (openReportBtn) {
     openReportBtn.hidden = isSample;
     openReportBtn.disabled = isSample;
   }
-  if (unlockBtn) unlockBtn.hidden = !isSample;
   if (buyMapaBtn) buyMapaBtn.hidden = !isSample;
 }
 
@@ -2763,7 +2804,6 @@ function openCheckoutDialog() {
 }
 
 $('buyMapaBtn')?.addEventListener('click', openCheckoutDialog);
-$('unlockReportBtn')?.addEventListener('click', openCheckoutDialog);
 $('closeCheckoutDialogBtn')?.addEventListener('click', () => checkoutDialog?.close());
 checkoutDialog?.addEventListener('click', e => {
   if (e.target === checkoutDialog) checkoutDialog.close();
@@ -3421,4 +3461,4 @@ ensureDescriptionSlots();
 </script>
 </body>
 </html>
-Exibindo index-v2.html…
+Exibindo index-v3.html…
