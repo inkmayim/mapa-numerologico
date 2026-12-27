@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1412">
+<title>INKMAYIM | Mapa Numerológico</title>
+<style>
+:root{
+  --night:#0e1412;         /* fundo fosco, mais limpo e menos "verde-lama" */
+  --deep:#141d19;          /* superfícies e modais */
+  --panel:#19231f;         /* destaque sutil */
+  --gold:#cbb78d;          /* ocre/dourado principal, menos gritante */
+  --gold-soft:#8f7e5b;     /* apoio para bordas e labels secundários */
+  --pale:#ece6d9;          /* branco-osso mais confortável para leitura */
+  --muted:#a6aba2;         /* cinza-sálvia suave para textos de apoio */
+  --line:rgba(203,183,141,.22);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--pale);font:16px/1.65 var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:radial-gradient(rgba(236,230,217,.35) .6px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1080px,calc(100% - 38px));margin:auto}
+
+/* Topo e Hero */
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--gold);font-size:.72rem;letter-spacing:.22em;font-weight:700}
+.top span:last-child{color:var(--muted);letter-spacing:.12em;font-weight:500}
+.hero{
+  min-height:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  padding:56px 0 72px;
+  gap:24px;
+  isolation:isolate;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%;aspect-ratio:1;z-index:-1;left:50%;top:44%;transform:translate(-50%,-50%);width:min(68vw,560px);animation:turn 100s linear infinite}
+.hero:after{width:min(53vw,430px);border-style:dashed;animation:turn 140s linear infinite reverse}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.6;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+.mandala{width:min(54vw,290px);height:auto;overflow:visible;filter:drop-shadow(0 0 25px rgba(203,183,141,.14));animation:breathe 7s ease-in-out infinite;margin:0}
+.hero-copy{
+  position:relative;
+  left:auto;right:auto;bottom:auto;
+  padding:0 12px;
+  max-width:680px;
+}
+.eyebrow{font-size:.7rem;letter-spacing:.27em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero-copy .eyebrow{color:var(--pale)}
+.hero h1{font:400 clamp(2.5rem,7vw,5.2rem)/1.06 var(--serif);letter-spacing:-.035em;margin:10px 0 16px}
+.hero p{max-width:570px;margin:0 auto;color:var(--muted);font-size:1rem}
+.gold{color:var(--gold)}
+
+/* Botões */
+.cta{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#121a17;border-radius:999px;padding:12px 23px;margin-top:25px;font-weight:700;transition:.25s;text-decoration:none}
+.cta:hover{background:transparent;color:var(--pale);transform:translateY(-2px)}
+.cta.secondary{background:transparent;color:var(--pale);border-color:var(--line)}
+.cta.secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Seções gerais */
+section{padding:78px 0;border-top:1px solid rgba(203,183,141,.14)}
+.section-head{text-align:center;max-width:690px;margin:0 auto 35px}
+.section-head h2{font:400 clamp(2rem,4vw,3.25rem)/1.15 var(--serif);margin:8px 0 13px}
+.section-head p{color:var(--muted);margin:0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.glass{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:25px}
+.glass h3{font:400 1.45rem var(--serif);margin:0 0 10px;color:var(--pale)}
+.glass p{margin:0;color:var(--muted);font-size:.94rem}
+.quote{margin:35px auto 0;text-align:center;max-width:760px;font:italic 1.25rem/1.55 var(--serif);color:var(--gold)}
+.quote span{display:block;margin-top:8px;font:normal .85rem/1.4 var(--sans);color:var(--muted)}
+
+/* Roda dos números */
+.wheel-area{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:42px;align-items:center}
+.wheel{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,rgba(203,183,141,.07),transparent 63%)}
+.wheel:before,.wheel:after{content:"";position:absolute;inset:9%;border:1px solid var(--line);border-radius:50%;transform:rotate(45deg)}
+.wheel:after{inset:20%;border-style:dashed;transform:rotate(-20deg)}
+.wheel-center{position:absolute;z-index:1;text-align:center;color:var(--muted);font:italic .85rem var(--serif);pointer-events:none}
+.num-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--deep);color:var(--pale);z-index:2;font:1.2rem var(--serif);transition:.25s}
+.num-btn:hover,.num-btn[aria-pressed=true]{background:var(--gold);color:#121a17;border-color:var(--gold);box-shadow:0 0 24px rgba(203,183,141,.26);transform:translate(-50%,-50%) scale(1.12)}
+.num-info{min-height:210px}
+.num-info .big{font:5rem/1 var(--serif);color:var(--gold);margin:0 0 12px}
+.num-info h3{font:400 1.7rem var(--serif);margin:0 0 8px}
+.num-info p{color:var(--muted);margin:0}
+.hint{font-size:.78rem!important;margin-top:15px!important;color:#8e948a!important}
+
+/* Calculadora */
+.calc-shell{max-width:1080px;margin:auto}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:.72rem;letter-spacing:.12em;color:var(--gold);font-weight:700;margin:0 0 8px}
+.field input{text-transform:uppercase;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--night);color:var(--pale);padding:14px 15px;outline:none}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(203,183,141,.1)}
+.field input::placeholder{color:#6f756b}
+.small{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.privacy-inline{margin:12px 0 0;text-align:center;font-size:.72rem;color:var(--muted)}
+.privacy-inline a,.privacy-footer a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.map-save-status{text-align:center;color:var(--gold);font-size:.8rem;min-height:1.4em;margin-top:8px}
+.calc-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.error{color:#f0a39a;text-align:center;margin-top:10px;min-height:1.5em}
+
+/* Diálogos / Modais */
+dialog.screen-report-dialog{
+  width:min(1040px,calc(100% - 28px));
+  max-height:92vh;
+  padding:0;
+  border:1px solid #dfd8c8;
+  border-radius:20px;
+  background:#ffffff;
+  color:#18201c;
+  box-shadow:0 28px 90px rgba(14,20,18,.28);
+  overflow:auto;
+}
+dialog.screen-report-dialog::backdrop{background:rgba(14,20,18,.72);backdrop-filter:blur(5px)}
+.sr-topbar{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 24px;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid #e7e1d4;
+}
+.sr-brand{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8c754b;font-weight:700}
+.sr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sr-btn{
+  border:1px solid #d5ccb8;background:#ffffff;color:#18201c;
+  border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:600;
+  transition:.2s;
+}
+.sr-btn:hover{border-color:#9a8254;color:#7a6338}
+.sr-btn.primary{background:#18201c;border-color:#18201c;color:#f5f2ec}
+.sr-btn.primary:hover{background:#8c754b;border-color:#8c754b;color:#ffffff}
+.sr-body{padding:40px clamp(20px,5vw,56px) 56px;background:#ffffff}
+.sr-hero{text-align:center;max-width:680px;margin:0 auto 38px}
+.sr-emblem{width:112px;height:112px;margin:0 auto 18px;display:block}
+.sr-kicker{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#9a8254;font-weight:700}
+.sr-title{font:400 clamp(2rem,4vw,3rem)/1.12 Georgia,'Times New Roman',serif;color:#18201c;margin:8px 0 8px}
+.sr-subtitle{color:#5e6661;font-size:.95rem;margin:0}
+.sr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.sr-kpi{
+  background:#f5f2ec;border:1px solid #e6dfd1;border-radius:14px;
+  padding:18px 12px;text-align:center;
+}
+.sr-kpi.is-master{border-color:#9a8254;background:#f3eee3}
+.sr-kpi-label{font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:#5e6661}
+.sr-kpi-val{font:400 2.3rem/1.15 Georgia,'Times New Roman',serif;color:#8c754b;margin:8px 0 4px}
+.sr-kpi-calc{font-size:.7rem;color:#6e7570}
+.sr-section-head{margin:34px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sr-section-head h3{font:400 1.45rem Georgia,'Times New Roman',serif;color:#18201c;margin:0}
+.sr-section-head span{font-size:.78rem;color:#6e7570}
+.sr-letters{display:flex;flex-wrap:wrap;gap:10px 14px;padding:18px;border:1px solid #e8e2d5;border-radius:14px;background:#faf8f4}
+.sr-word{display:flex;gap:4px;flex-wrap:wrap}
+.sr-tile{width:34px;min-height:48px;border:1px solid #dfd8c8;border-radius:8px;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sr-tile.is-vowel{border-color:#9a8254;background:#f5f2ec}
+.sr-tile b{font:1rem/1.2 Georgia,'Times New Roman',serif;color:#18201c}
+.sr-tile span{font-size:.65rem;color:#8c754b}
+.sr-drawers{display:flex;flex-direction:column;gap:10px}
+.sr-drawer{
+  border:1px solid #ece6da;border-left:3px solid #9a8254;border-radius:12px;
+  background:#f5f2ec;overflow:hidden;
+}
+.sr-drawer-summary{
+  list-style:none;cursor:pointer;padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.sr-drawer-summary::-webkit-details-marker{display:none}
+.sr-drawer-title{font:400 1.18rem Georgia,'Times New Roman',serif;color:#18201c}
+.sr-drawer-sub{font-size:.82rem;color:#5e6661;margin-top:2px}
+.sr-drawer-badge{font-size:.72rem;color:#8c754b;font-weight:600;white-space:nowrap}
+.sr-drawer-content{padding:0 20px 18px;color:#2c3530;font-size:.92rem;line-height:1.72;border-top:1px solid rgba(154,130,84,.18)}
+.sr-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.sr-pill{
+  padding:14px 16px;border-radius:14px;background:#f5f2ec;border:1px solid #e6dfd1;
+}
+.sr-pill.is-active{border-color:#9a8254;background:#efe9dc}
+.sr-pill small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#6e7570}
+.sr-pill b{display:block;font:400 1.7rem/1.2 Georgia,'Times New Roman',serif;color:#8c754b;margin:4px 0}
+.sr-pill span{display:block;font-size:.76rem;color:#3d4540;line-height:1.45}
+@media(max-width:820px){.sr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+dialog.privacy-dialog,dialog.confirm-dialog,dialog.meaning-modal,dialog.description-preview-dialog{
+  border:1px solid var(--gold-soft);
+  border-radius:18px;
+  background:var(--deep);
+  color:var(--pale);
+  box-shadow:0 24px 90px #000b;
+}
+dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
+.privacy-dialog{max-width:560px;width:calc(100% - 32px);padding:26px;line-height:1.6}
+.privacy-dialog h2{font:400 1.6rem var(--serif);color:var(--gold);margin-top:0}
+.privacy-dialog p{font-size:.88rem;color:var(--muted)}
+.privacy-dialog button{margin-top:12px}
+
+.confirm-dialog{width:min(480px,calc(100% - 32px));padding:26px}
+.confirm-dialog h2{font:400 1.65rem/1.2 var(--serif);color:var(--gold);margin:0 0 8px}
+.confirm-dialog .confirm-intro{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.confirm-data{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);margin:0 0 14px}
+.confirm-data dt{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.confirm-data dt:first-child{margin-top:0}
+.confirm-data dd{margin:3px 0 0;overflow-wrap:anywhere}
+.confirm-privacy-note{font-size:.75rem;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.confirm-privacy-note a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.confirm-actions .cta{margin-top:0}
+
+dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
+.meaning-modal h2{font:400 1.65rem/1.2 var(--serif);color:var(--gold);margin:0 38px 8px 0}
+.meaning-modal .meaning-subtitle{color:var(--pale);font:italic 1.05rem var(--serif);margin:0 0 18px}
+.meaning-modal p{color:var(--muted);margin:0 0 18px}
+.meaning-modal .meaning-calc{border-top:1px solid var(--line);padding-top:15px;font-size:.9rem}
+.meaning-modal .meaning-calc strong{color:var(--gold)}
+.meaning-modal .modal-close{position:absolute;right:14px;top:12px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--pale);width:36px;height:36px;font-size:1.2rem}
+.meaning-modal .modal-close:hover{border-color:var(--gold);color:var(--gold)}
+
+.description-preview-dialog{width:min(900px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:0}
+.description-preview-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--deep)}
+.description-preview-head h3{font:400 1.3rem var(--serif);color:var(--gold);margin:0}
+.description-preview-close{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--pale);font-size:1.25rem}
+.description-preview-close:hover{border-color:var(--gold);color:var(--gold)}
+.description-preview-content{padding:22px;line-height:1.8;overflow-wrap:anywhere}
+.description-preview-content h1,.description-preview-content h2,.description-preview-content h3{font-family:var(--serif);font-weight:400;line-height:1.3;margin:1.2em 0 .5em}
+.description-preview-content h1{font-size:1.65rem}
+.description-preview-content h2{font-size:1.35rem;color:var(--gold)}
+.description-preview-content h3{font-size:1.12rem}
+.description-preview-content p{margin:.65em 0}
+.description-preview-content ul,.description-preview-content ol{padding-left:1.5rem}
+.description-preview-content strong{color:var(--pale);font-weight:750}
+.description-preview-content blockquote{margin:1em 0;padding-left:1em;border-left:2px solid var(--gold);color:var(--muted)}
+.description-preview-content code{background:rgba(255,255,255,.07);padding:.1em .3em;border-radius:4px}
+
+
+.sample-lock-box{
+  margin:22px 0 6px;
+  padding:24px 20px;
+  border:1px solid rgba(203,183,141,.38);
+  border-radius:16px;
+  background:rgba(203,183,141,.06);
+  text-align:center;
+}
+.sample-lock-box h4{font:400 1.35rem var(--serif);color:var(--gold);margin:0 0 8px}
+.sample-lock-box p{color:var(--muted);font-size:.88rem;max-width:600px;margin:0 auto 16px}
+.sample-lock-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.sample-lock-actions .cta{margin-top:0}
+.admin-nosave-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:12px;
+  font-size:.78rem;
+  color:var(--gold);
+  cursor:pointer;
+}
+.admin-nosave-toggle.show{display:flex}
+.admin-nosave-toggle input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
+.is-locked-section{display:none!important}
+.is-sample-mode .results-balanced-row .personal-cycle:first-child{display:none!important}
+.is-sample-mode .cycle-periods{display:none!important}
+.is-sample-mode .reading-excerpt,
+.is-sample-mode .reading-full,
+.is-sample-mode .reading-more{display:none!important}
+.is-sample-mode .reading-card .reading-number::after{
+  content:" · Descrição e análise completa disponíveis no Mapa Completo";
+  color:var(--gold);
+  text-transform:none;
+  letter-spacing:0;
+  font-size:.78rem;
+}
+.is-sample-mode #savePdf{display:none!important}
+.is-sample-mode #cycleGrid .cycle-card:not(:first-child){display:none!important}
+.is-sample-mode #cycleGrid .cycle-card:first-child .cycle-detail{display:none!important}
+.sr-btn.pdf-btn{background:#8c754b;border-color:#8c754b;color:#ffffff}
+.sr-btn.pdf-btn:hover{background:#735f3a;border-color:#735f3a}
+@media print{
+  body.printing-report > .wrap{display:none!important}
+  body.printing-report dialog.screen-report-dialog[open]{
+    display:block!important;
+    position:static!important;
+    width:100%!important;
+    max-width:100%!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    border:none!important;
+    border-radius:0!important;
+    background:#ffffff!important;
+    color:#18201c!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+  body.printing-report .sr-topbar{display:none!important}
+  body.printing-report .sr-body{padding:0!important;background:#ffffff!important}
+  body.printing-report .sr-drawer{break-inside:avoid;page-break-inside:avoid}
+}
+
+
+.access-dialog{
+  width:min(460px,calc(100% - 32px));
+  padding:26px;
+  border:1px solid var(--gold-soft);
+  border-radius:18px;
+  background:var(--deep);
+  color:var(--pale);
+  box-shadow:0 24px 90px #000b;
+}
+.access-dialog h2{font:400 1.65rem/1.2 var(--serif);color:var(--gold);margin:0 0 8px}
+.access-dialog p{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.access-fields{display:flex;flex-direction:column;gap:12px}
+.access-field label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.access-field input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--night);color:var(--pale);padding:12px 14px;outline:none}
+.access-field input:focus{border-color:var(--gold)}
+.access-status{min-height:1.4em;font-size:.8rem;color:#f0a39a;margin-top:10px}
+.access-status.ok{color:var(--gold)}
+.access-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.access-actions .cta{margin-top:0}
+.scope-lock-note{
+  border:1px dashed rgba(203,183,141,.35);
+  border-radius:16px;
+  padding:22px 20px;
+  text-align:center;
+  background:rgba(203,183,141,.04);
+  margin:16px 0;
+}
+.scope-lock-note h5{font:400 1.25rem var(--serif);color:var(--gold);margin:0 0 6px}
+.scope-lock-note p{color:var(--muted);font-size:.86rem;margin:0 0 14px}
+.scope-lock-note .cta{margin-top:0}
+.is-scope-mapa #personalCycle{display:none!important}
+.is-scope-ciclos #readingSection,
+.is-scope-ciclos #nameBalanceSection{display:none!important}
+.is-sample-mode #nameBalanceSection{display:none!important}
+
+/* Resultados em 3 faixas equilibradas */
+.results{margin-top:35px;display:none}
+.results.show{display:block;animation:appear .55s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-title{text-align:center;font:400 1.8rem var(--serif);margin:0 0 6px}
+.result-name{text-align:center;color:var(--muted);margin:0 0 22px}
+
+.letter-map{margin:0 0 18px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.letter-map-title{text-align:center;color:var(--pale);font:400 1.12rem var(--serif);margin:0 0 5px}
+.letter-map-note{text-align:center;color:var(--muted);font-size:.76rem;margin:0 0 15px}
+.letter-words{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:9px 14px}
+.letter-word{display:flex;flex-wrap:wrap;gap:5px}
+.letter-unit{width:37px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:rgba(203,183,141,.035)}
+.letter-unit.is-vowel{border-color:var(--gold);background:rgba(203,183,141,.11)}
+.letter-unit b{font:1.1rem/1.25 var(--serif);color:var(--pale)}
+.letter-unit span{font-size:.68rem;line-height:1.2;color:var(--gold)}
+
+/* Faixa 1: 5 números principais alinhados em 5 colunas iguais no desktop */
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+.result-card{
+  grid-column:auto;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:15px;
+  padding:20px 12px;
+  text-align:center;
+  min-height:158px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  transition:border-color .2s,background .2s;
+}
+.result-card .label{color:var(--muted);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.result-card .label:hover,.result-card .label:focus-visible{color:var(--gold);text-decoration:underline;outline:none}
+.result-card .value{font:3rem/1.15 var(--serif);color:var(--gold);margin:10px 0;font-variant-numeric:tabular-nums}
+.result-card .method{display:block;margin-top:4px;color:var(--muted);font-size:.72rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.master-badge{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid rgba(203,183,141,.55);border-radius:999px;color:var(--gold);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
+.result-card.master{background:rgba(203,183,141,.07);border-color:rgba(203,183,141,.6)}
+.copy-row{text-align:center;margin-top:22px}
+
+/* Faixa 2: Balanço e Tempo (mesma altura lado a lado) */
+.results-balanced-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:stretch;
+  margin-top:20px;
+}
+.results-balanced-row .personal-cycle{
+  margin:0;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.results-balanced-row .cycle-periods{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-top:14px;
+}
+
+/* Régua de frequência 1 a 9 (Equilíbrio do Nome) */
+.freq-list{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px}
+.freq-row{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:10px;font-size:.76rem}
+.freq-num{font-family:var(--serif);color:var(--gold);text-align:center}
+.freq-num.absent{color:var(--muted);opacity:.5}
+.freq-track{height:10px;display:flex;align-items:center;gap:5px}
+.freq-track.absent-line::before{content:"";width:100%;border-bottom:1px dashed rgba(166,171,162,.32)}
+.freq-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.85}
+.freq-dot.excess{box-shadow:0 0 8px rgba(203,183,141,.65);opacity:1}
+.freq-tag{font-size:.64rem;color:var(--muted);min-width:86px;text-align:right}
+.freq-tag.excess{color:var(--gold)}
+
+/* Faixa 3: Leituras (largura editorial confortável) */
+.reading-section{max-width:820px;margin:40px auto 0}
+.reading-head{text-align:center;margin:0 0 18px}
+.reading-head .eyebrow{color:var(--gold);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.reading-head h4{font:400 1.55rem var(--serif);margin:5px 0;color:var(--pale)}
+.reading-head p{color:var(--muted);font-size:.82rem;margin:0}
+.reading-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:24px 22px;margin-top:14px}
+.reading-card + .reading-card{margin-top:12px}
+.reading-card.master-reading{border-color:rgba(203,183,141,.55);background:rgba(203,183,141,.06)}
+.reading-card h5{font:400 1.3rem var(--serif);color:var(--gold);margin:0 0 4px}
+.reading-card .reading-subtitle{font:italic 1rem var(--serif);color:var(--pale);margin:0 0 16px}
+.reading-card .reading-number{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.reading-card .reading-note{color:var(--muted);font-size:.82rem;line-height:1.6;margin:0}
+.reading-excerpt{color:var(--pale);font-size:.92rem;line-height:1.65;margin:0}
+.reading-full{display:none;color:var(--muted);font-size:.9rem;line-height:1.75;margin:14px 0 0}
+.reading-full.visible{display:block}
+.reading-full h1,.reading-full h2,.reading-full h3{font-family:var(--serif);font-weight:400;color:var(--pale);margin:1.1em 0 .4em;line-height:1.3}
+.reading-full h1{font-size:1.35rem}
+.reading-full h2{font-size:1.18rem;color:var(--gold)}
+.reading-full h3{font-size:1.05rem}
+.reading-full p{margin:.55em 0}
+.reading-full ul,.reading-full ol{padding-left:1.4rem;margin:.5em 0}
+.reading-full strong{color:var(--pale);font-weight:600}
+.reading-full blockquote{margin:.8em 0;padding-left:.9em;border-left:2px solid var(--gold);color:var(--muted)}
+.reading-more{margin-top:13px;border:0;background:transparent;color:var(--gold);font:600 .74rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:0;cursor:pointer}
+.reading-more:hover{text-decoration:underline}
+
+/* Ciclos pessoais */
+.personal-cycle{margin:30px 0 8px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.personal-cycle-head{text-align:center;margin-bottom:18px}
+.personal-cycle-head .eyebrow{color:var(--gold);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.personal-cycle-head h4{font:400 1.45rem var(--serif);color:var(--pale);margin:5px 0}
+.personal-cycle-head p{font-size:.8rem;color:var(--muted);margin:0}
+.cycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cycle-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:rgba(14,20,18,.45)}
+.cycle-card .cycle-label{font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cycle-card .cycle-value{font:2rem/1.2 var(--serif);color:var(--gold);margin:6px 0}
+.cycle-card .cycle-detail{font-size:.74rem;line-height:1.5;color:var(--muted)}
+.cycle-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cycle-period{border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;background:rgba(14,20,18,.45)}
+.cycle-period.is-active{
+  border-color:var(--gold);
+  background:rgba(203,183,141,.09);
+  box-shadow:0 0 18px rgba(203,183,141,.1);
+}
+.period-active-badge{
+  display:inline-block;
+  margin-left:6px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--gold);
+  color:#121a17;
+  font-size:.55rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  vertical-align:middle;
+}
+.cycle-period strong{display:block;font-size:.65rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cycle-period b{display:block;font:2rem var(--serif);color:var(--gold);margin:5px 0}
+.cycle-period small{display:block;font-size:.67rem;line-height:1.4;color:var(--muted)}
+.cycle-period .period-formula{display:block;margin:8px 0;font-size:.7rem;line-height:1.4;color:var(--pale)}
+.cycle-period .period-keywords{border-top:1px solid rgba(203,183,141,.18);padding-top:6px}
+
+/* Passos e Rodapé */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{position:relative;padding:22px 20px;border-top:1px solid var(--line)}
+.step h3{font:400 1.2rem var(--serif);margin:0 0 7px}
+.step p{font-size:.84rem;color:var(--muted);margin:0}
+.footer{text-align:center;padding:35px 0 48px;color:#858b81;font-size:.75rem}
+.footer .sig{color:var(--gold);letter-spacing:.2em;font-weight:700;margin-bottom:6px}
+.admin-link{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:28px;height:28px;padding:0 12px;margin-top:14px;border:1px solid rgba(203,183,141,.32);border-radius:999px;color:var(--gold);text-decoration:none;opacity:.72;transition:.2s;font-size:.65rem;letter-spacing:.12em}
+.admin-link:hover,.admin-link:focus-visible{opacity:1;border-color:var(--gold);transform:translateY(-1px);outline:none}
+
+/* Painel Administrativo */
+.footer-login-area{max-width:780px;margin:0 auto}
+.footer-login-area .auth-panel,
+.footer-login-area .description-editor,
+.footer-login-area #savedMaps{display:none}
+.footer-login-area.login-open:not(.admin-unlocked) .auth-panel{display:block;animation:appear .3s ease}
+.footer-login-area.admin-unlocked .description-editor:not([hidden]){display:block}
+.footer-login-area.admin-unlocked #savedMaps:not([hidden]){display:block}
+.footer-login-area + .sig{margin-top:14px}
+
+.auth-panel{margin:0 auto 22px;max-width:780px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--deep);text-align:left}
+.auth-panel h4{font:400 1.45rem var(--serif);color:var(--gold);margin:0 0 6px}
+.auth-panel p{color:var(--muted);font-size:.82rem;margin:0 0 16px}
+.auth-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.auth-field{display:flex;flex-direction:column;gap:7px}
+.auth-field label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.auth-field input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--night);color:var(--pale);padding:11px}
+.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.auth-status{font-size:.78rem;color:var(--muted);margin-top:10px;min-height:1.3em}
+
+.admin-section-switcher{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:12px;margin:18px 0 24px}
+.admin-section-switcher[hidden]{display:none}
+.admin-section-button{min-height:48px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--gold);transition:background .18s ease,border-color .18s ease,color .18s ease}
+.admin-section-button:hover{border-color:var(--gold);background:rgba(203,183,141,.08)}
+.admin-section-button.active{background:var(--gold);border-color:var(--gold);color:#121a17;font-weight:600}
+.auth-user-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:nowrap;margin:0;min-width:0}
+.auth-user-row .auth-user{margin:0;text-align:right;white-space:nowrap;font-size:.82rem;color:var(--gold)}
+.auth-user-row #loginButton{margin:0;padding:9px 18px;min-height:42px;flex:0 0 auto}
+
+/* Editor de Descrições */
+.description-editor{margin:0 auto 24px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--deep);text-align:left}
+.number-tabs-wrap{margin:0 0 24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.tabs-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:15px}
+.tabs-heading strong{font:400 1.25rem var(--serif);color:var(--pale)}
+.tabs-heading span{font-size:.82rem;color:var(--muted)}
+.number-tabs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.number-tab{min-width:46px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--pale);font:1.1rem var(--serif);transition:.2s}
+.number-tab:hover,.number-tab.active{background:var(--gold);border-color:var(--gold);color:#121a17}
+.number-tab.master{border-style:double;border-width:2px}
+.position-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.position-tab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.015);color:var(--pale)}
+.position-tab span{font-size:.9rem}
+.position-tab small{font-size:.7rem;color:var(--muted);text-align:right}
+.position-tab.active{border-color:var(--gold);background:rgba(203,183,141,.09)}
+.position-tab.active small{color:var(--gold)}
+.tab-summary{font-size:.76rem;color:var(--muted);margin-top:14px;text-align:right}
+
+.editor-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.editor-field{display:flex;flex-direction:column;gap:7px}
+.editor-field.full{grid-column:1/-1}
+.editor-field label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.editor-field select,.editor-field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--night);color:var(--pale);padding:11px;font:inherit}
+.editor-field textarea{min-height:180px;resize:vertical;line-height:1.6}
+.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.editor-status{font-size:.78rem;color:var(--muted);margin-top:10px;min-height:1.2em}
+.editor-help{font-size:.75rem;color:#8f9186;margin-top:12px}
+
+/* Arquivo de Mapas */
+.saved-maps{margin-top:0;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--deep);text-align:left}
+.saved-maps h4{font:400 1.45rem var(--serif);color:var(--gold);margin:0 0 6px}
+.saved-maps>p{color:var(--muted);font-size:.82rem;margin:0 0 18px}
+.maps-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.maps-tools input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;background:var(--night);color:var(--pale);padding:11px}
+.maps-tools .cta{margin-top:0}
+.maps-status{color:var(--muted);font-size:.8rem;margin:10px 0}
+.saved-map-card{border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px;background:var(--panel)}
+.saved-map-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.saved-map-top strong{color:var(--pale);font-weight:600}
+.saved-map-top time{font-size:.72rem;color:var(--muted)}
+.saved-map-meta{font-size:.78rem;color:var(--muted);margin-top:4px}
+.saved-map-results{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:12px 10px;margin-top:16px;width:100%}
+.saved-map-result{min-width:0;text-align:center;display:grid;grid-template-rows:2.5em 56px;align-items:stretch;gap:6px}
+.saved-map-result span{display:flex;align-items:center;justify-content:center;font-size:.62rem;line-height:1.3;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;overflow-wrap:anywhere}
+.saved-map-result b{display:grid;place-items:center;width:100%;height:56px;border:1px solid var(--line);border-radius:9px;background:rgba(14,20,18,.5);font:1.6rem var(--serif);color:var(--gold)}
+.maps-pagination-note{font-size:.75rem;color:var(--muted);margin-top:14px}
+.load-more-maps{display:flex;margin:18px auto 0}
+.saved-map-history{margin-top:12px;padding:10px 12px;border:1px solid rgba(203,183,141,.16);border-radius:10px;background:rgba(14,20,18,.35)}
+.saved-map-history-title{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.saved-map-dates{display:flex;flex-wrap:wrap;gap:6px}
+.saved-map-date-pill{font-size:.7rem;color:var(--muted);padding:3px 9px;border:1px solid rgba(203,183,141,.22);border-radius:999px;background:rgba(255,255,255,.02)}
+.saved-map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(203,183,141,.14)}
+.saved-map-actions .cta{margin-top:0;padding:7px 14px;font-size:.74rem}
+.saved-map-actions .danger-btn{border-color:rgba(240,163,154,.45);color:#f0a39a}
+.saved-map-actions .danger-btn:hover{background:rgba(240,163,154,.12);border-color:#f0a39a;color:#ffd2cc}
+
+/* Animação de entrada */
+.reveal{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsivo */
+@media(max-width:960px){
+  .results-balanced-row{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .admin-section-switcher{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .auth-user-row{grid-column:1/-1;justify-content:center;flex-wrap:wrap;margin-top:2px}
+  .auth-user-row .auth-user{text-align:center;white-space:normal}
+  .saved-map-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .hero{padding:40px 0 56px}
+  .hero:before{width:88vw}
+  .hero:after{width:68vw}
+  .mandala{width:min(68vw,270px)}
+  section{padding:58px 0}
+  .intro-grid,.wheel-area{grid-template-columns:1fr}
+  .wheel-area{gap:25px}
+  .wheel{width:min(85vw,370px);margin:auto}
+  .num-info{text-align:center;min-height:0}
+  .steps{grid-template-columns:1fr;gap:8px}
+  .fields{grid-template-columns:1fr}
+  .top{font-size:.62rem}
+  .glass{padding:20px}
+}
+@media(max-width:640px){
+  .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results-balanced-row .cycle-periods{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  dialog.meaning-modal{padding:24px 20px}
+  .reading-card{padding:20px 17px}
+  .description-preview-head{padding:14px 16px}
+  .description-preview-content{padding:17px}
+  .editor-fields,.auth-fields,.position-tabs{grid-template-columns:1fr}
+  .editor-field.full{grid-column:auto}
+  .number-tabs-wrap{padding:14px}
+  .position-tab{padding:12px}
+  .saved-maps{padding:18px}
+  .saved-map-top{display:block}
+  .saved-map-top time{display:block;margin-top:4px}
+  .saved-map-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .saved-map-result{grid-template-rows:minmax(2.5em,auto) 50px}
+  .saved-map-result b{height:50px}
+  .personal-cycle{padding:17px 13px}
+  .cycle-periods{grid-template-columns:1fr}
+  .cycle-period{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left}
+  .cycle-period b{grid-column:2;grid-row:1/3;margin:0}
+  .cycle-period small{grid-column:1}
+}
+@media(max-width:480px){
+  .confirm-dialog{padding:22px 18px}
+  .confirm-actions{justify-content:stretch}
+  .confirm-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* Exportação / Impressão em PDF bem estruturada */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 16mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1c1e1d !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+  }
+  body:before,
+  .top,
+  .hero,
+  #origem,
+  #pitagoras,
+  #roda,
+  .fields,
+  .calc-actions,
+  .privacy-inline,
+  .error,
+  .map-save-status,
+  .copy-row,
+  .reading-more,
+  section.reveal:not(#calculadora),
+  .footer,
+  dialog:not(.screen-report-dialog),
+  body:not(.printing-report) dialog.screen-report-dialog {
+    display: none !important;
+  }
+  #calculadora {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #calculadora .section-head {
+    display: none !important;
+  }
+  .calc-shell,
+  .calc-shell.glass {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .results,
+  .results.show {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+  .result-title {
+    color: #141a17 !important;
+    font-size: 20pt !important;
+    margin-bottom: 4px !important;
+  }
+  .result-name {
+    color: #4a4f4b !important;
+    font-size: 11pt !important;
+    margin-bottom: 18px !important;
+    border-bottom: 1px solid #cbb78d;
+    padding-bottom: 10px;
+  }
+  .letter-map,
+  .result-card,
+  .personal-cycle,
+  .cycle-card,
+  .cycle-period,
+  .reading-card {
+    background: #ffffff !important;
+    border: 1px solid #d5ccb8 !important;
+    color: #1c1e1d !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .letter-unit {
+    border-color: #d5ccb8 !important;
+    background: #f9f7f2 !important;
+  }
+  .letter-unit.is-vowel {
+    border-color: #8f7e5b !important;
+    background: #efe9dc !important;
+  }
+  .letter-unit b,
+  .reading-excerpt,
+  .reading-full,
+  .cycle-detail,
+  .result-card .label,
+  .result-card .method,
+  .reading-card h5,
+  .reading-card .reading-subtitle,
+  .personal-cycle-head h4,
+  .reading-head h4 {
+    color: #1c1e1d !important;
+  }
+  .result-card .value,
+  .cycle-card .cycle-value,
+  .cycle-period b,
+  .letter-unit span,
+  .reading-head .eyebrow,
+  .personal-cycle-head .eyebrow {
+    color: #7c673d !important;
+  }
+  .result-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .results-balanced-row {
+    display: block !important;
+    margin-top: 16px !important;
+  }
+  .results-balanced-row .personal-cycle {
+    margin-top: 14px !important;
+  }
+  .reading-section {
+    max-width: 100% !important;
+    margin-top: 20px !important;
+  }
+  .reading-full {
+    display: block !important;
+    color: #2c302d !important;
+  }
+  .reading-excerpt {
+    display: none !important;
+  }
+  .freq-dot {
+    background: #8f7e5b !important;
+  }
+  .period-active-badge {
+    background: #8f7e5b !important;
+    color: #ffffff !important;
+  }
+}
+
+
+/* ===== MONOGRAFIA SOFISTICADA (RELATÓRIO & PDF A4) ===== */
+.mono-report {
+  background: #ffffff;
+  color: #18201c;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.mono-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  padding: 14mm;
+  background: #ffffff;
+  box-sizing: border-box;
+  box-shadow: 0 12px 34px rgba(14, 20, 18, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.mono-frame {
+  flex: 1;
+  border: 1px solid #8f7e5b;
+  outline: 1px solid #8f7e5b;
+  outline-offset: -4px;
+  padding: 14mm 16mm 12mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.mono-header {
+  text-align: center;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8pt;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8f7e5b;
+  margin-bottom: 10mm;
+}
+
+.mono-footer {
+  text-align: center;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8f7e5b;
+  margin-top: 10mm;
+  padding-top: 4mm;
+  border-top: 1px solid rgba(143, 126, 91, 0.22);
+}
+
+.mono-cover-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mono-cover-emblem {
+  width: 58mm;
+  height: 58mm;
+  margin-bottom: 10mm;
+}
+
+.mono-cover-kicker {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8.5pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8f7e5b;
+  margin-bottom: 4mm;
+}
+
+.mono-cover-name {
+  font: 400 24pt/1.25 Georgia, 'Times New Roman', serif;
+  color: #18201c;
+  margin: 0 0 3mm;
+  max-width: 145mm;
+}
+
+.mono-cover-birth {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 10.5pt;
+  color: #5e6661;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.mono-cover-rule {
+  width: 34mm;
+  height: 1px;
+  background: #8f7e5b;
+  margin: 9mm auto;
+}
+
+.mono-cover-note {
+  font: italic 10.5pt/1.55 Georgia, 'Times New Roman', serif;
+  color: #5e6661;
+  max-width: 120mm;
+  margin: 0;
+}
+
+.mono-chapter-top {
+  text-align: center;
+  margin-bottom: 8mm;
+}
+
+.mono-big-num {
+  font: 400 56pt/1 Georgia, 'Times New Roman', serif;
+  color: #8f7e5b;
+  margin: 0 0 3mm;
+}
+
+.mono-chapter-title {
+  font: 400 20pt/1.2 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #18201c;
+  margin: 0 0 4mm;
+}
+
+.mono-diamond-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 5mm;
+  width: 60mm;
+}
+.mono-diamond-rule::before,
+.mono-diamond-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(143, 126, 91, 0.55);
+}
+.mono-diamond-rule span {
+  width: 6px;
+  height: 6px;
+  border: 1px solid #8f7e5b;
+  transform: rotate(45deg);
+}
+
+.mono-chapter-sub {
+  font: italic 11.5pt/1.5 Georgia, 'Times New Roman', serif;
+  color: #3d4540;
+  max-width: 135mm;
+  margin: 0 auto 4mm;
+}
+
+.mono-calc-box {
+  display: inline-block;
+  padding: 2mm 4.5mm;
+  background: #f5f2ec;
+  border: 1px solid #e4dccb;
+  border-radius: 6px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8.5pt;
+  color: #5e6661;
+  margin-top: 2mm;
+}
+
+.mono-prose {
+  flex: 1;
+  font: 400 10.2pt/1.72 Georgia, 'Times New Roman', serif;
+  color: #262e29;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.mono-prose p {
+  margin: 0 0 3.8mm;
+}
+
+.mono-prose h1, .mono-prose h2, .mono-prose h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #8f7e5b;
+  margin: 4mm 0 2mm;
+}
+
+.mono-prose ul, .mono-prose ol {
+  padding-left: 5mm;
+  margin: 0 0 3.8mm;
+}
+
+.mono-prose blockquote {
+  margin: 3.5mm 0;
+  padding-left: 4mm;
+  border-left: 2px solid #8f7e5b;
+  color: #4f5752;
+  font-style: italic;
+}
+
+.mono-prose > p:first-of-type::first-letter {
+  font-size: 2.6em;
+  line-height: 0.9;
+  float: left;
+  padding-right: 6px;
+  padding-top: 2px;
+  color: #8f7e5b;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.mono-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4mm;
+  margin-bottom: 8mm;
+}
+
+.mono-kpi {
+  background: #f5f2ec;
+  border: 1px solid #e4dccb;
+  border-radius: 6px;
+  padding: 5mm 2.5mm;
+  text-align: center;
+}
+
+.mono-kpi.is-master {
+  border-color: #8f7e5b;
+  background: #efe9dc;
+}
+
+.mono-kpi-label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 6.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5e6661;
+  min-height: 2.6em;
+}
+
+.mono-kpi-val {
+  font: 400 26pt/1.15 Georgia, 'Times New Roman', serif;
+  color: #8f7e5b;
+  margin: 2mm 0;
+}
+
+.mono-kpi-calc {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 6.5pt;
+  color: #6e7570;
+  line-height: 1.35;
+}
+
+.mono-letters-box {
+  padding: 5mm;
+  background: #faf8f4;
+  border: 1px solid #e4dccb;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3mm 5mm;
+}
+
+.mono-word {
+  display: flex;
+  gap: 1.5mm;
+}
+
+.mono-tile {
+  width: 7.5mm;
+  min-height: 11mm;
+  border: 1px solid #dfd8c8;
+  background: #ffffff;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mono-tile.is-vowel {
+  border-color: #8f7e5b;
+  background: #f5f2ec;
+}
+
+.mono-tile b {
+  font: 400 9.5pt/1.1 Georgia, 'Times New Roman', serif;
+  color: #18201c;
+}
+
+.mono-tile span {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 6.5pt;
+  color: #8f7e5b;
+}
+
+.mono-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  margin-bottom: 6mm;
+}
+
+.mono-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+}
+
+.mono-card {
+  background: #f5f2ec;
+  border: 1px solid #e4dccb;
+  border-radius: 6px;
+  padding: 5mm;
+}
+
+.mono-card.is-active {
+  border-color: #8f7e5b;
+  background: #efe9dc;
+}
+
+.mono-card small {
+  display: block;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6e7570;
+}
+
+.mono-card b {
+  display: block;
+  font: 400 24pt/1.2 Georgia, 'Times New Roman', serif;
+  color: #8f7e5b;
+  margin: 2mm 0;
+}
+
+.mono-card p {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8pt;
+  line-height: 1.45;
+  color: #3d4540;
+  margin: 0;
+}
+
+.mono-freq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  margin: 4mm 0 8mm;
+}
+
+.mono-freq-row {
+  display: grid;
+  grid-template-columns: 8mm 1fr 34mm;
+  align-items: center;
+  gap: 3mm;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8.5pt;
+}
+
+.mono-freq-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #8f7e5b;
+  text-align: center;
+  font-size: 11pt;
+}
+
+.mono-freq-track {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  height: 4mm;
+}
+
+.mono-freq-track.is-absent::before {
+  content: "";
+  width: 100%;
+  border-bottom: 1px dashed rgba(143, 126, 91, 0.35);
+}
+
+.mono-freq-dot {
+  width: 3mm;
+  height: 3mm;
+  border-radius: 50%;
+  background: #8f7e5b;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.mono-freq-tag {
+  text-align: right;
+  font-size: 7.5pt;
+  color: #5e6661;
+}
+
+/* Impressão A4 exata sem cortes */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body.printing-report > .wrap {
+    display: none !important;
+  }
+  body.printing-report dialog.screen-report-dialog[open] {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  body.printing-report .sr-topbar {
+    display: none !important;
+  }
+  body.printing-report .sr-body {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  body.printing-report,
+  body.printing-report * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.printing-report .mono-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+  }
+  body.printing-report .mono-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><span>INKMAYIM · ARTE ANCESTRAL</span><span>MAPA NUMEROLÓGICO</span></nav>
+
+  <header class="hero">
+    <svg class="mandala" viewBox="0 0 400 400" role="img" aria-label="Mandala geométrica dourada">
+      <defs>
+        <radialGradient id="glow">
+          <stop stop-color="#cbb78d" stop-opacity=".20"/>
+          <stop offset="1" stop-color="#cbb78d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+      <g fill="none" stroke="#cbb78d" stroke-width="1" opacity=".82">
+        <circle cx="200" cy="200" r="178"/><circle cx="200" cy="200" r="153"/><circle cx="200" cy="200" r="126"/>
+        <circle cx="200" cy="200" r="98"/><circle cx="200" cy="200" r="69"/><circle cx="200" cy="200" r="38"/>
+        <g opacity=".72">
+          <circle cx="200" cy="123" r="77"/><circle cx="200" cy="277" r="77"/><circle cx="123" cy="200" r="77"/><circle cx="277" cy="200" r="77"/>
+          <circle cx="145.5" cy="145.5" r="77"/><circle cx="254.5" cy="145.5" r="77"/><circle cx="145.5" cy="254.5" r="77"/><circle cx="254.5" cy="254.5" r="77"/>
+        </g>
+        <g transform="translate(200 200)">
+          <polygon points="0,-170 147,85 -147,85"/><polygon points="0,170 147,-85 -147,-85"/>
+          <polygon points="0,-126 109,63 -109,63"/><polygon points="0,126 109,-63 -109,-63"/>
+        </g>
+        <circle cx="200" cy="200" r="13" fill="#cbb78d" fill-opacity=".15"/>
+        <circle cx="200" cy="200" r="5" fill="#cbb78d"/>
+      </g>
+    </svg>
+    <div class="hero-copy">
+      <div class="eyebrow">Uma jornada simbólica de autoconhecimento</div>
+      <h1>A linguagem <span class="gold">dos números</span></h1>
+      <p>Uma leitura dos códigos presentes no nome e na data de nascimento, como ferramenta para observar padrões, potenciais e caminhos de aprendizagem.</p>
+      <a class="cta" href="#origem">Iniciar jornada <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <section id="origem" class="reveal">
+    <div class="section-head">
+      <div class="eyebrow">A origem</div>
+      <h2>Tudo se expressa em <span class="gold">ciclos</span></h2>
+      <p>Na perspectiva da numerologia esotérica, os números são mais do que símbolos de contagem: são compreendidos como arquétipos que representam qualidades e princípios da manifestação.</p>
+    </div>
+    <div class="intro-grid">
+      <article class="glass">
+        <h3>O que são os números?</h3>
+        <p>No cotidiano, usamos números para medir, organizar e contar. Na leitura esotérica, eles também são contemplados como códigos simbólicos, associados a padrões, relações e movimentos que atravessam a experiência.</p>
+      </article>
+      <article class="glass">
+        <h3>O que é a numerologia?</h3>
+        <p>É um sistema interpretativo que relaciona números a aspectos da personalidade, da alma, dos desafios e dos ciclos. Aqui, ela é apresentada como uma ferramenta reflexiva de autoconhecimento, não como diagnóstico ou previsão garantida.</p>
+      </article>
+    </div>
+    <p class="quote">“A evolução é a lei da vida; o Número é a lei do universo; a Unidade é a lei de Deus.”<span>— Atribuída a Pitágoras</span></p>
+  </section>
+
+  <section class="reveal" id="pitagoras">
+    <div class="section-head">
+      <div class="eyebrow">Tradição pitagórica</div>
+      <h2>O número como <span class="gold">princípio</span></h2>
+      <p>A tradição atribuída a Pitágoras relaciona os números à harmonia, à geometria e à ordem. Nesta visão, as proporções numéricas oferecem uma linguagem simbólica para contemplar a existência.</p>
+    </div>
+  </section>
+
+  <section class="reveal" id="roda">
+    <div class="section-head">
+      <div class="eyebrow">Exploração</div>
+      <h2>Contemple os <span class="gold">números</span></h2>
+      <p>Seleciona um número para explorar seu arquétipo, suas qualidades e palavras-chave na tradição numerológica apresentada neste mapa.</p>
+    </div>
+    <div class="wheel-area">
+      <div class="wheel" id="wheel" aria-label="Roda interativa dos números">
+        <div class="wheel-center">ciclo<br>e unidade</div>
+      </div>
+      <div class="num-info" aria-live="polite">
+        <div class="big" id="wheelNum">1</div>
+        <h3 id="wheelTitle">O início da sequência</h3>
+        <p id="wheelText">O primeiro dos nove dígitos-base. Seleciona outros números para percorrer a sequência e contemplar a estrutura simbólica do método.</p>
+        <p class="hint" id="wheelKeywords">Palavras-chave: origem, identidade, iniciativa.</p>
+        <p class="hint">Leitura simbólica: as descrições são referências para reflexão, não definições fixas da pessoa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="calculadora">
+    <div class="section-head">
+      <div class="eyebrow">O teu mapa</div>
+      <h2>Revela os teus <span class="gold">números</span></h2>
+      <p>Insere o nome completo de nascimento e a data. Os resultados são calculados localmente no teu navegador.</p>
+    </div>
+    <div class="calc-shell glass">
+      <div class="fields">
+        <div class="field">
+          <label for="fullname">NOME COMPLETO DE NASCIMENTO</label>
+          <input id="fullname" type="text" autocomplete="name" placeholder="Como consta no registro" maxlength="120">
+          <p class="small">Utiliza o nome completo, sem abreviações.</p>
+        </div>
+        <div class="field">
+          <label for="birth">DATA DE NASCIMENTO</label>
+          <input id="birth" type="date">
+          <p class="small">Dia, mês e ano.</p>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="cta" id="calculate" type="button">Calcular meu mapa ✧</button>
+        <button class="cta secondary" id="clearMapFields" type="button">Limpar campos</button>
+        <button class="cta secondary" id="openAccessModalBtn" type="button">Já comprei · Acessar</button>
+      </div>
+      <label class="admin-nosave-toggle" id="adminNoSaveWrap">
+        <input type="checkbox" id="adminNoSaveCheck">
+        <span>Modo admin: não salvar este cálculo no arquivo</span>
+      </label>
+      <p class="privacy-inline"><a href="#politica-de-privacidade" id="privacyLink">Política de Privacidade</a></p>
+      <div class="error" id="error" role="alert"></div>
+      <div class="map-save-status" id="mapSaveStatus" role="status" aria-live="polite"></div>
+
+      <div class="results" id="results" aria-live="polite">
+        <h3 class="result-title">Teus números principais</h3>
+        <p class="result-name" id="resultName"></p>
+
+        <!-- Faixa 1: Identidade (largura total) -->
+        <div class="letter-map" id="letterMap" aria-label="Correspondência numerológica de cada letra">
+          <h4 class="letter-map-title">Os números do teu nome</h4>
+          <p class="letter-map-note">Cada letra corresponde a um número na tabela pitagórica (vogais em destaque).</p>
+          <div class="letter-words" id="letterWords"></div>
+        </div>
+        <div class="result-grid" id="grid"></div>
+        <div class="sample-lock-box" id="sampleLockBox" hidden>
+          <h4>Amostra gratuita concluída</h4>
+          <p>Você já visualizou os seus 5 números principais e o que cada um representa. Para ver a descrição e a análise completa, o equilíbrio do nome, os ciclos pessoais e o relatório em PDF:</p>
+          <div class="sample-lock-actions">
+            <button class="cta" id="buyMapaBtn" type="button">Quero o Mapa Completo</button>
+          </div>
+        </div>
+
+        <!-- Faixa 2: Essência (coluna editorial centralizada) -->
+        <section class="reading-section" id="readingSection" aria-live="polite">
+          <div class="reading-head">
+            <div class="eyebrow">Leitura dos resultados</div>
+            <h4>Essência dos teus números</h4>
+            <p>Uma leitura breve para começar. Abra cada resultado se quiser aprofundar.</p>
+          </div>
+          <div id="readingCards"></div>
+        </section>
+        <div class="scope-lock-note" id="mapaLockedNote" hidden>
+          <h5>Leitura do Mapa Numerológico bloqueada</h5>
+          <p>Este acesso inclui apenas os Ciclos Pessoais. Desbloqueie o Mapa Completo para ver a essência dos números e o equilíbrio do nome.</p>
+          <button class="cta secondary" type="button" data-open-access>Acessar ou desbloquear Mapa</button>
+        </div>
+
+        <!-- Faixa 3: Balanço e Tempo (mesma altura lado a lado) -->
+        <div class="results-balanced-row">
+          <section class="personal-cycle" id="nameBalanceSection" aria-live="polite">
+            <div class="personal-cycle-head">
+              <div class="eyebrow">Equilíbrio do nome</div>
+              <h4>Números Intensificados e Ausentes</h4>
+              <p>Frequência dos números de 1 a 9 presentes nas letras do teu nome completo.</p>
+            </div>
+            <div class="freq-list" id="nameFreqList"></div>
+            <div class="cycle-grid" id="nameBalanceGrid"></div>
+          </section>
+
+          <section class="personal-cycle" id="personalCycle" aria-live="polite">
+            <div class="personal-cycle-head">
+              <div class="eyebrow">Ciclos pessoais</div>
+              <h4>O movimento do teu ano</h4>
+              <p id="cycleDates"></p>
+            </div>
+            <div class="cycle-grid" id="cycleGrid"></div>
+            <div class="cycle-periods" id="cyclePeriods"></div>
+          </section>
+        </div>
+        <div class="scope-lock-note" id="ciclosLockedNote" hidden>
+          <h5>Ciclos Pessoais e quadrimestres bloqueados</h5>
+          <p>Este acesso inclui apenas o Mapa Numerológico. Desbloqueie os Ciclos Pessoais para ver Ano, Mês, Dia e quadrimestres.</p>
+          <button class="cta secondary" type="button" data-open-access>Acessar ou desbloquear Ciclos</button>
+        </div>
+
+        <div class="copy-row" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+          <button class="cta" id="savePdf" type="button" hidden disabled>Abrir relatório</button>
+          <button class="cta" id="unlockReportBtn" type="button">Desbloquear relatório completo</button>
+          <button class="cta secondary" id="copy" type="button">Copiar resultados</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-head">
+      <div class="eyebrow">Como ler</div>
+      <h2>Um mapa para <span class="gold">refletir</span></h2>
+      <p>Os cálculos organizam os números de referência do mapa. A interpretação é um convite à observação pessoal, sem determinar quem alguém é ou o que irá acontecer.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Observa</h3><p>Repara nos números que aparecem e nas perguntas que despertam em ti.</p></div>
+      <div class="step"><h3>Relaciona</h3><p>Considera cada resultado como parte de um conjunto, e não como uma definição isolada.</p></div>
+      <div class="step"><h3>Investiga</h3><p>Usa a leitura como ponto de partida para reflexão, escolhas conscientes e autoconhecimento.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-login-area" id="footerLoginArea">
+      <div class="auth-panel" id="login" aria-label="Acesso administrativo">
+        <h4>Login</h4>
+        <p>Entre com teu usuário administrador para acessar o editor de descrições.</p>
+        <div class="auth-fields">
+          <div class="auth-field">
+            <label for="authEmail">E-mail</label>
+            <input id="authEmail" type="email" autocomplete="username" placeholder="teu e-mail">
+          </div>
+          <div class="auth-field">
+            <label for="authPassword">Senha</label>
+            <input id="authPassword" type="password" autocomplete="current-password" placeholder="tua senha">
+          </div>
+        </div>
+        <div class="auth-actions">
+          <button class="cta" id="loginButton" type="button">Entrar</button>
+        </div>
+        <div class="auth-status" id="authStatus"></div>
+      </div>
+
+      <nav class="admin-section-switcher" id="adminSectionSwitcher" aria-label="Seções administrativas" hidden>
+        <button class="admin-section-button active" id="showDescriptions" type="button" aria-controls="descriptionEditor" aria-pressed="true">Descrições</button>
+        <button class="admin-section-button" id="showSavedMaps" type="button" aria-controls="savedMaps" aria-pressed="false">Mapas calculados</button>
+        <div class="auth-user-row" id="authUserRow">
+          <div class="auth-user" id="authUser"></div>
+        </div>
+      </nav>
+
+      <section class="description-editor" id="descriptionEditor" hidden>
+        <div class="number-tabs-wrap">
+          <div class="tabs-heading">
+            <strong>Escolha um número</strong>
+            <span>Toque em uma aba para consultar ou editar suas descrições.</span>
+          </div>
+          <div class="number-tabs" id="numberTabs" role="tablist" aria-label="Números numerológicos"></div>
+          <div class="position-tabs" id="positionTabs" aria-label="Descrições por posição"></div>
+          <div class="tab-summary" id="tabSummary"></div>
+        </div>
+        <div class="editor-fields">
+          <div class="editor-field">
+            <label for="editNumber">Número</label>
+            <select id="editNumber"></select>
+          </div>
+          <div class="editor-field">
+            <label for="editPosition">Posição</label>
+            <select id="editPosition">
+              <option value="GERAL">Significado geral do número</option>
+              <option value="root">Dia de nascimento</option>
+              <option value="LIÇÃO DA VIDA">Lição de vida</option>
+              <option value="ALMA">Número da alma</option>
+              <option value="PERSONALIDADE EXTERIOR">Personalidade exterior</option>
+              <option value="LINHA DO DESTINO">Número de poder</option>
+            </select>
+          </div>
+          <div class="editor-field full">
+            <label for="editText">Descrição (suporta Markdown básico)</label>
+            <textarea id="editText" placeholder="Digite aqui a descrição que deverá aparecer para este número e posição..."></textarea>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button class="cta" id="saveDescription" type="button">Salvar descrição</button>
+          <button class="cta secondary" id="clearDescription" type="button">Limpar campo</button>
+          <button class="cta secondary" id="previewDescription" type="button">Visualizar descrição</button>
+        </div>
+        <div class="editor-status" id="editorStatus"></div>
+        <div class="editor-help">Exemplo: selecione 7 + “Significado geral do número” para cadastrar o sentido geral do 7, ou escolha uma posição específica. Depois clique em “Salvar descrição”.</div>
+      </section>
+
+      <section class="saved-maps" id="savedMaps" hidden>
+        <h4>Arquivo de mapas calculados</h4>
+        <p>Registros armazenados no Supabase. Esta lista é acessível somente pela conta administrativa autorizada.</p>
+        <div class="maps-tools">
+          <input id="mapSearch" type="search" placeholder="Buscar por nome">
+          <button class="cta secondary" id="refreshMaps" type="button">Atualizar lista</button>
+        </div>
+        <div class="maps-status" id="mapsStatus" role="status" aria-live="polite"></div>
+        <div id="savedMapsList"></div>
+        <button class="cta secondary load-more-maps" id="loadMoreMaps" type="button" hidden>Carregar mapas mais antigos</button>
+        <div class="maps-pagination-note" id="mapsPaginationNote"></div>
+      </section>
+    </div>
+
+    <div class="sig">INKMAYIM · ARTE ANCESTRAL</div>
+    <p class="privacy-footer"><a href="#politica-de-privacidade" id="privacyFooterLink">Política de Privacidade</a></p>
+    Uma ferramenta simbólica de autoconhecimento. Os resultados não constituem avaliação científica, diagnóstico ou previsão garantida.<br>
+    <a class="admin-link" id="loginLink" href="javascript:void(0)" aria-label="Abrir login administrativo" title="Login">LOGIN</a>
+  </footer>
+</div>
+
+<dialog class="confirm-dialog" id="confirmMapDialog" aria-labelledby="confirmMapTitle">
+  <h2 id="confirmMapTitle">Confirma teus dados</h2>
+  <p class="confirm-intro">Confere as informações abaixo antes de calcular teu mapa numerológico.</p>
+  <dl class="confirm-data">
+    <dt>Nome completo de nascimento</dt>
+    <dd id="confirmMapName"></dd>
+    <dt>Data de nascimento</dt>
+    <dd id="confirmMapBirth"></dd>
+  </dl>
+  <p class="confirm-privacy-note">Ao confirmar, os dados e resultados serão registrados no banco do INKMAYIM conforme a <a href="#politica-de-privacidade" id="confirmPrivacyLink">Política de Privacidade</a>.</p>
+  <div class="confirm-actions">
+    <button class="cta secondary" id="editMapData" type="button">Voltar e corrigir</button>
+    <button class="cta" id="confirmCalculate" type="button">Confirmar e calcular ✧</button>
+  </div>
+</dialog>
+
+<dialog class="description-preview-dialog" id="descriptionPreviewDialog" aria-labelledby="descriptionPreviewTitle">
+  <div class="description-preview-head">
+    <h3 id="descriptionPreviewTitle">Visualização da descrição</h3>
+    <button class="description-preview-close" id="closeDescriptionPreview" type="button" aria-label="Fechar visualização">×</button>
+  </div>
+  <div class="description-preview-content" id="descriptionPreviewContent"></div>
+</dialog>
+
+<dialog class="screen-report-dialog" id="screenReportDialog" aria-labelledby="screenReportTitle">
+  <div class="sr-topbar">
+    <div class="sr-brand">INKMAYIM · Relatório de Tela</div>
+    <div class="sr-actions">
+      <button class="sr-btn pdf-btn" id="printReportPdf" type="button">Baixar em PDF</button>
+      <button class="sr-btn primary" id="closeScreenReport" type="button">Fechar</button>
+    </div>
+  </div>
+  <div class="sr-body" id="screenReportBody"></div>
+</dialog>
+
+<dialog class="privacy-dialog" id="privacyDialog">
+  <h2>Política de Privacidade</h2>
+  <p>Ao utilizar a calculadora INKMAYIM, os dados inseridos no formulário — nome completo, data de nascimento e resultados numerológicos — são enviados ao banco de dados do projeto e armazenados sem prazo de expiração definido.</p>
+  <p>Os registros são destinados à administração do INKMAYIM e o acesso de consulta é restringido por políticas de segurança do Supabase. Os dados não são exibidos publicamente na calculadora.</p>
+  <p>Para solicitar informações sobre os dados ou pedir sua exclusão, entre em contato pelo canal de contato informado no site do INKMAYIM.</p>
+  <button class="cta secondary" type="button" id="closePrivacy">Fechar</button>
+</dialog>
+
+<dialog class="access-dialog" id="checkoutDialog" aria-labelledby="checkoutDialogTitle">
+  <h2 id="checkoutDialogTitle">Finalizar Mapa Completo</h2>
+  <p>Informe o seu e-mail para vincular a compra ao seu mapa. Você será redirecionado ao ambiente seguro do Mercado Pago (R$ 36,90).</p>
+  <form id="checkoutForm" method="dialog">
+    <div class="access-fields">
+      <div class="access-field">
+        <label for="checkoutEmail">Seu e-mail</label>
+        <input id="checkoutEmail" type="email" required autocomplete="email" placeholder="seu@email.com">
+      </div>
+    </div>
+    <div class="access-status" id="checkoutStatus" role="status" aria-live="polite"></div>
+    <div class="access-actions">
+      <button class="cta secondary" id="closeCheckoutDialogBtn" type="button">Cancelar</button>
+      <button class="cta" id="submitCheckoutBtn" type="submit">Ir para o pagamento ✧</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="access-dialog" id="accessDialog" aria-labelledby="accessDialogTitle">
+  <h2 id="accessDialogTitle">Acessar meu mapa</h2>
+  <p>Informe o e-mail usado na compra e o ID do pagamento ou pedido para liberar seu acesso vitalício na própria página.</p>
+  <form id="accessForm" method="dialog">
+    <div class="access-fields">
+      <div class="access-field">
+        <label for="accessEmail">E-mail da compra</label>
+        <input id="accessEmail" type="email" required autocomplete="email" placeholder="seu@email.com">
+      </div>
+      <div class="access-field">
+        <label for="accessOrderId">ID do pagamento / pedido</label>
+        <input id="accessOrderId" type="text" required placeholder="Ex.: 1234567890">
+      </div>
+    </div>
+    <div class="access-status" id="accessStatus" role="status" aria-live="polite"></div>
+    <div class="access-actions">
+      <button class="cta secondary" id="closeAccessDialogBtn" type="button">Cancelar</button>
+      <button class="cta" id="submitAccessBtn" type="submit">Liberar acesso</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+
+// Configurações e tabela pitagórica
+const LETTER_MAP = {A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+const VOWELS = new Set(['A','E','I','O','U']); // Y é consoante em todos os cálculos.
+const MASTER_NUMBERS = [11, 22, 33];
+const SUPABASE_URL = 'https://tqlynsvwxpwydffznlrf.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_FshjR3655ZszvM9zSScVqQ_8BKA8YOg';
+// Cole aqui a URL do checkout (InfinitePay / Yampi / Nuvemshop)
+const CHECKOUT_URL = 'https://link.infinitepay.io/inkmayim/VC1DLUItUg-G2he38wejr-36,90';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = id => document.getElementById(id);
+
+// Referências DOM explícitas
+const fullnameInput = $('fullname');
+const birthInput = $('birth');
+const editNumber = $('editNumber');
+const editPosition = $('editPosition');
+const editText = $('editText');
+const editorStatus = $('editorStatus');
+const authEmail = $('authEmail');
+const authPassword = $('authPassword');
+const authStatus = $('authStatus');
+const loginButton = $('loginButton');
+const authPanel = $('login');
+const footerLoginArea = $('footerLoginArea');
+const descriptionEditor = $('descriptionEditor');
+const authUser = $('authUser');
+const authUserRow = $('authUserRow');
+const adminSectionSwitcher = $('adminSectionSwitcher');
+const numberTabs = $('numberTabs');
+const positionTabs = $('positionTabs');
+const confirmMapDialog = $('confirmMapDialog');
+const descriptionPreviewDialog = $('descriptionPreviewDialog');
+const privacyDialog = $('privacyDialog');
+const wheel = $('wheel');
+
+// Estado
+const emptyDescriptions = {
+  general: {},
+  root: {},
+  positions: {},
+  labels: {
+    'Lição de vida': 'LIÇÃO DA VIDA',
+    'Número da alma': 'ALMA',
+    'Personalidade exterior': 'PERSONALIDADE EXTERIOR',
+    'Número de poder': 'LINHA DO DESTINO'
+  }
+};
+let resultReadingDB = JSON.parse(JSON.stringify(emptyDescriptions));
+let savedMapsCache = [];
+let savedMapsOffset = 0;
+let savedMapsHasMore = false;
+let adminExplicitlyAuthenticated = false;
+let initialDescriptionsLoaded = false;
+
+// --- Logout automático por inatividade (10 minutos) ---
+const ADMIN_INACTIVITY_LIMIT = 10 * 60 * 1000; // 10 minutos
+let adminInactivityTimer = null;
+
+function stopAdminInactivityTimer() {
+  if (adminInactivityTimer) {
+    clearTimeout(adminInactivityTimer);
+    adminInactivityTimer = null;
+  }
+}
+
+async function logoutAdmin(reasonMessage = 'Sessão encerrada.') {
+  stopAdminInactivityTimer();
+  try {
+    await supabaseClient.auth.signOut();
+  } catch (e) {
+    console.error('Erro ao encerrar sessão no Supabase:', e);
+  }
+  adminExplicitlyAuthenticated = false;
+  setAdminUI(null);
+  footerLoginArea.classList.remove('login-open');
+  if (authStatus) authStatus.textContent = reasonMessage;
+}
+
+function resetAdminInactivityTimer() {
+  stopAdminInactivityTimer();
+  if (!adminExplicitlyAuthenticated) return;
+  adminInactivityTimer = setTimeout(() => {
+    logoutAdmin('Sessão administrativa encerrada automaticamente após 10 minutos de inatividade.');
+  }, ADMIN_INACTIVITY_LIMIT);
+}
+
+['click', 'mousemove', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+  document.addEventListener(evt, () => {
+    if (adminExplicitlyAuthenticated) resetAdminInactivityTimer();
+  }, { passive: true });
+});
+
+const editorNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33];
+const editorPositions = [
+  { key: 'GERAL', label: 'Significado geral' },
+  { key: 'root', label: 'Dia de nascimento' },
+  { key: 'LIÇÃO DA VIDA', label: 'Lição de vida' },
+  { key: 'ALMA', label: 'Número da alma' },
+  { key: 'PERSONALIDADE EXTERIOR', label: 'Personalidade exterior' },
+  { key: 'LINHA DO DESTINO', label: 'Número de poder' }
+];
+
+// Utilitários
+function normalizeName(v) {
+  return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+}
+function sumDigits(n) {
+  return String(Math.abs(n)).split('').reduce((s, d) => s + Number(d), 0);
+}
+function reduce(n) {
+  n = Number(n);
+  while (n > 9) {
+    if (MASTER_NUMBERS.includes(n)) return n;
+    n = sumDigits(n);
+  }
+  return n;
+}
+function reduceCycle(n) {
+  n = Number(n);
+  while (n > 9) n = sumDigits(n);
+  return n;
+}
+function valueName(str, filter) {
+  return [...normalizeName(str)]
+    .filter(c => LETTER_MAP[c] && (filter === 'all' || (filter === 'vowels' && VOWELS.has(c)) || (filter === 'consonants' && !VOWELS.has(c))))
+    .reduce((s, c) => s + LETTER_MAP[c], 0);
+}
+function isValidDateISO(dateStr) {
+  if (!dateStr) return false;
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3) return false;
+  const [y, m, d] = parts;
+  const check = new Date(y, m - 1, d);
+  return check.getFullYear() === y && check.getMonth() === m - 1 && check.getDate() === d && y >= 1;
+}
+function formatBirthDate(isoDate) {
+  if (!isoDate) return '';
+  const parts = isoDate.split('-');
+  return parts.length === 3 ? parts.reverse().join('/') : isoDate;
+}
+function dateBR(date) {
+  return date.toLocaleDateString('pt-BR');
+}
+function addMonthsClamped(date, months) {
+  const y = date.getFullYear();
+  const m = date.getMonth() + months;
+  const day = date.getDate();
+  const first = new Date(y, m, 1);
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(day, last));
+}
+function escapeMarkdownHTML(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function renderMarkdown(source) {
+  const lines = String(source || '').replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let para = [];
+  let listType = null;
+  let items = [];
+  const inline = s => escapeMarkdownHTML(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<strong>$1</strong>')
+    .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>')
+    .replace(/(?<!_)_([^_\n]+)_(?!_)/g, '<em>$1</em>');
+  const flushPara = () => {
+    if (para.length) {
+      out.push('<p>' + para.map(inline).join('<br>') + '</p>');
+      para = [];
+    }
+  };
+  const flushList = () => {
+    if (listType) {
+      out.push('<' + listType + '>' + items.map(x => '<li>' + inline(x) + '</li>').join('') + '</' + listType + '>');
+      listType = null;
+      items = [];
+    }
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flushPara(); flushList(); continue; }
+    const h = line.match(/^(#{1,3})\s+(.+)$/);
+    if (h) { flushPara(); flushList(); const n = h[1].length; out.push('<h' + n + '>' + inline(h[2]) + '</h' + n + '>'); continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line)) { flushPara(); flushList(); out.push('<hr>'); continue; }
+    const u = line.match(/^[-*+]\s+(.+)$/), o = line.match(/^\d+[.)]\s+(.+)$/);
+    if (u || o) {
+      flushPara();
+      const t = u ? 'ul' : 'ol';
+      if (listType && listType !== t) flushList();
+      listType = t;
+      items.push((u || o)[1]);
+      continue;
+    }
+    const q = line.match(/^>\s?(.*)$/);
+    if (q) { flushPara(); flushList(); out.push('<blockquote>' + inline(q[1]) + '</blockquote>'); continue; }
+    flushList();
+    para.push(line);
+  }
+  flushPara();
+  flushList();
+  return out.join('\n');
+}
+function stripMarkdownForExcerpt(source) {
+  return String(source || '')
+    .replace(/^#{1,3}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/__(.+?)__/g, '$1')
+    .replace(/\*(.+?)\*/g, '$1')
+    .replace(/_(.+?)_/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Mantém o nome em maiúsculas durante a digitação
+fullnameInput.addEventListener('input', function () {
+  const start = this.selectionStart, end = this.selectionEnd;
+  const upper = this.value.toLocaleUpperCase('pt-BR');
+  if (this.value !== upper) {
+    this.value = upper;
+    try { this.setSelectionRange(start, end); } catch (_) {}
+  }
+});
+
+// Banco de descrições e Supabase
+function ensureDescriptionSlots() {
+  for (const n of editorNumbers) {
+    const key = String(n);
+    if (resultReadingDB.general[key] === undefined) resultReadingDB.general[key] = '';
+    if (resultReadingDB.root[key] === undefined) resultReadingDB.root[key] = '';
+    if (!resultReadingDB.positions[key]) resultReadingDB.positions[key] = {};
+    for (const pos of Object.values(resultReadingDB.labels)) {
+      if (resultReadingDB.positions[key][pos] === undefined) resultReadingDB.positions[key][pos] = '';
+    }
+  }
+}
+function normalizeDescriptionPosition(raw) {
+  const value = String(raw || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+  const aliases = {
+    'GERAL': 'GERAL', 'SIGNIFICADO GERAL': 'GERAL', 'SIGNIFICADO GERAL DO NUMERO': 'GERAL',
+    'ROOT': 'root', 'DIA': 'root', 'DIA DE NASCIMENTO': 'root', 'RAIZ': 'root',
+    'LICAO DA VIDA': 'LIÇÃO DA VIDA', 'LICAO DE VIDA': 'LIÇÃO DA VIDA', 'LICAO DE NASCIMENTO': 'LIÇÃO DA VIDA',
+    'ALMA': 'ALMA', 'NUMERO DA ALMA': 'ALMA',
+    'PERSONALIDADE EXTERIOR': 'PERSONALIDADE EXTERIOR', 'NUMERO DA PERSONALIDADE EXTERIOR': 'PERSONALIDADE EXTERIOR',
+    'LINHA DO DESTINO': 'LINHA DO DESTINO', 'NUMERO DO DESTINO': 'LINHA DO DESTINO', 'NUMERO DE PODER': 'LINHA DO DESTINO'
+  };
+  return aliases[value] || raw;
+}
+function applyRows(rows) {
+  resultReadingDB = JSON.parse(JSON.stringify(emptyDescriptions));
+  for (const row of rows || []) {
+    const n = String(row.numero);
+    const pos = normalizeDescriptionPosition(row.posicao);
+    const description = row.descricao || '';
+    if (pos === 'GERAL') resultReadingDB.general[n] = description;
+    else if (pos === 'root') resultReadingDB.root[n] = description;
+    else if (Object.values(resultReadingDB.labels).includes(pos)) {
+      resultReadingDB.positions[n] ??= {};
+      resultReadingDB.positions[n][pos] = description;
+    }
+  }
+  ensureDescriptionSlots();
+  renderNumberTabs();
+  renderPositionTabs();
+}
+async function loadDescriptionsFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from('descricoes_numerologia')
+    .select('id,numero,posicao,descricao,ativo')
+    .eq('ativo', true);
+  if (error) {
+    console.error('Erro ao carregar descrições:', error);
+    if (editorStatus) editorStatus.textContent = 'Não foi possível carregar as descrições do banco.';
+    return false;
+  }
+  applyRows(data);
+  initialDescriptionsLoaded = true;
+  return true;
+}
+async function saveDescriptionToSupabase(numero, posicao, descricao) {
+  const { data: existing, error: findError } = await supabaseClient
+    .from('descricoes_numerologia')
+    .select('id')
+    .eq('numero', numero)
+    .eq('posicao', posicao)
+    .limit(1);
+  if (findError) throw findError;
+  let result;
+  if (existing && existing.length) {
+    result = await supabaseClient
+      .from('descricoes_numerologia')
+      .update({ descricao, ativo: true })
+      .eq('id', existing[0].id);
+  } else {
+    result = await supabaseClient
+      .from('descricoes_numerologia')
+      .insert({ numero, posicao, descricao, ativo: true });
+  }
+  if (result.error) throw result.error;
+  return true;
+}
+async function saveCalculatedMap(mapRecord) {
+  const normalizedName = mapRecord.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toUpperCase();
+  const { error } = await supabaseClient
+    .from('mapas_numerologicos')
+    .insert({
+      nome_completo: mapRecord.name,
+      nome_normalizado: normalizedName,
+      data_nascimento: mapRecord.birthDate,
+      resultados: mapRecord.results,
+      consentimento_armazenamento: true
+    });
+
+  if (error) {
+    if (error.code === '23505') {
+      console.warn('Restrição UNIQUE ativa no banco impede salvar histórico do mesmo nome/data:', error);
+      return 'duplicate_blocked';
+    }
+    console.error('Falha ao salvar mapa:', error);
+    return false;
+  }
+  return true;
+}
+
+// Renderização de resultados
+function renderLetterMap(name) {
+  const target = $('letterWords');
+  target.replaceChildren();
+  const words = name.trim().split(/\s+/);
+  for (const word of words) {
+    const group = document.createElement('div');
+    group.className = 'letter-word';
+    for (const original of Array.from(word)) {
+      const letter = original.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      if (!LETTER_MAP[letter]) continue;
+      const tile = document.createElement('div');
+      tile.className = 'letter-unit' + (VOWELS.has(letter) ? ' is-vowel' : '');
+      const char = document.createElement('b');
+      char.textContent = original.toLocaleUpperCase('pt-BR');
+      const number = document.createElement('span');
+      number.textContent = LETTER_MAP[letter];
+      tile.append(char, number);
+      group.append(tile);
+    }
+    if (group.childElementCount) target.append(group);
+  }
+}
+
+const meanings = {
+  'Dia de nascimento': {
+    subtitle: 'O dom natural que você já traz',
+    description: 'Representa as qualidades inatas, as tendências naturais, as particularidades e as habilidades práticas instintivas. É a ferramenta principal e reflete o estilo pessoal de ação.',
+    calculation: 'Apenas o dia do nascimento (reduzido preservando 11 e 22).'
+  },
+  'Lição de vida': {
+    subtitle: 'A estrada que você deve percorrer',
+    description: 'Revela as principais lições, experiências e aprendizados desta vida. Está relacionado à vocação, aos desafios a superar e ao desenvolvimento pessoal.',
+    calculation: 'Soma do dia e do mês com a soma dos algarismos do ano; preserva 11, 22 e 33 como resultados finais.'
+  },
+  'Número da alma': {
+    subtitle: 'O que já trazemos na bagagem',
+    description: 'O que já trazemos na bagagem: os aprendizados e a busca que vêm de existências anteriores.',
+    calculation: 'Tem origem nas vogais do nome completo, que simbolizam a dimensão íntima e as motivações interiores.'
+  },
+  'Personalidade exterior': {
+    subtitle: 'O que você aparenta ao mundo',
+    description: 'Reflete a imagem social, a primeira impressão e a maneira como a pessoa é percebida pelos outros, sem necessariamente corresponder à sua personalidade íntima.',
+    calculation: 'Somente as consoantes do nome completo.'
+  },
+  'Número de poder': {
+    subtitle: 'Como transformas essência em expressão',
+    description: 'O Número de Poder representa o encontro entre aquilo que te move por dentro e a maneira como te expressas no mundo. Ao integrar as motivações reveladas pelo Número da Alma com os recursos de expressão associados à Personalidade Exterior, aponta caminhos para transformar intenção em atitude e potencial em realização.',
+    calculation: 'Nasce da integração entre o Número da Alma e a Personalidade Exterior.'
+  }
+};
+
+const meaningModal = document.createElement('dialog');
+meaningModal.className = 'meaning-modal';
+meaningModal.innerHTML = '<button class="modal-close" type="button" aria-label="Fechar">×</button><h2></h2><div class="meaning-subtitle"></div><p></p><div class="meaning-calc"><strong>Cálculo:</strong> <span></span></div>';
+document.body.append(meaningModal);
+meaningModal.querySelector('.modal-close').addEventListener('click', () => meaningModal.close());
+meaningModal.addEventListener('click', e => { if (e.target === meaningModal) meaningModal.close(); });
+
+function openMeaning(label) {
+  const item = meanings[label];
+  if (!item) return;
+  meaningModal.querySelector('h2').textContent = label;
+  meaningModal.querySelector('.meaning-subtitle').textContent = item.subtitle;
+  meaningModal.querySelector('p').textContent = item.description;
+  meaningModal.querySelector('.meaning-calc span').textContent = item.calculation;
+  meaningModal.showModal();
+}
+
+function addCard(label, value, calculation) {
+  const isMaster = MASTER_NUMBERS.includes(value);
+  const el = document.createElement('article');
+  el.className = 'result-card' + (isMaster ? ' master' : '');
+  const a = document.createElement('div');
+  a.className = 'label';
+  a.textContent = label;
+  a.tabIndex = 0;
+  a.setAttribute('role', 'button');
+  a.setAttribute('aria-label', 'Ver explicação: ' + label);
+  a.addEventListener('click', () => openMeaning(label));
+  a.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openMeaning(label);
+    }
+  });
+  const b = document.createElement('div');
+  b.className = 'value';
+  b.textContent = value;
+  const formula = document.createElement('div');
+  formula.className = 'method';
+  formula.textContent = calculation;
+  el.append(a, b, formula);
+  if (isMaster) {
+    const badge = document.createElement('span');
+    badge.className = 'master-badge';
+    badge.textContent = 'Número Mestre';
+    el.append(badge);
+  }
+  return el;
+}
+
+function renderResultReadings(results) {
+  const target = $('readingCards');
+  target.replaceChildren();
+  const labels = ['Dia de nascimento', 'Lição de vida', 'Número da alma', 'Personalidade exterior', 'Número de poder'];
+  const subtitles = {
+    'Dia de nascimento': 'O dom natural que você já traz',
+    'Lição de vida': 'A estrada que você deve percorrer',
+    'Número da alma': 'O que já trazemos na bagagem',
+    'Personalidade exterior': 'O que você aparenta ao mundo',
+    'Número de poder': 'A integração entre o ser e o agir'
+  };
+
+  labels.forEach((label, i) => {
+    const value = results[i];
+    const isMaster = MASTER_NUMBERS.includes(value);
+    const card = document.createElement('article');
+    card.className = 'reading-card' + (isMaster ? ' master-reading' : '');
+
+    const title = document.createElement('h5');
+    title.textContent = label + ' · ' + value;
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'reading-subtitle';
+    subtitle.textContent = subtitles[label];
+
+    const meta = document.createElement('div');
+    meta.className = 'reading-number';
+    meta.textContent = isMaster ? 'Número Mestre' : 'Número ' + value;
+
+    const content = i === 0
+      ? (resultReadingDB.root[String(value)] || '')
+      : (resultReadingDB.positions[String(value)]?.[resultReadingDB.labels[label]] || '');
+
+    if (content) {
+      const plain = stripMarkdownForExcerpt(content);
+      const sentences = plain.match(/[^.!?]+[.!?]+/g) || [plain];
+      let short = sentences.slice(0, 2).join(' ').trim();
+      if (short.length < 180 && sentences[2]) short += ' ' + sentences[2].trim();
+      if (short.length > 360) short = short.slice(0, 357).replace(/\s+\S*$/, '') + '…';
+
+      const excerpt = document.createElement('p');
+      excerpt.className = 'reading-excerpt';
+      excerpt.textContent = short;
+
+      const full = document.createElement('div');
+      full.className = 'reading-full';
+      full.innerHTML = renderMarkdown(content);
+
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'reading-more';
+      more.textContent = 'Ler significado completo';
+      more.addEventListener('click', () => {
+        const open = full.classList.toggle('visible');
+        more.textContent = open ? 'Recolher significado' : 'Ler significado completo';
+      });
+      card.append(title, subtitle, meta, excerpt, full, more);
+    } else {
+      const note = document.createElement('p');
+      note.className = 'reading-note';
+      note.textContent = 'Descrição ainda não preenchida para este resultado.';
+      card.append(title, subtitle, meta, note);
+    }
+    target.append(card);
+  });
+}
+
+// Ciclos pessoais
+function personalCycle(birthDate, lifeTotal, powerTotal, today = new Date()) {
+  const [by, bm, bd] = birthDate.split('-').map(Number);
+  const birthdayInYear = year => new Date(year, bm - 1, Math.min(bd, new Date(year, bm, 0).getDate()));
+  const thisBirthday = birthdayInYear(today.getFullYear());
+  const referenceYear = today >= thisBirthday ? today.getFullYear() : today.getFullYear() - 1;
+  const start = birthdayInYear(referenceYear);
+  const end = birthdayInYear(referenceYear + 1);
+  const age = referenceYear - by;
+
+  const personalYearRaw = sumDigits(bd) + sumDigits(bm) + sumDigits(referenceYear);
+  const personalYear = reduceCycle(personalYearRaw);
+
+  const periodStarts = [start, addMonthsClamped(start, 4), addMonthsClamped(start, 8)];
+  const periodEnds = [periodStarts[1], periodStarts[2], end];
+  const periodRawValues = [referenceYear + age, referenceYear + lifeTotal, referenceYear + powerTotal];
+  const periodValues = periodRawValues.map(reduceCycle);
+  const periodFormulas = periodRawValues.map((raw, i) => ({
+    expression: referenceYear + ' + ' + [age, lifeTotal, powerTotal][i] + ' = ' + raw,
+    reduced: raw + ' → ' + periodValues[i]
+  }));
+
+  const currentMonthNumber = today.getMonth() + 1;
+  const currentDayNumber = today.getDate();
+  const personalMonthRaw = personalYearRaw + currentMonthNumber;
+  const personalMonth = reduceCycle(personalMonthRaw);
+  const personalDayRaw = personalMonthRaw + currentDayNumber;
+  const personalDay = reduceCycle(personalDayRaw);
+
+  return {
+    referenceYear, start, end, age,
+    birthDay: bd, birthMonth: bm,
+    personalYearRaw, personalYear,
+    periodStarts, periodEnds, periodRawValues, periodValues, periodFormulas,
+    currentMonthNumber, currentDayNumber,
+    personalMonthRaw, personalMonth,
+    personalDayRaw, personalDay, today
+  };
+}
+
+const PERIOD_KEYWORDS = {
+  1: 'novos inícios, ação, originalidade, tomada de decisão',
+  2: 'harmonia, cooperação, mediação, passividade',
+  3: 'dispersão, liberdade, entretenimento, auto-expressão',
+  4: 'natureza prática, trabalho, ordem, estabelecimento de alicerces',
+  5: 'mudança, liberdade, novos interesses intelectuais, viagens',
+  6: 'família, saúde, assistência, atenção a problemas de outros',
+  7: 'auto-análise, realização, problemas de saúde',
+  8: 'negócios, poder, responsabilidade, dinheiro',
+  9: 'abnegação, términos, préstimos',
+  11: 'notoriedade, inspiração, religião',
+  22: 'materialismo, grandes empenhos',
+  33: 'sacrifício, compaixão por outros',
+  44: 'auxílio na solução dos problemas cotidianos dos outros, aconselhamento'
+};
+
+function renderPersonalCycle(c) {
+  $('cycleDates').textContent = 'Ciclo vigente: ' + dateBR(c.start) + ' a ' + dateBR(new Date(c.end.getTime() - 86400000));
+  const grid = $('cycleGrid');
+  grid.replaceChildren();
+  const yearDigitsExpr = [...String(c.birthDay), ...String(c.birthMonth), ...String(c.referenceYear)].join(' + ');
+  const CYCLE_MEANINGS = {
+    1: 'Início de ciclo, iniciativa, autonomia e abertura de caminhos.',
+    2: 'Cooperação, escuta, paciência, parcerias e amadurecimento gradual.',
+    3: 'Expressão, criatividade, comunicação, leveza e contato social.',
+    4: 'Estrutura, organização, disciplina, foco prático e consolidação.',
+    5: 'Movimento, mudança, liberdade, adaptação e novas experiências.',
+    6: 'Cuidado, responsabilidade, vínculos, lar e busca de harmonia.',
+    7: 'Introspecção, estudo, análise, silêncio e revisão interior.',
+    8: 'Realização material, gestão, poder pessoal, colheita e responsabilidade.',
+    9: 'Encerramento, desprendimento, síntese, compaixão e fechamento de ciclos.'
+  };
+  const cards = [
+    ['Ano Pessoal', c.personalYear, `Ano de referência ${c.referenceYear} (${yearDigitsExpr} = ${c.personalYearRaw} → ${c.personalYear})`, CYCLE_MEANINGS[c.personalYear] || ''],
+    ['Mês Pessoal', c.personalMonth, `Ano pessoal (${c.personalYearRaw}) + mês atual (${c.currentMonthNumber}) = ${c.personalMonthRaw} → ${c.personalMonth}`, CYCLE_MEANINGS[c.personalMonth] || ''],
+    ['Dia Pessoal', c.personalDay, `Mês pessoal (${c.personalMonthRaw}) + dia atual (${c.currentDayNumber}) = ${c.personalDayRaw} → ${c.personalDay}`, CYCLE_MEANINGS[c.personalDay] || ''],
+    ['Idade no início do ciclo', c.age, 'Idade considerada na origem do 1º período (quadrimestre)', 'Base etária do ciclo vigente entre aniversários.']
+  ];
+  for (const [label, value, detail, meaning] of cards) {
+    const el = document.createElement('article');
+    el.className = 'cycle-card';
+    const l = document.createElement('div');
+    l.className = 'cycle-label';
+    l.textContent = label;
+    const v = document.createElement('div');
+    v.className = 'cycle-value';
+    v.textContent = value;
+    const d = document.createElement('div');
+    d.className = 'cycle-detail';
+    d.textContent = detail;
+    el.append(l, v, d);
+    if (meaning) {
+      const m = document.createElement('div');
+      m.className = 'cycle-detail';
+      m.style.color = 'var(--pale)';
+      m.style.marginTop = '8px';
+      m.style.paddingTop = '8px';
+      m.style.borderTop = '1px solid rgba(203,183,141,.14)';
+      m.textContent = meaning;
+      el.append(m);
+    }
+    grid.append(el);
+  }
+  const periods = $('cyclePeriods');
+  periods.replaceChildren();
+  const periodDescriptions = [
+    `Ano de referência + idade no início do ciclo (${c.periodFormulas[0].expression} → ${c.periodValues[0]})`,
+    `Ano de referência + Lição de Vida (${c.periodFormulas[1].expression} → ${c.periodValues[1]})`,
+    `Ano de referência + Número de poder (${c.periodFormulas[2].expression} → ${c.periodValues[2]})`
+  ];
+  for (let i = 0; i < 3; i++) {
+    const el = document.createElement('article');
+    el.className = 'cycle-period';
+    const title = document.createElement('strong');
+    title.textContent = (i + 1) + 'º período';
+    const isCurrent = c.today >= c.periodStarts[i] && c.today < c.periodEnds[i];
+    if (isCurrent) {
+      el.classList.add('is-active');
+      const badge = document.createElement('span');
+      badge.className = 'period-active-badge';
+      badge.textContent = 'Atual';
+      title.append(badge);
+    }
+    const obs = document.createElement('small');
+    obs.textContent = 'quadrimestre';
+    obs.style.opacity = '0.78';
+    obs.style.marginTop = '2px';
+    const value = document.createElement('b');
+    value.textContent = c.periodValues[i];
+    const formula = document.createElement('small');
+    formula.className = 'period-formula';
+    formula.textContent = periodDescriptions[i];
+    const kw = document.createElement('small');
+    kw.className = 'period-keywords';
+    kw.style.color = 'var(--gold)';
+    kw.style.marginTop = '6px';
+    kw.style.display = 'block';
+    kw.textContent = 'Aprendizados: ' + (PERIOD_KEYWORDS[c.periodValues[i]] || '');
+    const dates = document.createElement('small');
+    dates.style.marginTop = '6px';
+    dates.textContent = dateBR(c.periodStarts[i]) + ' a ' + dateBR(new Date(c.periodEnds[i].getTime() - 86400000));
+    el.append(title, obs, value, formula, kw, dates);
+    periods.append(el);
+  }
+}
+
+function getNameNumberCounts(name) {
+  const counts = {};
+  for (let n = 1; n <= 9; n++) counts[n] = 0;
+  for (const c of normalizeName(name)) {
+    const val = LETTER_MAP[c];
+    if (val) counts[val]++;
+  }
+  return counts;
+}
+
+function renderNameBalance(name) {
+  const counts = getNameNumberCounts(name);
+  const intensified = [];
+  const absent = [];
+  for (let n = 1; n <= 9; n++) {
+    if (counts[n] >= 3) intensified.push({ n, count: counts[n] });
+    if (counts[n] === 0) absent.push(n);
+  }
+
+  const freqList = $('nameFreqList');
+  if (freqList) {
+    freqList.replaceChildren();
+    for (let n = 1; n <= 9; n++) {
+      const count = counts[n];
+      const row = document.createElement('div');
+      row.className = 'freq-row';
+      const track = count === 0
+        ? '<div class="freq-track absent-line"></div>'
+        : '<div class="freq-track">' + Array.from({ length: Math.min(count, 8) })
+            .map(() => `<span class="freq-dot${count >= 3 ? ' excess' : ''}"></span>`).join('') + '</div>';
+      const tag = count === 0 ? 'Ausente' : count >= 3 ? `Intensificado (${count}x)` : `${count}x`;
+      row.innerHTML = `<div class="freq-num${count === 0 ? ' absent' : ''}">${n}</div>${track}<div class="freq-tag${count >= 3 ? ' excess' : ''}">${tag}</div>`;
+      freqList.append(row);
+    }
+  }
+
+  const grid = $('nameBalanceGrid');
+  grid.replaceChildren();
+
+  const excCard = document.createElement('article');
+  excCard.className = 'cycle-card';
+  excCard.innerHTML = `
+    <div class="cycle-label">Números Intensificados (Excessos)</div>
+    <div class="cycle-value">${intensified.length ? intensified.map(x => x.n).join(', ') : 'Nenhum'}</div>
+    <div class="cycle-detail">
+      <strong>Tendências muito presentes no nome que pedem equilíbrio.</strong><br>
+      ${intensified.length ? 'Aparecem 3+ vezes no nome: ' + intensified.map(x => x.n + ' (' + x.count + 'x)').join(', ') + '.' : 'Nenhum número aparece 3 ou mais vezes no nome.'}<br>
+      <em>Leitura simbólica:</em> são recursos que já fluem com naturalidade, mas que, em excesso, podem se manifestar como rigidez ou desequilíbrio.
+    </div>
+  `;
+
+  const absCard = document.createElement('article');
+  absCard.className = 'cycle-card';
+  absCard.innerHTML = `
+    <div class="cycle-label">Números Ausentes (Lições)</div>
+    <div class="cycle-value">${absent.length ? absent.join(', ') : 'Nenhum'}</div>
+    <div class="cycle-detail">
+      <strong>Qualidades que pedem cultivo consciente ao longo da vida.</strong><br>
+      ${absent.length ? 'Não aparecem no nome: ' + absent.join(', ') + '.' : 'Todos os números de 1 a 9 estão presentes no nome.'}<br>
+      <em>Leitura simbólica:</em> indicam temas menos familiares na partida — espaços abertos para aprendizagem, amadurecimento e novas escolhas.
+    </div>
+  `;
+
+  grid.append(excCard, absCard);
+  return { counts, intensified, absent };
+}
+
+// Cálculo principal
+async function calculate() {
+  const name = fullnameInput.value.trim().toLocaleUpperCase('pt-BR');
+  const date = birthInput.value;
+  const error = $('error');
+  const saveStatus = $('mapSaveStatus');
+  error.textContent = '';
+  saveStatus.textContent = '';
+  $('results').classList.remove('show');
+
+  if (!name || !date) {
+    error.textContent = 'Preenche o nome completo e a data de nascimento.';
+    return;
+  }
+  if (!normalizeName(name)) {
+    error.textContent = 'Insere um nome com letras para realizar o cálculo.';
+    return;
+  }
+  if (!isValidDateISO(date)) {
+    error.textContent = 'Confere a data de nascimento.';
+    return;
+  }
+
+  const [y, m, d] = date.split('-').map(Number);
+  const birth = reduce(d);
+  const lifeParts = { day: d, month: m, year: sumDigits(y) };
+  const lifeTotal = lifeParts.day + lifeParts.month + lifeParts.year;
+  const life = reduce(lifeTotal);
+  const soulRaw = valueName(name, 'vowels');
+  const outerRaw = valueName(name, 'consonants');
+  const soul = reduce(soulRaw);
+  const outer = reduce(outerRaw);
+  const powerRaw = valueName(name, 'all');
+  const power = reduce(powerRaw);
+  const cycles = personalCycle(date, lifeTotal, powerRaw);
+
+  $('resultName').textContent = name + ' · ' + formatBirthDate(date);
+  renderLetterMap(name);
+  function formatReductionSteps(raw) {
+    let n = Number(raw);
+    const steps = [String(n)];
+    while (n > 9 && !MASTER_NUMBERS.includes(n)) {
+      n = sumDigits(n);
+      steps.push(String(n));
+    }
+    return steps.join(' → ');
+  }
+  const birthCalc = d > 9 && !MASTER_NUMBERS.includes(d)
+    ? `(${formatReductionSteps(d)})`
+    : `(${d})`;
+  const lifeAllDigits = [...String(d), ...String(m), ...String(y)].join(' + ');
+  const lifeDigitTotal = sumDigits(d) + sumDigits(m) + sumDigits(y);
+  const lifeCalc = `Dia, mês e ano (${lifeAllDigits} = ${formatReductionSteps(lifeDigitTotal)})`;
+  const soulCalc = `Vogais (${formatReductionSteps(soulRaw)})`;
+  const outerCalc = `Consoantes (${formatReductionSteps(outerRaw)})`;
+  const powerCalc = `Nome completo (${formatReductionSteps(powerRaw)})`;
+
+  $('grid').replaceChildren(
+    addCard('Dia de nascimento', birth, birthCalc),
+    addCard('Lição de vida', life, lifeCalc),
+    addCard('Número da alma', soul, soulCalc),
+    addCard('Personalidade exterior', outer, outerCalc),
+    addCard('Número de poder', power, powerCalc)
+  );
+  const nameBalance = renderNameBalance(name);
+  renderResultReadings([birth, life, soul, outer, power]);
+  renderPersonalCycle(cycles);
+
+  applyAccessScope();
+  $('results').classList.add('show');
+  const skipSave = adminExplicitlyAuthenticated && $('adminNoSaveCheck')?.checked;
+  if (skipSave) {
+    saveStatus.textContent = 'Modo admin ativo: cálculo realizado sem salvar no arquivo permanente.';
+  } else {
+    saveStatus.textContent = 'Atualizando o arquivo permanente do INKMAYIM…';
+  }
+
+  try {
+    const saved = skipSave ? 'skipped' : await saveCalculatedMap({
+      name,
+      birthDate: date,
+      results: {
+        dia_de_nascimento: birth,
+        licao_de_vida: life,
+        numero_da_alma: soul,
+        personalidade_exterior: outer,
+        numero_de_poder: power,
+        somas: { alma: soulRaw, personalidade: outerRaw, numero_de_poder: powerRaw, licao_de_vida: lifeTotal },
+        formulas: {
+          licao_de_vida: d + ' + ' + m + ' + ' + lifeParts.year + ' = ' + lifeTotal,
+          numero_de_poder: 'soma das letras do nome completo = ' + powerRaw
+        },
+        ciclos_pessoais: {
+          ano_de_referencia: cycles.referenceYear,
+          ano_pessoal: cycles.personalYear,
+          calculo_ano_pessoal: sumDigits(d) + ' + ' + sumDigits(m) + ' + ' + sumDigits(cycles.referenceYear) + ' = ' + cycles.personalYear,
+          inicio_ciclo: dateBR(cycles.start),
+          fim_ciclo: dateBR(new Date(cycles.end.getTime() - 86400000)),
+          idade_no_inicio: cycles.age,
+          quadrimestres: cycles.periodValues.map((value, i) => ({
+            periodo: i + 1,
+            numero: value,
+            calculo: cycles.periodFormulas[i].expression + '; redução: ' + value,
+            inicio: dateBR(cycles.periodStarts[i]),
+            fim: dateBR(new Date(cycles.periodEnds[i].getTime() - 86400000))
+          })),
+          mes_pessoal: cycles.personalMonth,
+          calculo_mes_pessoal: cycles.personalYearRaw + ' + ' + cycles.currentMonthNumber + ' = ' + cycles.personalMonthRaw + ' → ' + cycles.personalMonth,
+          mes_calendario: cycles.currentMonthNumber,
+          dia_pessoal: cycles.personalDay,
+          calculo_dia_pessoal: cycles.personalMonthRaw + ' + ' + cycles.currentDayNumber + ' = ' + cycles.personalDayRaw + ' → ' + cycles.personalDay
+        },
+        equilibrio_do_nome: {
+          intensificados: nameBalance.intensified,
+          ausentes: nameBalance.absent,
+          contagem: nameBalance.counts
+        }
+      }
+    });
+    if (saved === 'skipped') {
+      // já informado acima
+    } else if (saved === true) {
+      saveStatus.textContent = 'Mapa registrado no histórico permanente do INKMAYIM.';
+    } else if (saved === 'duplicate_blocked') {
+      saveStatus.textContent = 'Mapa calculado. Para salvar cada recálculo no histórico, remova a restrição UNIQUE da tabela no Supabase.';
+    } else {
+      saveStatus.textContent = 'O mapa foi calculado, mas não foi possível registrar no arquivo permanente. O resultado continua disponível nesta página.';
+    }
+  } catch (e) {
+    console.error(e);
+    saveStatus.textContent = 'O mapa foi calculado, mas ocorreu um erro ao atualizar o arquivo permanente. O resultado continua disponível nesta página.';
+  }
+  $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+// Eventos da Calculadora e Modais
+$('calculate').addEventListener('click', () => {
+  const name = fullnameInput.value.trim().toLocaleUpperCase('pt-BR');
+  const date = birthInput.value;
+  $('error').textContent = '';
+  $('mapSaveStatus').textContent = '';
+  if (!name || !date) {
+    $('error').textContent = 'Preenche o nome completo e a data de nascimento.';
+    return;
+  }
+  if (!normalizeName(name)) {
+    $('error').textContent = 'Insere um nome com letras para realizar o cálculo.';
+    return;
+  }
+  if (!isValidDateISO(date)) {
+    $('error').textContent = 'Confere a data de nascimento.';
+    return;
+  }
+  $('confirmMapName').textContent = name;
+  $('confirmMapBirth').textContent = formatBirthDate(date);
+  confirmMapDialog.showModal();
+});
+
+$('editMapData').addEventListener('click', () => {
+  confirmMapDialog.close();
+  fullnameInput.focus();
+});
+$('confirmCalculate').addEventListener('click', () => {
+  confirmMapDialog.close();
+  calculate();
+});
+confirmMapDialog.addEventListener('click', e => {
+  if (e.target === confirmMapDialog) confirmMapDialog.close();
+});
+
+$('clearMapFields').addEventListener('click', () => {
+  fullnameInput.value = '';
+  birthInput.value = '';
+  $('error').textContent = '';
+  $('mapSaveStatus').textContent = '';
+  $('results').classList.remove('show');
+  $('resultName').textContent = '';
+  $('letterWords').replaceChildren();
+  $('grid').replaceChildren();
+  $('readingCards').replaceChildren();
+  $('cycleGrid').replaceChildren();
+  $('cyclePeriods').replaceChildren();
+  $('nameFreqList')?.replaceChildren();
+  $('nameBalanceGrid').replaceChildren();
+  $('cycleDates').textContent = '';
+  $('copy').textContent = 'Copiar resultados';
+  fullnameInput.focus();
+});
+
+['privacyLink', 'privacyFooterLink', 'confirmPrivacyLink'].forEach(id => {
+  $(id)?.addEventListener('click', e => {
+    e.preventDefault();
+    privacyDialog.showModal();
+  });
+});
+$('closePrivacy').addEventListener('click', () => privacyDialog.close());
+privacyDialog.addEventListener('click', e => {
+  if (e.target === privacyDialog) privacyDialog.close();
+});
+
+
+const screenReportDialog = $('screenReportDialog');
+let lastScreenReportHtml = '';
+let lastScreenReportFilename = 'relatorio-inkmayim.html';
+
+function escapeHtml(v) {
+  return String(v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function buildOption2ReportMarkup() {
+  const fullHeader = ($('resultName').textContent || fullnameInput.value || 'Mapa Numerológico').trim();
+  const [rawNamePart, rawBirthPart] = fullHeader.split(' · ');
+  const displayName = (rawNamePart || fullHeader).trim();
+  const displayBirth = (rawBirthPart || formatBirthDate(birthInput.value)).trim();
+
+  const cards = [...$('grid').querySelectorAll('.result-card')].map(c => ({
+    label: c.querySelector('.label')?.textContent || '',
+    value: c.querySelector('.value')?.textContent || '',
+    calc: c.querySelector('.method')?.textContent || '',
+    master: c.classList.contains('master')
+  }));
+
+  const words = [...$('letterWords').querySelectorAll('.letter-word')].map(w =>
+    [...w.querySelectorAll('.letter-unit')].map(u => ({
+      ch: u.querySelector('b')?.textContent || '',
+      num: u.querySelector('span')?.textContent || '',
+      vowel: u.classList.contains('is-vowel')
+    }))
+  );
+
+  const readings = [...$('readingCards').querySelectorAll('.reading-card')].map((r, idx) => ({
+    title: r.querySelector('h5')?.textContent?.split('·')[0].trim() || '',
+    number: cards[idx]?.value || '',
+    calc: cards[idx]?.calc || '',
+    sub: r.querySelector('.reading-subtitle')?.textContent || '',
+    bodyHtml: r.querySelector('.reading-full')?.innerHTML || ('<p>' + escapeHtml(r.querySelector('.reading-note')?.textContent || 'Descrição ainda não preenchida para este resultado.') + '</p>')
+  }));
+
+  const cycles = [...$('cycleGrid').querySelectorAll('.cycle-card')].map(c => ({
+    label: c.querySelector('.cycle-label')?.textContent || '',
+    val: c.querySelector('.cycle-value')?.textContent || '',
+    desc: c.querySelector('.cycle-detail')?.textContent || ''
+  }));
+
+  const periods = [...$('cyclePeriods').querySelectorAll('.cycle-period')].map(p => ({
+    title: p.querySelector('strong')?.textContent?.replace(/Atual$/i, '').trim() || '',
+    val: p.querySelector('b')?.textContent || '',
+    dates: [...p.querySelectorAll('small')].slice(-1)[0]?.textContent || '',
+    kw: p.querySelector('.period-keywords')?.textContent || '',
+    active: p.classList.contains('is-active')
+  }));
+
+  const counts = getNameNumberCounts(fullnameInput.value || displayName);
+  const intensified = [];
+  const absent = [];
+  for (let n = 1; n <= 9; n++) {
+    if (counts[n] >= 3) intensified.push(`${n} (${counts[n]}x)`);
+    if (counts[n] === 0) absent.push(n);
+  }
+
+  const emblemSvg = '<svg class="mono-cover-emblem" viewBox="0 0 200 200" fill="none" stroke="#8f7e5b" stroke-width="0.9"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 3"/><circle cx="100" cy="100" r="48"/><polygon points="100,14 174,143 26,143"/><polygon points="100,186 174,57 26,57"/><circle cx="100" cy="100" r="8" fill="#8f7e5b" fill-opacity="0.16"/></svg>';
+
+  const wrapPage = (inner, pageNum) =>
+    '<section class="mono-page">' +
+      '<div class="mono-frame">' +
+        '<div class="mono-header">INKMAYIM · LEITURA NUMEROLÓGICA</div>' +
+        inner +
+        '<div class="mono-footer">INKMAYIM.COM.BR · PÁGINA ' + pageNum + '</div>' +
+      '</div>' +
+    '</section>';
+
+  const page1 = wrapPage(
+    '<div class="mono-cover-body">' +
+      emblemSvg +
+      '<div class="mono-cover-kicker">MAPA NUMEROLÓGICO PITAGÓRICO</div>' +
+      '<h1 class="mono-cover-name">' + escapeHtml(displayName) + '</h1>' +
+      (displayBirth ? '<p class="mono-cover-birth">' + escapeHtml(displayBirth) + '</p>' : '') +
+      '<div class="mono-cover-rule"></div>' +
+      '<p class="mono-cover-note">“A evolução é a lei da vida; o Número é a lei do universo; a Unidade é a lei de Deus.”</p>' +
+    '</div>',
+    1
+  );
+
+  const page2 = wrapPage(
+    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+      '<div class="mono-chapter-top">' +
+        '<h2 class="mono-chapter-title">O Mapa em Números</h2>' +
+        '<div class="mono-diamond-rule"><span></span></div>' +
+        '<p class="mono-chapter-sub">Síntese dos cinco pilares numerológicos extraídos do nome completo e da data de nascimento.</p>' +
+      '</div>' +
+      '<div class="mono-kpis">' + cards.map(c =>
+        '<div class="mono-kpi' + (c.master ? ' is-master' : '') + '">' +
+          '<div class="mono-kpi-label">' + escapeHtml(c.label) + '</div>' +
+          '<div class="mono-kpi-val">' + escapeHtml(c.value) + '</div>' +
+          '<div class="mono-kpi-calc">' + escapeHtml(c.calc) + '</div>' +
+        '</div>'
+      ).join('') + '</div>' +
+      (words.length
+        ? '<div class="mono-letters-box">' + words.map(w =>
+            '<div class="mono-word">' + w.map(u =>
+              '<div class="mono-tile' + (u.vowel ? ' is-vowel' : '') + '"><b>' + escapeHtml(u.ch) + '</b><span>' + escapeHtml(u.num) + '</span></div>'
+            ).join('') + '</div>'
+          ).join('') + '</div>'
+        : '') +
+    '</div>',
+    2
+  );
+
+  const chapterPages = readings.map((r, i) =>
+    wrapPage(
+      '<div style="flex:1;display:flex;flex-direction:column;">' +
+        '<div class="mono-chapter-top">' +
+          '<div class="mono-big-num">' + escapeHtml(r.number) + '</div>' +
+          '<h2 class="mono-chapter-title">' + escapeHtml(r.title) + '</h2>' +
+          '<div class="mono-diamond-rule"><span></span></div>' +
+          '<p class="mono-chapter-sub">' + escapeHtml(r.sub) + '</p>' +
+          (r.calc ? '<div class="mono-calc-box">' + escapeHtml(r.calc) + '</div>' : '') +
+        '</div>' +
+        '<div class="mono-prose">' + r.bodyHtml + '</div>' +
+      '</div>',
+      3 + i
+    )
+  ).join('');
+
+  const page8 = wrapPage(
+    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+      '<div class="mono-chapter-top">' +
+        '<h2 class="mono-chapter-title">Ciclos Pessoais</h2>' +
+        '<div class="mono-diamond-rule"><span></span></div>' +
+        '<p class="mono-chapter-sub">' + escapeHtml($('cycleDates').textContent || '') + '</p>' +
+      '</div>' +
+      '<div class="mono-grid-2">' + cycles.map(c =>
+        '<div class="mono-card"><small>' + escapeHtml(c.label) + '</small><b>' + escapeHtml(c.val) + '</b><p>' + escapeHtml(c.desc) + '</p></div>'
+      ).join('') + '</div>' +
+      '<div class="mono-grid-3">' + periods.map(p =>
+        '<div class="mono-card' + (p.active ? ' is-active' : '') + '">' +
+          '<small>' + escapeHtml(p.title) + (p.active ? ' · ATUAL' : '') + '</small>' +
+          '<b>' + escapeHtml(p.val) + '</b>' +
+          '<p style="margin-bottom:2mm;">' + escapeHtml(p.dates) + '</p>' +
+          '<p style="color:#8f7e5b;">' + escapeHtml(p.kw) + '</p>' +
+        '</div>'
+      ).join('') + '</div>' +
+    '</div>',
+    8
+  );
+
+  const freqRowsHtml = [1,2,3,4,5,6,7,8,9].map(n => {
+    const c = counts[n];
+    const track = c === 0
+      ? '<div class="mono-freq-track is-absent"></div>'
+      : '<div class="mono-freq-track">' + Array.from({ length: Math.min(c, 9) }).map(() => '<span class="mono-freq-dot"></span>').join('') + '</div>';
+    const tag = c === 0 ? 'Ausente' : c >= 3 ? `Intensificado (${c}x)` : `${c}x`;
+    return '<div class="mono-freq-row"><div class="mono-freq-num">' + n + '</div>' + track + '<div class="mono-freq-tag">' + tag + '</div></div>';
+  }).join('');
+
+  const page9 = wrapPage(
+    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+      '<div class="mono-chapter-top">' +
+        '<h2 class="mono-chapter-title">Equilíbrio do Nome</h2>' +
+        '<div class="mono-diamond-rule"><span></span></div>' +
+        '<p class="mono-chapter-sub">Frequência dos números de 1 a 9 presentes nas letras do nome completo.</p>' +
+      '</div>' +
+      '<div class="mono-freq-list">' + freqRowsHtml + '</div>' +
+      '<div class="mono-grid-2">' +
+        '<div class="mono-card"><small>Intensificados (3+ vezes)</small><b>' + (intensified.length ? intensified.map(x => x.split(' ')[0]).join(', ') : '—') + '</b><p>' + (intensified.length ? escapeHtml(intensified.join(', ')) : 'Nenhum número aparece 3 ou mais vezes.') + '</p></div>' +
+        '<div class="mono-card"><small>Ausentes</small><b>' + (absent.length ? absent.join(', ') : '—') + '</b><p>' + (absent.length ? 'Qualidades convidadas ao cultivo consciente ao longo da vida.' : 'Todos os números de 1 a 9 estão presentes no nome.') + '</p></div>' +
+      '</div>' +
+    '</div>',
+    9
+  );
+
+  return '<div class="mono-report">' + page1 + page2 + chapterPages + page8 + page9 + '</div>';
+}
+
+$('savePdf')?.addEventListener('click', () => {
+  const scope = adminExplicitlyAuthenticated ? 'combo' : (window.__inkmayimDeliveredSku || 'sample');
+  if (scope === 'sample') {
+    $('sampleLockBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (!$('results').classList.contains('show')) return;
+  const bodyMarkup = buildOption2ReportMarkup();
+  $('screenReportBody').innerHTML = bodyMarkup;
+
+  const rawName = (fullnameInput.value || 'mapa-numerologico').trim();
+  const safeName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'mapa-numerologico';
+  lastScreenReportFilename = 'INKMAYIM-relatorio-' + safeName + '.html';
+
+  const styles = document.querySelector('style')?.textContent || '';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+
+  screenReportDialog.showModal();
+});
+
+$('closeScreenReport')?.addEventListener('click', () => screenReportDialog.close());
+screenReportDialog?.addEventListener('click', e => { if (e.target === screenReportDialog) screenReportDialog.close(); });
+
+$('printReportPdf')?.addEventListener('click', () => {
+  document.body.classList.add('printing-report');
+  const cleanup = () => {
+    document.body.classList.remove('printing-report');
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+  setTimeout(cleanup, 1500);
+});
+
+
+function applyAccessScope() {
+  const resultsEl = $('results');
+  if (!resultsEl) return;
+  const scope = adminExplicitlyAuthenticated ? 'combo' : (window.__inkmayimDeliveredSku || 'sample');
+  const isSample = scope === 'sample';
+
+  resultsEl.classList.remove('is-sample-mode', 'is-scope-mapa', 'is-scope-ciclos');
+  if (isSample) {
+    resultsEl.classList.add('is-sample-mode');
+  } else if (scope === 'mapa') {
+    resultsEl.classList.add('is-scope-mapa');
+  } else if (scope === 'ciclos') {
+    resultsEl.classList.add('is-scope-ciclos');
+  }
+
+  if ($('sampleLockBox')) $('sampleLockBox').hidden = !isSample;
+  if ($('mapaLockedNote')) $('mapaLockedNote').hidden = scope !== 'ciclos';
+  if ($('ciclosLockedNote')) $('ciclosLockedNote').hidden = scope !== 'mapa';
+
+  const openReportBtn = $('savePdf');
+  const unlockBtn = $('unlockReportBtn');
+  const buyMapaBtn = $('buyMapaBtn');
+  if (openReportBtn) {
+    openReportBtn.hidden = isSample;
+    openReportBtn.disabled = isSample;
+  }
+  if (unlockBtn) unlockBtn.hidden = !isSample;
+  if (buyMapaBtn) buyMapaBtn.hidden = !isSample;
+}
+
+const checkoutDialog = $('checkoutDialog');
+function openCheckoutDialog() {
+  if (!checkoutDialog) return;
+  const nome = (fullnameInput.value || '').trim();
+  const data = (birthInput.value || '').trim();
+  if (!nome || !data) {
+    $('error').textContent = 'Calcule o seu mapa primeiro para vincular a compra aos seus dados.';
+    fullnameInput.focus();
+    return;
+  }
+  $('checkoutStatus').textContent = '';
+  $('checkoutStatus').classList.remove('ok');
+  checkoutDialog.showModal();
+  $('checkoutEmail')?.focus();
+}
+
+$('buyMapaBtn')?.addEventListener('click', openCheckoutDialog);
+$('unlockReportBtn')?.addEventListener('click', openCheckoutDialog);
+$('closeCheckoutDialogBtn')?.addEventListener('click', () => checkoutDialog?.close());
+checkoutDialog?.addEventListener('click', e => {
+  if (e.target === checkoutDialog) checkoutDialog.close();
+});
+
+$('checkoutForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = ($('checkoutEmail')?.value || '').trim().toLowerCase();
+  const nome_completo = (fullnameInput.value || '').trim().toLocaleUpperCase('pt-BR');
+  const data_nascimento = (birthInput.value || '').trim();
+  const statusEl = $('checkoutStatus');
+  const submitBtn = $('submitCheckoutBtn');
+
+  if (!email) {
+    statusEl.textContent = 'Informe um e-mail válido.';
+    statusEl.classList.remove('ok');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  statusEl.textContent = 'Gerando link de pagamento no Mercado Pago…';
+  statusEl.classList.remove('ok');
+
+  try {
+    const res = await fetch(SUPABASE_URL + '/functions/v1/criar-checkout-mp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({
+        email,
+        nome_completo,
+        data_nascimento,
+        sku: 'mapa'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.checkout_url) {
+      throw new Error(data.error || 'Não foi possível iniciar o pagamento.');
+    }
+    statusEl.textContent = 'Redirecionando para o Mercado Pago…';
+    statusEl.classList.add('ok');
+    window.location.href = data.checkout_url;
+  } catch (err) {
+    console.error('Erro ao criar checkout:', err);
+    statusEl.textContent = err.message || 'Erro ao conectar com o pagamento. Tente novamente.';
+    submitBtn.disabled = false;
+  }
+});
+
+const accessDialog = $('accessDialog');
+function openAccessDialog() {
+  if (!accessDialog) return;
+  $('accessStatus').textContent = '';
+  $('accessStatus').classList.remove('ok');
+  accessDialog.showModal();
+  $('accessEmail')?.focus();
+}
+
+$('openAccessModalBtn')?.addEventListener('click', openAccessDialog);
+document.querySelectorAll('[data-open-access]').forEach(btn => {
+  btn.addEventListener('click', openAccessDialog);
+});
+$('closeAccessDialogBtn')?.addEventListener('click', () => accessDialog?.close());
+accessDialog?.addEventListener('click', e => {
+  if (e.target === accessDialog) accessDialog.close();
+});
+
+$('accessForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = ($('accessEmail')?.value || '').trim().toLowerCase();
+  const pedido = ($('accessOrderId')?.value || '').trim();
+  const statusEl = $('accessStatus');
+  const submitBtn = $('submitAccessBtn');
+
+  if (!email || !pedido) {
+    statusEl.textContent = 'Preencha o e-mail e o ID do pagamento/pedido.';
+    statusEl.classList.remove('ok');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  statusEl.textContent = 'Validando acesso…';
+  statusEl.classList.remove('ok');
+
+  try {
+    const { data, error } = await supabaseClient.rpc('consultar_acesso', {
+      p_email: email,
+      p_pedido: pedido
+    });
+    if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row || !row.sku) {
+      statusEl.textContent = 'Acesso não encontrado. Confira o e-mail e o ID do pedido.';
+      return;
+    }
+
+    const validSku = ['mapa', 'ciclos', 'combo'].includes(row.sku) ? row.sku : 'mapa';
+    window.__inkmayimDeliveredSku = validSku;
+    if (row.nome_completo) fullnameInput.value = String(row.nome_completo).toLocaleUpperCase('pt-BR');
+    if (row.data_nascimento) birthInput.value = row.data_nascimento;
+
+    statusEl.textContent = 'Acesso liberado! Carregando seu relatório…';
+    statusEl.classList.add('ok');
+    accessDialog.close();
+
+    if (fullnameInput.value && birthInput.value) {
+      await calculate();
+    } else {
+      applyAccessScope();
+    }
+  } catch (err) {
+    console.error('Erro ao consultar acesso:', err);
+    statusEl.textContent = 'Não foi possível validar agora. Tente novamente em instantes.';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+async function tryRedeemReportToken() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('t');
+  if (!token) return;
+  try {
+    const res = await fetch(SUPABASE_URL + '/functions/v1/resgatar-relatorio?t=' + encodeURIComponent(token));
+    if (!res.ok) return;
+    const payload = await res.json();
+    if (!payload?.nome_completo || !payload?.data_nascimento) return;
+    window.__inkmayimDeliveredSku = payload.sku || 'combo';
+    fullnameInput.value = String(payload.nome_completo).toLocaleUpperCase('pt-BR');
+    birthInput.value = payload.data_nascimento;
+    await calculate();
+    $('savePdf')?.click();
+  } catch (err) {
+    console.error('Erro ao resgatar relatório:', err);
+  }
+}
+
+$('copy').addEventListener('click', () => {
+  const cards = [...$('grid').children].map(x => x.querySelector('.label').textContent + ': ' + x.querySelector('.value').textContent);
+  const readings = [...$('readingCards').querySelectorAll('.reading-card')].map(x => x.querySelector('h5').textContent + '\n' + x.querySelector('.reading-excerpt,.reading-note').textContent);
+  const cycles = [...$('cycleGrid').children].map(x => x.querySelector('.cycle-label').textContent + ': ' + x.querySelector('.cycle-value').textContent + ' (' + x.querySelector('.cycle-detail').textContent + ')');
+  const periods = [...$('cyclePeriods').children].map(x => x.querySelector('strong').textContent + ': ' + x.querySelector('b').textContent + ' · ' + [...x.querySelectorAll('small')].map(y => y.textContent).join(' · '));
+  const txt = 'Mapa numerológico INKMAYIM\n' + $('resultName').textContent + '\n' + cards.join('\n') + '\n\nCICLOS PESSOAIS\n' + $('cycleDates').textContent + '\n' + cycles.join('\n') + '\n' + periods.join('\n') + '\n\n' + readings.join('\n\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt)
+      .then(() => $('copy').textContent = 'Copiado ✓')
+      .catch(() => $('copy').textContent = 'Não foi possível copiar automaticamente');
+  } else {
+    $('copy').textContent = 'Cópia não disponível neste navegador';
+  }
+});
+
+// Painel Administrativo e Editor
+editorNumbers.forEach(n => {
+  const o = document.createElement('option');
+  o.value = n;
+  o.textContent = n + (MASTER_NUMBERS.includes(n) ? ' · Mestre' : '');
+  editNumber.append(o);
+});
+
+function getDescription(n, pos) {
+  const key = normalizeDescriptionPosition(pos);
+  if (key === 'GERAL') return resultReadingDB.general[String(n)] || '';
+  return key === 'root' ? (resultReadingDB.root[String(n)] || '') : (resultReadingDB.positions[String(n)]?.[key] || '');
+}
+function loadEditorField() {
+  editText.value = getDescription(Number(editNumber.value), editPosition.value);
+  renderNumberTabs();
+  renderPositionTabs();
+}
+function renderNumberTabs() {
+  if (!numberTabs) return;
+  numberTabs.replaceChildren();
+  for (const n of editorNumbers) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'number-tab' + (String(n) === String(editNumber.value) ? ' active' : '') + (MASTER_NUMBERS.includes(n) ? ' master' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(n) === String(editNumber.value));
+    b.textContent = String(n);
+    b.addEventListener('click', () => {
+      editNumber.value = String(n);
+      loadEditorField();
+    });
+    numberTabs.append(b);
+  }
+}
+function renderPositionTabs() {
+  if (!positionTabs) return;
+  positionTabs.replaceChildren();
+  let filled = 0;
+  const num = Number(editNumber.value);
+  const applicablePositions = editorPositions.filter(p => !(p.key === 'root' && num === 33));
+  for (const p of applicablePositions) {
+    const content = getDescription(num, p.key);
+    if (content) filled++;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'position-tab' + (editPosition.value === p.key ? ' active' : '');
+    b.setAttribute('aria-pressed', String(editPosition.value === p.key));
+    const label = document.createElement('span');
+    label.textContent = p.label;
+    const status = document.createElement('small');
+    status.textContent = content ? 'Descrição cadastrada' : 'Ainda vazia';
+    b.append(label, status);
+    b.addEventListener('click', () => {
+      editPosition.value = p.key;
+      loadEditorField();
+    });
+    positionTabs.append(b);
+  }
+  const summary = $('tabSummary');
+  if (summary) {
+    const kind = MASTER_NUMBERS.includes(num) ? 'Número mestre' : 'Número';
+    summary.textContent = kind + ' ' + num + ' · ' + filled + ' de ' + applicablePositions.length + ' descrições cadastradas.';
+  }
+}
+
+editNumber.addEventListener('change', () => {
+  if (editPosition.value === 'root' && Number(editNumber.value) === 33) {
+    editPosition.value = 'GERAL';
+  }
+  loadEditorField();
+});
+editPosition.addEventListener('change', loadEditorField);
+
+$('previewDescription').addEventListener('click', () => {
+  const text = editText.value.trim();
+  $('descriptionPreviewTitle').textContent = 'Visualização · Número ' + editNumber.value + ' · ' + (editPosition.options[editPosition.selectedIndex]?.text || 'Descrição');
+  $('descriptionPreviewContent').innerHTML = text
+    ? renderMarkdown(text)
+    : '<p style="color:var(--muted);font-style:italic">Ainda não há conteúdo neste campo para visualizar.</p>';
+  descriptionPreviewDialog.showModal();
+});
+$('closeDescriptionPreview').addEventListener('click', () => descriptionPreviewDialog.close());
+descriptionPreviewDialog.addEventListener('click', e => {
+  if (e.target === descriptionPreviewDialog) descriptionPreviewDialog.close();
+});
+
+$('clearDescription').addEventListener('click', () => {
+  editText.value = '';
+  editText.focus();
+  editorStatus.textContent = 'Campo limpo. A descrição existente só será removida do banco se você apagar o registro por outro fluxo.';
+});
+
+$('saveDescription').addEventListener('click', async () => {
+  const n = Number(editNumber.value);
+  const pos = editPosition.value;
+  const descricao = editText.value.trim();
+  if (!descricao) {
+    editorStatus.textContent = 'Escreve uma descrição antes de salvar.';
+    return;
+  }
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session) {
+    editorStatus.textContent = 'Entra no editor antes de salvar.';
+    return;
+  }
+  const button = $('saveDescription');
+  button.disabled = true;
+  editorStatus.textContent = 'Salvando no banco…';
+  try {
+    await saveDescriptionToSupabase(n, pos, descricao);
+    await loadDescriptionsFromSupabase();
+    editorStatus.textContent = 'Descrição salva no banco online. ✓';
+  } catch (e) {
+    console.error(e);
+    editorStatus.textContent = 'Não foi possível salvar. Verifica tua sessão e as políticas do Supabase.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// Arquivo de Mapas
+function formatSavedMapCreatedAt(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? value : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+}
+async function openSavedMapInCalculator(mapRecord) {
+  if (!mapRecord) return;
+  fullnameInput.value = (mapRecord.nome_completo || '').toLocaleUpperCase('pt-BR');
+  birthInput.value = mapRecord.data_nascimento || '';
+  await calculate();
+  const res = $('results');
+  if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function deleteSavedMapGroup(records) {
+  const list = Array.isArray(records) ? records.filter(r => r?.id) : [records].filter(r => r?.id);
+  if (!list.length) return;
+  const label = list[0].nome_completo || 'este mapa';
+  const msg = list.length > 1
+    ? 'Deseja realmente excluir os ' + list.length + ' cálculos registrados no histórico de "' + label + '"? Esta ação não pode ser desfeita.'
+    : 'Deseja realmente excluir o mapa de "' + label + '"? Esta ação não pode ser desfeita.';
+  if (!window.confirm(msg)) return;
+
+  const status = $('mapsStatus');
+  status.textContent = 'Excluindo registro(s)…';
+  const ids = list.map(r => r.id);
+  const { error } = await supabaseClient
+    .from('mapas_numerologicos')
+    .delete()
+    .in('id', ids);
+
+  if (error) {
+    console.error('Erro ao excluir mapa:', error);
+    status.textContent = 'Não foi possível excluir o mapa. Verifique as permissões de DELETE no Supabase.';
+    return;
+  }
+
+  const idSet = new Set(ids);
+  savedMapsCache = savedMapsCache.filter(m => !idSet.has(m.id));
+  status.textContent = list.length > 1 ? list.length + ' cálculos excluídos com sucesso.' : 'Mapa excluído com sucesso.';
+  renderSavedMaps();
+}
+
+function renderSavedMaps() {
+  const target = $('savedMapsList');
+  if (!target) return;
+  target.replaceChildren();
+  const query = $('mapSearch').value.trim().toLocaleLowerCase('pt-BR');
+  const filtered = savedMapsCache.filter(m => (m.nome_completo || '').toLocaleLowerCase('pt-BR').includes(query));
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.className = 'maps-status';
+    empty.textContent = query ? 'Nenhum mapa encontrado com esse nome.' : 'Ainda não há mapas salvos no arquivo.';
+    target.append(empty);
+    $('mapsPaginationNote').textContent = '';
+    return;
+  }
+
+  // Agrupa registros duplicados (mesmo nome normalizado + data de nascimento)
+  const groupsMap = new Map();
+  for (const mapRecord of filtered) {
+    const normName = (mapRecord.nome_completo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toUpperCase();
+    const key = normName + '|' + (mapRecord.data_nascimento || '');
+    if (!groupsMap.has(key)) {
+      groupsMap.set(key, []);
+    }
+    groupsMap.get(key).push(mapRecord);
+  }
+
+  const groups = Array.from(groupsMap.values());
+  for (const records of groups) {
+    const latest = records[0];
+    const card = document.createElement('article');
+    card.className = 'saved-map-card';
+    const top = document.createElement('div');
+    top.className = 'saved-map-top';
+    const name = document.createElement('strong');
+    name.textContent = latest.nome_completo || 'Nome não informado';
+    const time = document.createElement('time');
+    time.textContent = records.length > 1
+      ? 'Último cálculo em ' + formatSavedMapCreatedAt(latest.created_at)
+      : 'Calculado em ' + formatSavedMapCreatedAt(latest.created_at);
+    top.append(name, time);
+
+    const meta = document.createElement('div');
+    meta.className = 'saved-map-meta';
+    meta.textContent = 'Nascimento: ' + formatBirthDate(latest.data_nascimento) + (records.length > 1 ? ' · ' + records.length + ' cálculos unificados' : '');
+
+    const results = document.createElement('div');
+    results.className = 'saved-map-results';
+    const values = latest.resultados || {};
+    const items = [
+      ['Dia de nascimento', values.dia_de_nascimento],
+      ['Lição de vida', values.licao_de_vida],
+      ['Número da alma', values.numero_da_alma],
+      ['Personalidade exterior', values.personalidade_exterior],
+      ['Número de poder', values.numero_de_poder ?? values.linha_do_destino]
+    ];
+    for (const [label, value] of items) {
+      const cell = document.createElement('div');
+      cell.className = 'saved-map-result';
+      const l = document.createElement('span');
+      l.textContent = label;
+      const v = document.createElement('b');
+      v.textContent = value ?? '—';
+      cell.append(l, v);
+      results.append(cell);
+    }
+
+    card.append(top, meta, results);
+
+    if (records.length > 1) {
+      const historyBox = document.createElement('div');
+      historyBox.className = 'saved-map-history';
+      const historyTitle = document.createElement('div');
+      historyTitle.className = 'saved-map-history-title';
+      historyTitle.textContent = 'Datas em que foi gerado (' + records.length + ')';
+      const datesWrap = document.createElement('div');
+      datesWrap.className = 'saved-map-dates';
+      for (const rec of records) {
+        const pill = document.createElement('span');
+        pill.className = 'saved-map-date-pill';
+        pill.textContent = formatSavedMapCreatedAt(rec.created_at);
+        datesWrap.append(pill);
+      }
+      historyBox.append(historyTitle, datesWrap);
+      card.append(historyBox);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'saved-map-actions';
+
+    const viewBtn = document.createElement('button');
+    viewBtn.type = 'button';
+    viewBtn.className = 'cta secondary';
+    viewBtn.textContent = 'Ver mapa completo';
+    viewBtn.addEventListener('click', () => openSavedMapInCalculator(latest));
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'cta secondary danger-btn';
+    deleteBtn.textContent = records.length > 1 ? 'Excluir histórico (' + records.length + ')' : 'Excluir';
+    deleteBtn.addEventListener('click', () => deleteSavedMapGroup(records));
+
+    actions.append(viewBtn, deleteBtn);
+    card.append(actions);
+    target.append(card);
+  }
+  $('mapsPaginationNote').textContent = 'Mostrando ' + groups.length + ' mapa(s) único(s) (' + filtered.length + ' registro(s) no total carregado).' + (savedMapsHasMore ? ' Use “Carregar mapas mais antigos” para continuar consultando o arquivo.' : '');
+}
+
+async function loadSavedMaps(reset = true) {
+  const status = $('mapsStatus');
+  const moreButton = $('loadMoreMaps');
+  if (reset) {
+    savedMapsCache = [];
+    savedMapsOffset = 0;
+    savedMapsHasMore = false;
+    moreButton.hidden = true;
+  }
+  status.textContent = 'Carregando mapas…';
+  moreButton.disabled = true;
+  const start = savedMapsOffset;
+  const end = start + 199;
+  const { data, error } = await supabaseClient
+    .from('mapas_numerologicos')
+    .select('id,nome_completo,data_nascimento,resultados,created_at')
+    .order('created_at', { ascending: false })
+    .range(start, end);
+  moreButton.disabled = false;
+  if (error) {
+    console.error(error);
+    status.textContent = 'Não foi possível carregar os mapas. Verifica as permissões de acesso à tabela mapas_numerologicos no Supabase.';
+    return false;
+  }
+  const rows = data || [];
+  savedMapsCache = reset ? rows : savedMapsCache.concat(rows);
+  savedMapsOffset += rows.length;
+  savedMapsHasMore = rows.length === 200;
+  moreButton.hidden = !savedMapsHasMore;
+  status.textContent = savedMapsCache.length + ' mapa(s) carregado(s) no arquivo.';
+  renderSavedMaps();
+  return true;
+}
+
+$('refreshMaps').addEventListener('click', () => loadSavedMaps(true));
+$('loadMoreMaps').addEventListener('click', () => loadSavedMaps(false));
+$('mapSearch').addEventListener('input', renderSavedMaps);
+
+// Autenticação Administrativa
+function showAdminSection(section) {
+  const showDescriptions = section === 'descriptions';
+  descriptionEditor.hidden = !showDescriptions;
+  $('savedMaps').hidden = showDescriptions;
+  $('showDescriptions').classList.toggle('active', showDescriptions);
+  $('showDescriptions').setAttribute('aria-pressed', String(showDescriptions));
+  $('showSavedMaps').classList.toggle('active', !showDescriptions);
+  $('showSavedMaps').setAttribute('aria-pressed', String(!showDescriptions));
+  if (!showDescriptions) loadSavedMaps(true);
+}
+$('showDescriptions').addEventListener('click', () => showAdminSection('descriptions'));
+$('showSavedMaps').addEventListener('click', () => showAdminSection('maps'));
+
+function setAdminUI(user) {
+  const loginActions = authPanel.querySelector('.auth-actions');
+  if (user && adminExplicitlyAuthenticated) {
+    authUser.textContent = 'Conectada como: ' + user.email;
+    authUserRow.append(loginButton);
+    footerLoginArea.classList.add('admin-unlocked');
+    footerLoginArea.classList.add('login-open');
+    loginButton.textContent = 'Sair';
+    loginButton.setAttribute('aria-label', 'Encerrar sessão administrativa');
+    adminSectionSwitcher.hidden = false;
+    $('adminNoSaveWrap')?.classList.add('show');
+    $('results').classList.remove('is-sample-mode');
+    if ($('sampleLockBox')) $('sampleLockBox').hidden = true;
+    loadEditorField();
+    showAdminSection('descriptions');
+    resetAdminInactivityTimer();
+  } else {
+    stopAdminInactivityTimer();
+    loginActions.append(loginButton);
+    loginButton.textContent = 'Entrar';
+    loginButton.setAttribute('aria-label', 'Entrar na área administrativa');
+    footerLoginArea.classList.remove('admin-unlocked');
+    adminSectionSwitcher.hidden = true;
+    $('adminNoSaveWrap')?.classList.remove('show');
+    descriptionEditor.hidden = true;
+    $('savedMaps').hidden = true;
+    if (!user) {
+      adminExplicitlyAuthenticated = false;
+      savedMapsCache = [];
+      if ($('savedMapsList')) $('savedMapsList').replaceChildren();
+      authUser.textContent = '';
+    }
+  }
+}
+
+loginButton.addEventListener('click', async () => {
+  if (adminExplicitlyAuthenticated) {
+    loginButton.disabled = true;
+    authStatus.textContent = 'Encerrando sessão…';
+    await logoutAdmin('Sessão encerrada.');
+    loginButton.disabled = false;
+    return;
+  }
+  authStatus.textContent = 'Entrando…';
+  loginButton.disabled = true;
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: authEmail.value.trim(),
+    password: authPassword.value
+  });
+  loginButton.disabled = false;
+  if (error) {
+    authStatus.textContent = 'Não foi possível entrar. Confere o e-mail e a senha.';
+    console.error(error);
+    return;
+  }
+  adminExplicitlyAuthenticated = true;
+  authStatus.textContent = '';
+  setAdminUI(data.user);
+  await loadDescriptionsFromSupabase();
+  descriptionEditor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('loginLink').addEventListener('click', async e => {
+  e.preventDefault();
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session?.user) {
+    adminExplicitlyAuthenticated = true;
+    setAdminUI(session.user);
+    descriptionEditor.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  } else {
+    footerLoginArea.classList.add('login-open');
+    footerLoginArea.classList.remove('admin-unlocked');
+    authPanel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    authEmail.focus();
+  }
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  setAdminUI(session?.user || null);
+  if (initialDescriptionsLoaded && !session?.user) return;
+});
+
+// Roda interativa dos números
+const wheelMeanings = {
+  1: { title: 'A centelha da individualidade', text: 'O número 1 representa o princípio masculino, yang, e a força pioneira que parte em busca de experiências capazes de afirmar uma identidade própria. É energia original, positiva e criativa, em movimento constante, descobrindo suas capacidades. Por estar associado à iniciativa e à autonomia, convida a assumir a direção da própria força e a sustentar escolhas com coragem diante das oposições. É também o “eu sou”: autoconsciência, unidade e começo de uma ação.', keys: 'Originalidade · independência · iniciativa · criatividade · liderança · coragem' },
+  2: { title: 'O encontro das polaridades', text: 'O número 2 é o par, a união entre duas entidades distintas. Associado ao princípio feminino, yin, representa receptividade, gestação e a capacidade de acolher, reunir e assimilar. É diplomático e conciliador, buscando equilíbrio entre forças opostas por meio da cooperação, da parceria e do diálogo. Sua sensibilidade aos contrastes favorece a harmonia, o ritmo, a atenção aos detalhes e a compreensão das necessidades alheias. Pode, contudo, oscilar ou ter dificuldade em decidir.', keys: 'Adaptabilidade · diplomacia · sensibilidade · cooperação · parceria · harmonia' },
+  3: { title: 'A expressão que floresce', text: 'O número 3 reúne qualidades do 1 e do 2 e desperta a necessidade de expressão, comunicação e interação social. É uma vibração expansiva, criativa e diversificada, ligada à alegria de viver, ao entusiasmo e à imaginação. Seu magnetismo pessoal pode inspirar outras pessoas, enquanto a afinidade com a arte, a beleza, o prazer e o romance amplia suas experiências. A sociabilidade e a variedade são importantes para essa energia, que encontra na comunicação uma forma de manifestação.', keys: 'Expansão · sociabilidade · comunicação · imaginação · criatividade · entusiasmo' },
+  4: { title: 'A arquitetura da estabilidade', text: 'O número 4 simboliza a estrutura, a lei, o sistema e a ordem. Relacionado à terra e à natureza, representa firmeza, segurança e a construção de formas duradouras. É a energia que concentra esforços e organiza recursos para que possam produzir resultados concretos. A disciplina, a praticidade e a rotina tornam-se instrumentos para sustentar o trabalho e dar forma às ideias. Sua busca por segurança pode aproximá-lo de métodos convencionais e da necessidade de previsibilidade.', keys: 'Estrutura · trabalho · ordem · praticidade · construção · estabilidade · disciplina' },
+  5: { title: 'O movimento da liberdade', text: 'O número 5 representa liberdade, mudança e aventura. A curiosidade e a atividade constante favorecem a versatilidade, a capacidade de adaptação e a disposição para experimentar. Como ponto central do ciclo de 1 a 9, simboliza um momento de escolha: as experiências acumuladas oferecem informações para decidir os próximos passos. É associado à comunicação, à circulação entre grupos, às viagens, à promoção de ideias e à abertura a oportunidades. A multiplicidade de interesses pode, por vezes, dispersar a atenção.', keys: 'Liberdade · mudança · curiosidade · versatilidade · atividade · viagem · aventura' },
+  6: { title: 'A harmonia do cuidado', text: 'O número 6 é consciencioso e busca levar harmonia, verdade, justiça e equilíbrio ao ambiente. Amor, compaixão e compreensão orientam sua relação com os outros, favorecendo o cuidado, o aconselhamento, o ensino e o serviço. É associado às responsabilidades familiares e comunitárias, ao lar e à construção de relações próximas. Sua sensibilidade artística e seu senso de equilíbrio também podem encontrar expressão na criação de beleza e em formas próprias de contribuição à vida coletiva.', keys: 'Responsabilidade · família · serviço · amor · compaixão · aconselhamento · criatividade' },
+  7: { title: 'A busca pelo sentido', text: 'O número 7 procura respostas e deseja compreender os mistérios da existência. A análise, a contemplação e a construção de uma filosofia de vida pedem momentos de recolhimento, contato com a natureza e espaço para o pensamento. É associado à intuição, à investigação, à filosofia e aos interesses metafísicos ou místicos. A quietude permite organizar as experiências e aprofundar a compreensão. Pode preferir a solitude e vínculos com pessoas que compartilhem uma busca interior semelhante.', keys: 'Introspecção · intuição · análise · inspiração · filosofia · misticismo · quietude' },
+  8: { title: 'A consciência do poder', text: 'O número 8 está ligado ao poder, à responsabilidade e à capacidade de conduzir projetos no mundo material. A ambição, a perseverança e a visão ampla favorecem a superação de obstáculos, a organização e a realização de objetivos. Nesta tradição, relaciona-se ao princípio de causa e consequência — colher o que foi semeado — e à possibilidade de reconhecimento e recompensa pelo trabalho. O discernimento, o julgamento justo e os padrões éticos são fundamentais para uma expressão equilibrada dessa força.', keys: 'Poder · responsabilidade · perseverança · discernimento · organização · reconhecimento' },
+  9: { title: 'A sabedoria que retorna ao mundo', text: 'O número 9 representa altruísmo, compaixão e uma visão abrangente da vida. Depois de percorrer simbolicamente os ciclos anteriores, reúne experiências e conhecimentos que podem ser compartilhados em benefício de outras pessoas. Sua energia é generosa, paciente e tolerante, orientada ao serviço e a uma compreensão mais ampla das diferenças. Também simboliza conclusão: ao encerrar um ciclo e liberar o que já cumpriu seu papel, abre espaço para o início de outro.', keys: 'Amor · compaixão · paciência · universalidade · tolerância · serviço · conclusão' }
+};
+
+function showMeaning(n) {
+  wheel.querySelectorAll('.num-btn').forEach(b => b.setAttribute('aria-pressed', String(Number(b.textContent) === n)));
+  $('wheelNum').textContent = n;
+  $('wheelTitle').textContent = wheelMeanings[n].title;
+  $('wheelText').textContent = wheelMeanings[n].text;
+  $('wheelKeywords').textContent = 'Palavras-chave: ' + wheelMeanings[n].keys.replaceAll(' · ', ', ') + '.';
+}
+for (let n = 1; n <= 9; n++) {
+  const angle = (n - 1) * Math.PI * 2 / 9 - Math.PI / 2;
+  const btn = document.createElement('button');
+  btn.className = 'num-btn';
+  btn.type = 'button';
+  btn.textContent = n;
+  btn.setAttribute('aria-label', 'Explorar número ' + n);
+  btn.setAttribute('aria-pressed', String(n === 1));
+  btn.style.left = (50 + 41 * Math.cos(angle)) + '%';
+  btn.style.top = (50 + 41 * Math.sin(angle)) + '%';
+  btn.style.transform = 'translate(-50%,-50%)';
+  btn.addEventListener('click', () => showMeaning(n));
+  wheel.appendChild(btn);
+}
+showMeaning(1);
+
+// Animações de scroll
+document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+
+// Inicialização ordenada (sempre faz logout do admin ao atualizar/carregar a página)
+ensureDescriptionSlots();
+(async function init() {
+  try {
+    await supabaseClient.auth.signOut();
+  } catch (e) { console.error(e); }
+  adminExplicitlyAuthenticated = false;
+  setAdminUI(null);
+  try { await loadDescriptionsFromSupabase(); } catch (e) { console.error(e); }
+  try { if (typeof tryRedeemReportToken === 'function') await tryRedeemReportToken(); } catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>
