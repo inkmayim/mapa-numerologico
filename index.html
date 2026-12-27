@@ -374,7 +374,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .result-card .label{color:var(--muted);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:color .2s}
 .result-card .label:hover,.result-card .label:focus-visible{color:var(--gold);text-decoration:underline;outline:none}
 .result-card .value{font:3rem/1.15 var(--serif);color:var(--gold);margin:10px 0;font-variant-numeric:tabular-nums}
-.result-card .method{display:block;margin-top:4px;color:var(--muted);font-size:.72rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.result-card .method{display:block;margin-top:4px;color:var(--muted);font-size:.72rem;line-height:1.45;font-variant-numeric:tabular-nums;white-space:pre-line}
 .master-badge{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid rgba(203,183,141,.55);border-radius:999px;color:var(--gold);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase}
 .result-card.master{background:rgba(203,183,141,.07);border-color:rgba(203,183,141,.6)}
 .copy-row{text-align:center;margin-top:22px}
@@ -1049,7 +1049,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 6.5pt;
   color: #6e7570;
-  line-height: 1.35;
+  line-height: 1.4;
+  white-space: pre-line;
 }
 
 .mono-letters-box {
@@ -2594,14 +2595,14 @@ async function calculate() {
     return steps.join(' → ');
   }
   const birthCalc = d > 9 && !MASTER_NUMBERS.includes(d)
-    ? `(${formatReductionSteps(d)})`
-    : `(${d})`;
+    ? `(Dia)\n${formatReductionSteps(d)}`
+    : `(Dia)\n${d}`;
   const lifeAllDigits = [...String(d), ...String(m), ...String(y)].join(' + ');
   const lifeDigitTotal = sumDigits(d) + sumDigits(m) + sumDigits(y);
-  const lifeCalc = `Dia, mês e ano (${lifeAllDigits} = ${formatReductionSteps(lifeDigitTotal)})`;
-  const soulCalc = `Vogais (${formatReductionSteps(soulRaw)})`;
-  const outerCalc = `Consoantes (${formatReductionSteps(outerRaw)})`;
-  const powerCalc = `Nome completo (${formatReductionSteps(powerRaw)})`;
+  const lifeCalc = `(Dia, mês e ano)\n${lifeAllDigits} = ${formatReductionSteps(lifeDigitTotal)}`;
+  const soulCalc = `(Vogais)\n${formatReductionSteps(soulRaw)}`;
+  const outerCalc = `(Consoantes)\n${formatReductionSteps(outerRaw)}`;
+  const powerCalc = `(Nome completo)\n${formatReductionSteps(powerRaw)}`;
 
   $('grid').replaceChildren(
     addCard('Dia de nascimento', birth, birthCalc),
@@ -3691,4 +3692,4 @@ ensureDescriptionSlots();
 </script>
 </body>
 </html>
-Exibindo index-v5.html…
+Exibindo index-v6.html…
