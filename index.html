@@ -1591,6 +1591,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .blur-fake-line.gold{background:rgba(203,183,141,.35);width:44%;height:12px}
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -3539,7 +3540,306 @@ $('savePdf')?.addEventListener('click', () => {
   lastScreenReportFilename = 'INKMAYIM-relatorio-' + safeName + '.html';
 
   const styles = document.querySelector('style')?.textContent || '';
-  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div>
+<script>
+// === MÓDULO INTEGRADO: GERADOR DE PDF A4 (LEITURA COMENTADA · v3_5) ===
+(function integrarModuloPdfComentada() {
+  const MARGIN_MM = { top: 20, right: 18, bottom: 24, left: 18 };
+  const PAGE_WIDTH_MM = 210;
+  const PAGE_HEIGHT_MM = 297;
+  const USABLE_WIDTH_MM = PAGE_WIDTH_MM - MARGIN_MM.left - MARGIN_MM.right;
+  const FONT_SIZE_PT = 10.5;
+  const LINE_HEIGHT_MM = 5.6;
+  const HEADER_HEIGHT_MM = 12;
+  const FOOTER_HEIGHT_MM = 14;
+  const BODY_START_Y = MARGIN_MM.top + HEADER_HEIGHT_MM;
+  const BODY_END_Y = PAGE_HEIGHT_MM - MARGIN_MM.bottom - FOOTER_HEIGHT_MM;
+  const MAX_BODY_HEIGHT_MM = BODY_END_Y - BODY_START_Y;
+
+  function limparMarkdownSimples(texto) {
+    return String(texto || '')
+      .replace(/^#{1,3}\s+/gm, '')
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/__(.+?)__/g, '$1')
+      .replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '$1')
+      .replace(/^>\s?/gm, '');
+  }
+
+  function montarTextoCompletoPdf(dados) {
+    const sintese = [
+      'Nome: ' + (dados.nomeCompleto || 'Cliente'),
+      dados.dataNascimento ? 'Data de nascimento: ' + dados.dataNascimento : null,
+      '',
+      'SÍNTESE NUMÉRICA',
+      dados.dia ? '• Dia de nascimento: ' + dados.dia : null,
+      dados.licao ? '• Lição de vida: ' + dados.licao : null,
+      dados.alma ? '• Número da Alma: ' + dados.alma : null,
+      dados.personalidade ? '• Personalidade Exterior: ' + dados.personalidade : null,
+      dados.poder ? '• Número de Poder: ' + dados.poder : null,
+      '',
+      '────────────────────────────────────────',
+      '',
+      limparMarkdownSimples(dados.leituraComentada || '').trim()
+    ].filter(function(linha) { return linha !== null; });
+
+    return sintese.join('\n');
+  }
+
+  function buildPdfPages(rawText, docForMeasure) {
+    const rawLines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+    const pages = [];
+    let currentLines = [];
+    let usedHeight = 0;
+
+    docForMeasure.setFont('times', 'normal');
+    docForMeasure.setFontSize(FONT_SIZE_PT);
+
+    for (const rawLine of rawLines) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) {
+        if (currentLines.length > 0 && usedHeight + LINE_HEIGHT_MM * 0.6 <= MAX_BODY_HEIGHT_MM) {
+          currentLines.push('');
+          usedHeight += LINE_HEIGHT_MM * 0.6;
+        }
+        continue;
+      }
+
+      const wrapped = docForMeasure.splitTextToSize(trimmed, USABLE_WIDTH_MM);
+      const neededHeight = wrapped.length * LINE_HEIGHT_MM;
+
+      if (currentLines.length > 0 && usedHeight + neededHeight > MAX_BODY_HEIGHT_MM) {
+        pages.push(currentLines);
+        currentLines = [];
+        usedHeight = 0;
+      }
+
+      currentLines.push.apply(currentLines, wrapped);
+      usedHeight += neededHeight;
+    }
+
+    if (currentLines.length > 0) {
+      pages.push(currentLines);
+    }
+
+    return pages.length ? pages : [[]];
+  }
+
+  window.gerarPdfMapaInkmayim = function(dados, opcoes) {
+    const opts = opcoes || {};
+    const baixar = opts.baixar !== false;
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      throw new Error('Biblioteca jsPDF ainda não carregada.');
+    }
+    const jsPDF = window.jspdf.jsPDF;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const nome = (dados && dados.nomeCompleto) ? dados.nomeCompleto : 'Cliente';
+    const title = 'Leitura Comentada — ' + nome;
+    const textoCompleto = montarTextoCompletoPdf(dados || {});
+    const pages = buildPdfPages(textoCompleto, doc);
+
+    pages.forEach(function(lines, index) {
+      if (index > 0) doc.addPage();
+
+      // Cabeçalho
+      doc.setFont('times', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(100, 105, 110);
+      doc.text('INKMAYIM.COM.BR', MARGIN_MM.left, MARGIN_MM.top - 6);
+      doc.text(title, PAGE_WIDTH_MM - MARGIN_MM.right, MARGIN_MM.top - 6, { align: 'right' });
+      doc.setDrawColor(216, 211, 200);
+      doc.line(MARGIN_MM.left, MARGIN_MM.top - 2, PAGE_WIDTH_MM - MARGIN_MM.right, MARGIN_MM.top - 2);
+
+      // Corpo (parando rigorosamente antes de BODY_END_Y)
+      doc.setFontSize(FONT_SIZE_PT);
+      doc.setTextColor(24, 26, 28);
+      let y = BODY_START_Y;
+      for (const line of lines) {
+        if (y > BODY_END_Y) break;
+        if (line !== '') {
+          doc.text(line, MARGIN_MM.left, y);
+        }
+        y += LINE_HEIGHT_MM;
+      }
+
+      // Área limpa + Rodapé
+      const footerY = PAGE_HEIGHT_MM - MARGIN_MM.bottom + 4;
+      doc.setFillColor(255, 255, 255);
+      doc.rect(0, footerY - 6, PAGE_WIDTH_MM, 24, 'F');
+      doc.setDrawColor(216, 211, 200);
+      doc.line(MARGIN_MM.left, footerY - 3, PAGE_WIDTH_MM - MARGIN_MM.right, footerY - 3);
+
+      doc.setFontSize(9);
+      doc.setTextColor(110, 115, 120);
+      doc.text('Leitura Comentada', MARGIN_MM.left, footerY + 3);
+      doc.text(
+        'Página ' + (index + 1) + ' de ' + pages.length,
+        PAGE_WIDTH_MM - MARGIN_MM.right,
+        footerY + 3,
+        { align: 'right' }
+      );
+    });
+
+    const slugNome = String(nome)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+
+    const filename = 'INKMAYIM-leitura-comentada-' + (slugNome || 'inkmayim') + '.pdf';
+
+    if (baixar) {
+      doc.save(filename);
+    }
+
+    const dataUri = doc.output('datauristring');
+    return {
+      filename: filename,
+      blob: doc.output('blob'),
+      base64: dataUri.split(',')[1]
+    };
+  };
+
+  window.obterDadosAtuaisParaPdf = function(textoOverride) {
+    const cards = Array.from(document.querySelectorAll('#grid .result-card')).map(function(c) {
+      return c.querySelector('.value') ? c.querySelector('.value').textContent.trim() : '';
+    });
+    const order = (typeof activeComentadaOrder !== 'undefined' && activeComentadaOrder)
+      ? activeComentadaOrder
+      : (typeof activeReportOrder !== 'undefined' ? activeReportOrder : null);
+    const nome = (document.getElementById('fullname')?.value || (order && order.nome_completo) || 'Cliente').trim();
+    const rawBirth = document.getElementById('birth')?.value || (order && order.data_nascimento) || '';
+    const dataNascimento = (typeof formatBirthDate === 'function' && rawBirth) ? formatBirthDate(rawBirth) : rawBirth;
+    const texto = (textoOverride !== undefined && textoOverride !== null)
+      ? textoOverride
+      : (document.getElementById('comentadaEditorText')?.value || (order && order.leitura_comentada_texto) || '');
+
+    return {
+      nomeCompleto: nome,
+      dataNascimento: dataNascimento,
+      dia: cards[0] || '',
+      licao: cards[1] || '',
+      alma: cards[2] || '',
+      personalidade: cards[3] || '',
+      poder: cards[4] || '',
+      leituraComentada: texto
+    };
+  };
+
+  // Adiciona botão "Baixar PDF Comentado (A4)" no editor de Leitura Comentada
+  const saveBtn = document.getElementById('saveComentadaTextBtn');
+  if (saveBtn && saveBtn.parentElement && !document.getElementById('downloadComentadaPdfJsBtn')) {
+    const btnPdf = document.createElement('button');
+    btnPdf.id = 'downloadComentadaPdfJsBtn';
+    btnPdf.type = 'button';
+    btnPdf.className = 'cta secondary';
+    btnPdf.textContent = 'Baixar PDF (A4)';
+    btnPdf.addEventListener('click', async function() {
+      const texto = (document.getElementById('comentadaEditorText')?.value || '').trim();
+      if (typeof activeComentadaOrder !== 'undefined' && activeComentadaOrder) {
+        if (typeof saveComentadaDraft === 'function') {
+          await saveComentadaDraft(activeComentadaOrder, texto);
+        }
+        if (activeComentadaOrder.nome_completo && activeComentadaOrder.data_nascimento && typeof calculate === 'function') {
+          document.getElementById('fullname').value = String(activeComentadaOrder.nome_completo).toLocaleUpperCase('pt-BR');
+          document.getElementById('birth').value = activeComentadaOrder.data_nascimento;
+          await calculate({ skipHistorySave: true });
+        }
+      }
+      const dados = window.obterDadosAtuaisParaPdf(texto);
+      const gerado = window.gerarPdfMapaInkmayim(dados, { baixar: true });
+      window.__ultimoPdfComentadaGerado = gerado;
+      const statusEl = document.getElementById('comentadaEditorStatus');
+      if (statusEl) {
+        statusEl.classList.add('ok');
+        statusEl.textContent = 'PDF A4 gerado e baixado (' + gerado.filename + '). Ele também fica pronto para anexo no e-mail.';
+      }
+    });
+    saveBtn.parentElement.appendChild(btnPdf);
+  }
+
+  // Adiciona opção no diálogo de envio de e-mail para gerar e anexar o PDF direto
+  const sendBtn = document.getElementById('sendResendEmailBtn');
+  const sendStatus = document.getElementById('sendEmailStatus');
+  if (sendBtn && sendBtn.parentElement && !document.getElementById('attachAutoPdfBtn')) {
+    const attachBtn = document.createElement('button');
+    attachBtn.id = 'attachAutoPdfBtn';
+    attachBtn.type = 'button';
+    attachBtn.className = 'cta secondary';
+    attachBtn.textContent = 'Gerar PDF A4 e enviar agora';
+    attachBtn.addEventListener('click', async function() {
+      if (typeof activeSendEmailOrder === 'undefined' || !activeSendEmailOrder) return;
+      const statusEl = document.getElementById('sendEmailStatus');
+      if (!activeSendEmailOrder.email) {
+        if (statusEl) {
+          statusEl.classList.remove('ok');
+          statusEl.textContent = 'Este pedido não possui e-mail cadastrado.';
+        }
+        return;
+      }
+      attachBtn.disabled = true;
+      if (statusEl) {
+        statusEl.classList.add('ok');
+        statusEl.textContent = 'Gerando PDF A4 e enviando pelo Resend…';
+      }
+      try {
+        const localDraftKey = 'inkmayim_comentada_draft_' + (activeSendEmailOrder.id || activeSendEmailOrder.provider_payment_id || '');
+        const savedLocal = localStorage.getItem(localDraftKey) || '';
+        const texto = String(activeSendEmailOrder.leitura_comentada_texto || savedLocal || '').trim();
+        if (activeSendEmailOrder.nome_completo && activeSendEmailOrder.data_nascimento && typeof calculate === 'function') {
+          document.getElementById('fullname').value = String(activeSendEmailOrder.nome_completo).toLocaleUpperCase('pt-BR');
+          document.getElementById('birth').value = activeSendEmailOrder.data_nascimento;
+          await calculate({ skipHistorySave: true });
+        }
+        const dados = window.obterDadosAtuaisParaPdf(texto);
+        const pdfObj = window.gerarPdfMapaInkmayim(dados, { baixar: false });
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session?.access_token) throw new Error('Sessão expirada. Faça login novamente no painel.');
+        const res = await fetch(SUPABASE_URL + '/functions/v1/enviar-leitura-comentada', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + session.access_token,
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({
+            orderId: activeSendEmailOrder.id,
+            to: activeSendEmailOrder.email,
+            subject: (typeof activeSendEmailSubject !== 'undefined' && activeSendEmailSubject) ? activeSendEmailSubject : 'Sua Leitura Comentada — INKMAYIM',
+            nome: activeSendEmailOrder.nome_completo || '',
+            filename: pdfObj.filename,
+            pdfBase64: pdfObj.base64
+          })
+        });
+        const data = await res.json().catch(function() { return {}; });
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Falha ao enviar o e-mail pelo Resend.');
+        const nowIso = new Date().toISOString();
+        activeSendEmailOrder.status = 'enviado';
+        if (typeof saveOrderSentTimestamp === 'function') saveOrderSentTimestamp(activeSendEmailOrder, nowIso);
+        if (typeof syncEmailSentToSupabase === 'function' && Object.prototype.hasOwnProperty.call(activeSendEmailOrder, 'email_enviado_em')) {
+          await syncEmailSentToSupabase(activeSendEmailOrder, nowIso);
+        }
+        if (typeof syncReportEmailButton === 'function') syncReportEmailButton();
+        if (typeof renderOrders === 'function') renderOrders();
+        if (statusEl) {
+          statusEl.classList.add('ok');
+          statusEl.textContent = 'PDF A4 gerado e enviado com sucesso para ' + activeSendEmailOrder.email + '! ✓';
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.classList.remove('ok');
+          statusEl.textContent = err.message || 'Erro ao gerar/enviar PDF.';
+        }
+      } finally {
+        attachBtn.disabled = false;
+      }
+    });
+    sendBtn.parentElement.appendChild(attachBtn);
+  }
+})();
+</script>
+
+</body></html>';
 
   screenReportDialog.showModal();
 });
@@ -4996,4 +5296,4 @@ ensureDescriptionSlots();
 </html>
 Exibindo index-v6.html…
 Exibindo index-v32.html…
-Exibindo index-v32_4-atualizado.html…
+Exibindo inkmayim-mapa-com-pdf-comentada.html…
