@@ -1425,6 +1425,10 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     size: A4 portrait;
     margin: 0;
   }
+  @page comentada {
+    size: A4 portrait;
+    margin: 20mm 18mm 20mm 18mm;
+  }
   body.printing-report > .wrap {
     display: none !important;
   }
@@ -1464,11 +1468,13 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada {
+    page: comentada !important;
     display: block !important;
+    width: auto !important;
     height: auto !important;
     min-height: auto !important;
     max-height: none !important;
-    padding: 16mm 18mm !important;
+    padding: 0 !important;
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada .mono-frame {
@@ -1513,6 +1519,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
+  body.printing-report .mono-page.is-comentada .mono-prose p,
   body.printing-report .mono-page.is-comentada blockquote,
   body.printing-report .mono-page.is-comentada ul,
   body.printing-report .mono-page.is-comentada ol {
@@ -4989,4 +4996,4 @@ ensureDescriptionSlots();
 </html>
 Exibindo index-v6.html…
 Exibindo index-v32.html…
-Exibindo index-v32_3-atualizado.html…
+Exibindo index-v32_4-atualizado.html…
