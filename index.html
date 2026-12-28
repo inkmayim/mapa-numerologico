@@ -1973,21 +1973,26 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 
 
-<dialog class="access-dialog" id="sendEmailDialog" aria-labelledby="sendEmailDialogTitle" style="width:min(520px,calc(100% - 28px));">
+<dialog class="access-dialog" id="sendEmailDialog" aria-labelledby="sendEmailDialogTitle" style="width:min(540px,calc(100% - 28px));">
   <h2 id="sendEmailDialogTitle">Enviar Leitura Comentada</h2>
-  <p id="sendEmailDialogDesc">Como o botão usa o aplicativo de e-mail do seu computador/celular, ele não envia o arquivo sozinho sem que você anexe o PDF.</p>
+  <p id="sendEmailDialogDesc">Selecione o arquivo PDF salvo e envie diretamente para o e-mail do cliente via Resend. O status do pedido será atualizado automaticamente para <strong>E-mail enviado</strong>.</p>
   <dl class="confirm-data" style="margin:0 0 14px;padding:12px 14px;">
     <dt>Destinatário</dt>
     <dd id="sendEmailTo">—</dd>
-    <dt>Assunto sugerido</dt>
+    <dt>Assunto</dt>
     <dd id="sendEmailSubject">—</dd>
   </dl>
+  <div class="access-field" style="margin-bottom:12px;">
+    <label for="sendEmailPdfInput">Anexar PDF da Leitura Comentada</label>
+    <input id="sendEmailPdfInput" type="file" accept="application/pdf,.pdf" style="padding:10px;border:1px dashed var(--gold-soft);background:rgba(14,20,18,.65);color:var(--pale);border-radius:10px;width:100%;">
+  </div>
   <div class="access-status ok" id="sendEmailStatus" role="status" aria-live="polite" style="margin:0 0 12px;"></div>
   <div class="access-actions" style="justify-content:space-between;gap:8px;flex-wrap:wrap;">
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cta" id="sendResendEmailBtn" type="button">Enviar e-mail com PDF agora ✧</button>
       <button class="cta secondary" id="copyEmailAddressBtn" type="button">Copiar e-mail</button>
-      <a class="cta secondary" id="openMailtoLinkBtn" href="#" style="text-decoration:none;">Abrir app de e-mail</a>
-      <button class="cta" id="confirmEmailSentBtn" type="button">Já enviei · Marcar como enviado ✓</button>
+      <a class="cta secondary" id="openMailtoLinkBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Abrir Gmail Web</a>
+      <button class="cta secondary" id="confirmEmailSentBtn" type="button">Já enviei · Marcar</button>
     </div>
     <button class="cta secondary" id="closeSendEmailDialogBtn" type="button">Fechar</button>
   </div>
@@ -4203,6 +4208,7 @@ async function previewComentadaPdf(order) {
 }
 
 let activeSendEmailOrder = null;
+let activeSendEmailSubject = '';
 function openSendEmailDialog(order, sku) {
   activeSendEmailOrder = order;
   const dialog = $('sendEmailDialog');
@@ -4210,17 +4216,116 @@ function openSendEmailDialog(order, sku) {
   const subjEl = $('sendEmailSubject');
   const statusEl = $('sendEmailStatus');
   const mailtoLink = $('openMailtoLinkBtn');
+  const fileInput = $('sendEmailPdfInput');
+  const sendBtn = $('sendResendEmailBtn');
   if (!dialog) return;
 
   const subject = 'Sua ' + formatOrderSkuLabel(sku) + ' — INKMAYIM';
+  activeSendEmailSubject = subject;
   if (toEl) toEl.textContent = order.email || '—';
   if (subjEl) subjEl.textContent = subject;
-  if (statusEl) statusEl.textContent = 'Pronto para envio. Copie o e-mail ou abra seu aplicativo de e-mail para anexar o PDF.';
+  if (fileInput) fileInput.value = '';
+  if (sendBtn) sendBtn.disabled = false;
+  if (statusEl) {
+    statusEl.classList.add('ok');
+    statusEl.textContent = 'Selecione o PDF abaixo para enviar direto pelo Resend, ou use Gmail Web / Copiar e-mail.';
+  }
   if (mailtoLink) {
-    mailtoLink.href = 'mailto:' + encodeURIComponent(order.email || '') + '?subject=' + encodeURIComponent(subject);
+    const emailEnc = encodeURIComponent(order.email || '');
+    const subjEnc = encodeURIComponent(subject);
+    mailtoLink.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + emailEnc + '&su=' + subjEnc;
+    mailtoLink.target = '_blank';
+    mailtoLink.rel = 'noopener noreferrer';
   }
   dialog.showModal();
 }
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const base64 = result.includes(',') ? result.split(',')[1] : result;
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error('Não foi possível ler o arquivo PDF.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+$('sendResendEmailBtn')?.addEventListener('click', async () => {
+  if (!activeSendEmailOrder) return;
+  const statusEl = $('sendEmailStatus');
+  const fileInput = $('sendEmailPdfInput');
+  const sendBtn = $('sendResendEmailBtn');
+  const file = fileInput?.files?.[0];
+
+  if (!activeSendEmailOrder.email) {
+    if (statusEl) {
+      statusEl.classList.remove('ok');
+      statusEl.textContent = 'Este pedido não possui e-mail cadastrado.';
+    }
+    return;
+  }
+  if (!file) {
+    if (statusEl) {
+      statusEl.classList.remove('ok');
+      statusEl.textContent = 'Selecione o arquivo PDF antes de enviar.';
+    }
+    fileInput?.focus();
+    return;
+  }
+
+  sendBtn.disabled = true;
+  if (statusEl) {
+    statusEl.classList.add('ok');
+    statusEl.textContent = 'Enviando e-mail com PDF em anexo…';
+  }
+
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session?.access_token) {
+      throw new Error('Sessão expirada. Faça login novamente no painel.');
+    }
+
+    const pdfBase64 = await fileToBase64(file);
+    const res = await fetch(SUPABASE_URL + '/functions/v1/enviar-leitura-comentada', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + session.access_token,
+        'apikey': SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({
+        orderId: activeSendEmailOrder.id,
+        to: activeSendEmailOrder.email,
+        subject: activeSendEmailSubject || 'Sua Leitura Comentada — INKMAYIM',
+        nome: activeSendEmailOrder.nome_completo || '',
+        filename: file.name || 'INKMAYIM-leitura-comentada.pdf',
+        pdfBase64
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || 'Falha ao enviar o e-mail pelo Resend.');
+    }
+
+    activeSendEmailOrder.status = 'enviado';
+    renderOrders();
+    if (statusEl) {
+      statusEl.classList.add('ok');
+      statusEl.textContent = 'E-mail com PDF enviado com sucesso! Pedido marcado como enviado. ✓';
+    }
+  } catch (err) {
+    console.error('Erro ao enviar via Resend:', err);
+    if (statusEl) {
+      statusEl.classList.remove('ok');
+      statusEl.textContent = err.message || 'Erro ao enviar e-mail.';
+    }
+    sendBtn.disabled = false;
+  }
+});
 
 $('closeSendEmailDialogBtn')?.addEventListener('click', () => $('sendEmailDialog')?.close());
 $('sendEmailDialog')?.addEventListener('click', e => {
@@ -4232,16 +4337,25 @@ $('copyEmailAddressBtn')?.addEventListener('click', async () => {
   if (!email) return;
   try {
     await navigator.clipboard.writeText(email);
-    if (statusEl) statusEl.textContent = 'E-mail copiado: ' + email + ' ✓';
+    if (statusEl) {
+      statusEl.classList.add('ok');
+      statusEl.textContent = 'E-mail copiado: ' + email + ' ✓';
+    }
   } catch {
-    if (statusEl) statusEl.textContent = 'Não foi possível copiar automaticamente. Selecione o e-mail acima.';
+    if (statusEl) {
+      statusEl.classList.remove('ok');
+      statusEl.textContent = 'Não foi possível copiar automaticamente. Selecione o e-mail acima.';
+    }
   }
 });
 $('confirmEmailSentBtn')?.addEventListener('click', async () => {
   if (!activeSendEmailOrder) return;
   const statusEl = $('sendEmailStatus');
   await updateOrderStatus(activeSendEmailOrder, 'enviado');
-  if (statusEl) statusEl.textContent = 'Pedido marcado como e-mail enviado! ✓';
+  if (statusEl) {
+    statusEl.classList.add('ok');
+    statusEl.textContent = 'Pedido marcado como e-mail enviado! ✓';
+  }
   $('sendEmailDialog')?.close();
 });
 
@@ -4632,4 +4746,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v22-atualizado.html…
+Exibindo index-v23-atualizado.html…
