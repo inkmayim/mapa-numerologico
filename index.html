@@ -1461,14 +1461,28 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   }
   body.printing-report .mono-page {
     width: 210mm !important;
-    height: 297mm !important;
     min-height: 297mm !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 12mm !important;
     box-shadow: none !important;
     page-break-after: always !important;
     break-after: page !important;
-    overflow: hidden !important;
+    overflow: visible !important;
+  }
+  body.printing-report .mono-page.is-comentada {
+    height: auto !important;
+    min-height: 297mm !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-prose {
+    overflow: visible !important;
+  }
+  body.printing-report .mono-page.is-comentada p,
+  body.printing-report .mono-page.is-comentada blockquote,
+  body.printing-report .mono-page.is-comentada ul,
+  body.printing-report .mono-page.is-comentada ol {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
   body.printing-report .mono-page:last-child {
     page-break-after: auto !important;
@@ -2975,7 +2989,8 @@ function renderSampleBlurredSections() {
 }
 
 // Cálculo principal
-async function calculate() {
+async function calculate(options = {}) {
+  const skipHistorySave = Boolean(options.skipHistorySave);
   const name = fullnameInput.value.trim().toLocaleUpperCase('pt-BR');
   const date = birthInput.value;
   const error = $('error');
@@ -3050,7 +3065,7 @@ async function calculate() {
 
   applyAccessScope();
   $('results').classList.add('show');
-  const skipSave = adminExplicitlyAuthenticated && $('adminNoSaveCheck')?.checked;
+  const skipSave = skipHistorySave || (adminExplicitlyAuthenticated && $('adminNoSaveCheck')?.checked);
   if (skipSave) {
     saveStatus.textContent = 'Modo admin ativo: cálculo realizado sem salvar no arquivo permanente.';
   } else {
@@ -3263,14 +3278,36 @@ function buildOption2ReportMarkup(comentadaText = '') {
 
   const emblemSvg = '<svg class="mono-cover-emblem" viewBox="0 0 200 200" fill="none" stroke="#8f7e5b" stroke-width="0.9"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 3"/><circle cx="100" cy="100" r="48"/><polygon points="100,14 174,143 26,143"/><polygon points="100,186 174,57 26,57"/><circle cx="100" cy="100" r="8" fill="#8f7e5b" fill-opacity="0.16"/></svg>';
 
-  const wrapPage = (inner, pageNum) =>
-    '<section class="mono-page">' +
+  const wrapPage = (inner, pageNum, extraClass = '') =>
+    '<section class="mono-page' + (extraClass ? ' ' + extraClass : '') + '">' +
       '<div class="mono-frame">' +
         '<div class="mono-header">INKMAYIM · LEITURA NUMEROLÓGICA</div>' +
         inner +
         '<div class="mono-footer">INKMAYIM.COM.BR · PÁGINA ' + pageNum + '</div>' +
       '</div>' +
     '</section>';
+
+  function splitMarkdownIntoChunks(markdownText, maxChars = 2200) {
+    const blocks = String(markdownText || '')
+      .replace(/\r\n?/g, '\n')
+      .split(/\n\s*\n/)
+      .map(b => b.trim())
+      .filter(Boolean);
+    const chunks = [];
+    let current = '';
+    for (const block of blocks) {
+      if (!current) {
+        current = block;
+      } else if ((current.length + 2 + block.length) <= maxChars) {
+        current += '\n\n' + block;
+      } else {
+        chunks.push(current);
+        current = block;
+      }
+    }
+    if (current) chunks.push(current);
+    return chunks;
+  }
 
   const page1 = wrapPage(
     '<div class="mono-cover-body">' +
@@ -3402,17 +3439,28 @@ function buildOption2ReportMarkup(comentadaText = '') {
   let comentadaPages = '';
   const cleanComentada = String(comentadaText || '').trim();
   if (cleanComentada) {
-    comentadaPages = wrapPage(
-      '<div style="flex:1;display:flex;flex-direction:column;">' +
-        '<div class="mono-chapter-top">' +
-          '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
-          '<div class="mono-diamond-rule"><span></span></div>' +
-          '<p class="mono-chapter-sub">Estudo autoral cruzando seus números, tríades e ciclos atuais.</p>' +
-        '</div>' +
-        '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
-      '</div>',
-      10
-    );
+    const chunks = splitMarkdownIntoChunks(cleanComentada, 2200);
+    comentadaPages = chunks.map((chunk, idx) => {
+      const partLabel = chunks.length > 1 ? ' · Parte ' + (idx + 1) + ' de ' + chunks.length : '';
+      const headerBlock = idx === 0
+        ? '<div class="mono-chapter-top">' +
+            '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
+            '<div class="mono-diamond-rule"><span></span></div>' +
+            '<p class="mono-chapter-sub">Estudo autoral cruzando seus números, tríades e ciclos atuais.</p>' +
+          '</div>'
+        : '<div class="mono-chapter-top">' +
+            '<h2 class="mono-chapter-title">Leitura Comentada' + escapeHtml(partLabel) + '</h2>' +
+            '<div class="mono-diamond-rule"><span></span></div>' +
+          '</div>';
+      return wrapPage(
+        '<div style="flex:1;display:flex;flex-direction:column;">' +
+          headerBlock +
+          '<div class="mono-prose">' + renderMarkdown(chunk) + '</div>' +
+        '</div>',
+        10 + idx,
+        'is-comentada'
+      );
+    }).join('');
   }
 
   return '<div class="mono-report">' + page1 + page2 + chapterPages + page8 + page9 + comentadaPages + '</div>';
@@ -4031,8 +4079,38 @@ function saveOrderSentTimestamp(order, isoDate) {
   const key = 'inkmayim_email_sent_at_' + (order.id || order.pedido_id || order.payment_id || '');
   try { localStorage.setItem(key, ts); } catch (_) {}
 }
+
+function hasOrderEmailSent(order) {
+  if (!order) return false;
+  return Boolean(getOrderSentTimestamp(order)) || normalizeOrderStatus(order) === 'enviado';
+}
+
+async function syncEmailSentToSupabase(order, isoDate) {
+  if (!order || !order.id) return false;
+  const statusEl = $('ordersStatus');
+  try {
+    const { error } = await supabaseClient
+      .from('entregas_relatorio')
+      .update({ email_enviado_em: isoDate })
+      .eq('id', order.id);
+    if (error) {
+      console.warn('Falha ao sincronizar email_enviado_em no Supabase:', error);
+      if (statusEl) {
+        statusEl.textContent = 'Registro local salvo, mas o Supabase recusou atualizar email_enviado_em (verifique coluna/RLS).';
+      }
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('Erro de rede ao sincronizar email_enviado_em:', err);
+    if (statusEl) {
+      statusEl.textContent = 'Registro local salvo; falha de rede ao sincronizar email_enviado_em.';
+    }
+    return false;
+  }
+}
 async function updateOrderStatus(order, newStatus) {
-  const hasSentProof = Boolean(getOrderSentTimestamp(order)) || normalizeOrderStatus(order) === 'enviado';
+  const hasSentProof = hasOrderEmailSent(order);
   if (newStatus === 'concluido' && !hasSentProof) {
     const statusEl = $('ordersStatus');
     if (statusEl) {
@@ -4226,7 +4304,7 @@ function renderOrders() {
         if (stNorm === 'enviado' || stNorm === 'concluido') {
           const nowIso = new Date().toISOString();
           saveOrderSentTimestamp(order, nowIso);
-          if (Object.prototype.hasOwnProperty.call(order, 'email_enviado_em')) { supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', order.id).then(() => {}); }
+          if (Object.prototype.hasOwnProperty.call(order, 'email_enviado_em')) { syncEmailSentToSupabase(order, nowIso); }
           renderOrders();
         }
         openSendEmailDialog(order, sku);
@@ -4244,7 +4322,7 @@ function renderOrders() {
     }
 
     if (stNorm !== 'concluido' && stNorm !== 'cancelado') {
-      const hasSentProof = Boolean(getOrderSentTimestamp(order)) || stNorm === 'enviado';
+      const hasSentProof = hasOrderEmailSent(order);
       const doneBtn = document.createElement('button');
       doneBtn.type = 'button';
       doneBtn.className = 'cta secondary' + (hasSentProof ? '' : ' is-disabled');
@@ -4272,7 +4350,7 @@ function renderOrders() {
       hint.textContent = 'Pedido cancelado.';
     } else if (stNorm === 'concluido') {
       hint.textContent = 'Entrega concluída.';
-    } else if (getOrderSentTimestamp(order) || stNorm === 'enviado') {
+    } else if (hasOrderEmailSent(order)) {
       hint.textContent = 'E-mail registado. Se o cliente responder com um "Recebido", podes concluir com tranquilidade.';
     } else {
       hint.textContent = 'O botão "Concluído" fica bloqueado até registares o envio do e-mail.';
@@ -4292,7 +4370,7 @@ async function previewComentadaPdf(order) {
   if (order.nome_completo && order.data_nascimento) {
     fullnameInput.value = String(order.nome_completo).toLocaleUpperCase('pt-BR');
     birthInput.value = order.data_nascimento;
-    await calculate();
+    await calculate({ skipHistorySave: true });
   }
 
   activeReportOrder = order;
@@ -4547,7 +4625,7 @@ $('generateComentadaPdfBtn')?.addEventListener('click', async () => {
   if (activeComentadaOrder.nome_completo && activeComentadaOrder.data_nascimento) {
     fullnameInput.value = String(activeComentadaOrder.nome_completo).toLocaleUpperCase('pt-BR');
     birthInput.value = activeComentadaOrder.data_nascimento;
-    await calculate();
+    await calculate({ skipHistorySave: true });
   }
 
   $('comentadaEditorDialog')?.close();
@@ -4861,4 +4939,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v28-atualizado.html…
+Exibindo index-v30-atualizado.html…
