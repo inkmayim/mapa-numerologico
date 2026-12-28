@@ -893,6 +893,18 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   font-family: Georgia, 'Times New Roman', serif;
 }
 
+.mono-page.is-comentada {
+  min-height: auto;
+}
+.mono-page.is-comentada .mono-frame {
+  border: none;
+  outline: none;
+  padding: 14mm 18mm;
+}
+.mono-page.is-comentada .mono-header {
+  padding-bottom: 3mm;
+  border-bottom: 1px solid rgba(143, 126, 91, 0.35);
+}
 .mono-page {
   width: 210mm;
   min-height: 297mm;
@@ -1452,27 +1464,34 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada {
+    display: block !important;
     height: auto !important;
-    min-height: 297mm !important;
+    min-height: auto !important;
     max-height: none !important;
+    padding: 16mm 18mm !important;
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada .mono-frame {
+    display: block !important;
+    border: none !important;
+    outline: none !important;
     height: auto !important;
-    min-height: 273mm !important;
-    padding: 10mm 13mm 9mm !important;
+    min-height: auto !important;
+    padding: 0 !important;
   }
   body.printing-report .mono-page.is-comentada .mono-header {
-    margin-bottom: 5mm !important;
+    margin-bottom: 8mm !important;
+    padding-bottom: 3mm !important;
+    border-bottom: 1px solid rgba(143, 126, 91, 0.35) !important;
   }
   body.printing-report .mono-page.is-comentada .mono-footer {
-    margin-top: 5mm !important;
-    padding-top: 2.5mm !important;
+    margin-top: 10mm !important;
+    padding-top: 3mm !important;
   }
   body.printing-report .mono-page.is-comentada .mono-prose {
     overflow: visible !important;
-    font-size: 9.4pt !important;
-    line-height: 1.52 !important;
+    font-size: 10pt !important;
+    line-height: 1.62 !important;
   }
   body.printing-report .mono-page.is-comentada .mono-prose p {
     margin: 0 0 2.6mm !important;
@@ -3478,28 +3497,19 @@ function buildOption2ReportMarkup(comentadaText = '') {
   let comentadaPages = '';
   const cleanComentada = String(comentadaText || '').trim();
   if (cleanComentada) {
-    const chunks = splitMarkdownIntoChunks(cleanComentada, 2950);
-    comentadaPages = chunks.map((chunk, idx) => {
-      const partLabel = chunks.length > 1 ? ' · Parte ' + (idx + 1) + ' de ' + chunks.length : '';
-      const headerBlock = idx === 0
-        ? '<div class="mono-chapter-top">' +
+    comentadaPages =
+      '<section class="mono-page is-comentada">' +
+        '<div class="mono-frame">' +
+          '<div class="mono-header">INKMAYIM · LEITURA COMENTADA</div>' +
+          '<div class="mono-chapter-top">' +
             '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
             '<div class="mono-diamond-rule"><span></span></div>' +
             '<p class="mono-chapter-sub">Estudo autoral cruzando seus números, tríades e ciclos atuais.</p>' +
-          '</div>'
-        : '<div class="mono-chapter-top">' +
-            '<h2 class="mono-chapter-title">Leitura Comentada' + escapeHtml(partLabel) + '</h2>' +
-            '<div class="mono-diamond-rule"><span></span></div>' +
-          '</div>';
-      return wrapPage(
-        '<div style="flex:1;display:flex;flex-direction:column;">' +
-          headerBlock +
-          '<div class="mono-prose">' + renderMarkdown(chunk) + '</div>' +
-        '</div>',
-        10 + idx,
-        'is-comentada'
-      );
-    }).join('');
+          '</div>' +
+          '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
+          '<div class="mono-footer">INKMAYIM.COM.BR · LEITURA COMENTADA</div>' +
+        '</div>' +
+      '</section>';
   }
 
   return '<div class="mono-report">' + page1 + page2 + chapterPages + page8 + page9 + comentadaPages + '</div>';
@@ -4979,4 +4989,4 @@ ensureDescriptionSlots();
 </html>
 Exibindo index-v6.html…
 Exibindo index-v32.html…
-Exibindo index-v32_2-atualizado.html…
+Exibindo index-v32_3-atualizado.html…
