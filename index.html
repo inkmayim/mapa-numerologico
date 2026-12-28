@@ -628,6 +628,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .order-filter-btn{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.76rem;transition:.18s}
 .order-filter-btn:hover{border-color:var(--gold);color:var(--gold)}
 .order-filter-btn.active{background:var(--gold);border-color:var(--gold);color:#121a17;font-weight:600}
+.cta:disabled,.cta.is-disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.order-sent-hint{font-size:.72rem;color:var(--muted);margin-top:8px}
 .order-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--pale)}
 .order-badge.sku-comentada{border-color:var(--gold);background:rgba(203,183,141,.16);color:var(--gold)}
 .order-badge.sku-mapa{border-color:rgba(166,171,162,.45);background:rgba(166,171,162,.1);color:var(--pale)}
@@ -4030,6 +4032,15 @@ function saveOrderSentTimestamp(order, isoDate) {
   try { localStorage.setItem(key, ts); } catch (_) {}
 }
 async function updateOrderStatus(order, newStatus) {
+  const hasSentProof = Boolean(getOrderSentTimestamp(order)) || normalizeOrderStatus(order) === 'enviado';
+  if (newStatus === 'concluido' && !hasSentProof) {
+    const statusEl = $('ordersStatus');
+    if (statusEl) {
+      statusEl.textContent = 'Envia ou marca o e-mail como enviado antes de concluir este pedido.';
+    }
+    return;
+  }
+
   const label = newStatus === 'cancelado'
     ? 'cancelar este pedido (reembolso/desistência)'
     : newStatus === 'concluido'
@@ -4233,10 +4244,15 @@ function renderOrders() {
     }
 
     if (stNorm !== 'concluido' && stNorm !== 'cancelado') {
+      const hasSentProof = Boolean(getOrderSentTimestamp(order)) || stNorm === 'enviado';
       const doneBtn = document.createElement('button');
       doneBtn.type = 'button';
-      doneBtn.className = 'cta secondary';
+      doneBtn.className = 'cta secondary' + (hasSentProof ? '' : ' is-disabled');
       doneBtn.textContent = 'Concluído';
+      doneBtn.disabled = !hasSentProof;
+      doneBtn.title = hasSentProof
+        ? 'Concluir pedido (se o cliente já confirmou o recebimento, melhor ainda)'
+        : 'Envia ou marca o e-mail como enviado antes de concluir';
       doneBtn.addEventListener('click', () => updateOrderStatus(order, 'concluido'));
       actions.append(doneBtn);
     }
@@ -4250,7 +4266,18 @@ function renderOrders() {
       actions.append(cancelBtn);
     }
 
-    card.append(top, badges, meta, actions);
+    const hint = document.createElement('div');
+    hint.className = 'order-sent-hint';
+    if (stNorm === 'cancelado') {
+      hint.textContent = 'Pedido cancelado.';
+    } else if (stNorm === 'concluido') {
+      hint.textContent = 'Entrega concluída.';
+    } else if (getOrderSentTimestamp(order) || stNorm === 'enviado') {
+      hint.textContent = 'E-mail registado. Se o cliente responder com um "Recebido", podes concluir com tranquilidade.';
+    } else {
+      hint.textContent = 'O botão "Concluído" fica bloqueado até registares o envio do e-mail.';
+    }
+    card.append(top, badges, meta, actions, hint);
     target.append(card);
   }
 }
@@ -4834,4 +4861,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v27-atualizado.html…
+Exibindo index-v28-atualizado.html…
