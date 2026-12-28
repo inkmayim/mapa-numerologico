@@ -388,22 +388,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .admin-nosave-toggle.show{display:flex}
 .admin-nosave-toggle input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
 .is-locked-section{display:none!important}
-.is-sample-mode .results-balanced-row .personal-cycle:first-child{display:none!important}
-.is-sample-mode .cycle-periods,
-.is-sample-mode .cycle-months-wrap{display:none!important}
-.is-sample-mode .reading-excerpt,
-.is-sample-mode .reading-full,
-.is-sample-mode .reading-more{display:none!important}
-.is-sample-mode .reading-card .reading-number::after{
-  content:" · Descrição e análise completa disponíveis no Mapa Completo";
-  color:var(--gold);
-  text-transform:none;
-  letter-spacing:0;
-  font-size:.78rem;
-}
 .is-sample-mode #savePdf{display:none!important}
-.is-sample-mode #cycleGrid .cycle-card:not(:first-child){display:none!important}
-.is-sample-mode #cycleGrid .cycle-card:first-child .cycle-detail{display:none!important}
 .sr-btn.pdf-btn{background:#8c754b;border-color:#8c754b;color:#ffffff}
 .sr-btn.pdf-btn:hover{background:#735f3a;border-color:#735f3a}
 @media print{
@@ -462,7 +447,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .is-scope-mapa #personalCycle{display:none!important}
 .is-scope-ciclos #readingSection,
 .is-scope-ciclos #nameBalanceSection{display:none!important}
-.is-sample-mode #nameBalanceSection{display:none!important}
+/* #nameBalanceSection exibido com blur seguro na amostra */
 
 /* Resultados em 3 faixas equilibradas */
 .results{margin-top:35px;display:none}
@@ -1501,6 +1486,64 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     break-after: auto !important;
   }
 }
+
+
+/* Prévia com blur seguro (sem dados reais no DOM enquanto em amostra) */
+.blur-preview-wrap{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.blur-preview-content{
+  filter:blur(7px);
+  user-select:none;
+  pointer-events:none;
+  opacity:.72;
+}
+.blur-preview-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  background:radial-gradient(circle, rgba(14,20,18,.52) 0%, rgba(14,20,18,.82) 100%);
+  z-index:2;
+}
+.blur-lock-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:rgba(20,29,25,.92);
+  color:var(--gold);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.blur-preview-overlay p{
+  margin:0;
+  max-width:380px;
+  font-size:.82rem;
+  color:var(--pale);
+  line-height:1.45;
+}
+.blur-fake-line{
+  height:10px;
+  border-radius:6px;
+  background:rgba(236,230,217,.22);
+  margin:8px 0;
+}
+.blur-fake-line.short{width:62%}
+.blur-fake-line.mid{width:84%}
+.blur-fake-line.gold{background:rgba(203,183,141,.35);width:44%;height:12px}
 
 </style>
 </head>
@@ -2721,6 +2764,89 @@ function renderNameBalance(name, mainNumbers = null) {
   return { counts, intensified, absent };
 }
 
+
+function renderSampleBlurredSections() {
+  // 1) Essência dos números (placeholder genérico borrado - sem descrições reais)
+  const readingTarget = $('readingCards');
+  if (readingTarget) {
+    readingTarget.replaceChildren();
+    const labels = ['Dia de nascimento', 'Lição de vida', 'Número da alma', 'Personalidade exterior', 'Número de poder'];
+    labels.forEach(label => {
+      const card = document.createElement('article');
+      card.className = 'reading-card';
+      card.innerHTML = `
+        <h5>${label}</h5>
+        <div class="blur-preview-wrap">
+          <div class="blur-preview-content" aria-hidden="true">
+            <div class="blur-fake-line gold"></div>
+            <div class="blur-fake-line"></div>
+            <div class="blur-fake-line mid"></div>
+            <div class="blur-fake-line"></div>
+            <div class="blur-fake-line short"></div>
+          </div>
+          <div class="blur-preview-overlay">
+            <span class="blur-lock-pill">🔒 Disponível no Mapa Completo</span>
+            <p>Interpretação aprofundada liberada após a confirmação da compra.</p>
+          </div>
+        </div>
+      `;
+      readingTarget.append(card);
+    });
+  }
+
+  // 2) Equilíbrio do nome / Tríades (placeholder borrado - sem contagens reais)
+  const triadsGrid = $('nameTriadsGrid');
+  const balanceGrid = $('nameBalanceGrid');
+  if (triadsGrid) {
+    triadsGrid.innerHTML = `
+      <div class="blur-preview-wrap">
+        <div class="blur-preview-content" aria-hidden="true">
+          <article class="triad-card"><div class="triad-head"><strong>Mente</strong><span class="triad-nums">1 · 5 · 7</span></div><div class="blur-fake-line mid"></div><div class="blur-fake-line short"></div></article>
+          <article class="triad-card" style="margin-top:8px"><div class="triad-head"><strong>Manifestação</strong><span class="triad-nums">2 · 4 · 8</span></div><div class="blur-fake-line mid"></div><div class="blur-fake-line short"></div></article>
+          <article class="triad-card" style="margin-top:8px"><div class="triad-head"><strong>Criação</strong><span class="triad-nums">3 · 6 · 9</span></div><div class="blur-fake-line mid"></div><div class="blur-fake-line short"></div></article>
+        </div>
+        <div class="blur-preview-overlay">
+          <span class="blur-lock-pill">🔒 Tríades e Frequências</span>
+          <p>Distribuição do seu nome entre Mente, Manifestação e Criação, excessos e ausências.</p>
+        </div>
+      </div>
+    `;
+  }
+  if (balanceGrid) balanceGrid.replaceChildren();
+
+  // 3) Ciclos pessoais (placeholder borrado - sem cálculos de ano/quadrimestres/meses reais)
+  if ($('cycleDates')) $('cycleDates').textContent = 'Disponível na versão completa';
+  const cycleGrid = $('cycleGrid');
+  const cyclePeriods = $('cyclePeriods');
+  const cycleMonthsGrid = $('cycleMonthsGrid');
+  if (cycleGrid) {
+    cycleGrid.innerHTML = `
+      <article class="cycle-card"><div class="blur-preview-content" aria-hidden="true"><div class="cycle-label">Ano Pessoal</div><div class="cycle-value">•</div><div class="blur-fake-line short"></div></div></article>
+      <article class="cycle-card"><div class="blur-preview-content" aria-hidden="true"><div class="cycle-label">Idade no ciclo</div><div class="cycle-value">•</div><div class="blur-fake-line short"></div></div></article>
+    `;
+  }
+  if (cyclePeriods) {
+    cyclePeriods.innerHTML = `
+      <div class="blur-preview-wrap" style="grid-column:1/-1">
+        <div class="blur-preview-content" aria-hidden="true" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <article class="cycle-period"><strong>1º período</strong><b>•</b><div class="blur-fake-line short"></div></article>
+          <article class="cycle-period"><strong>2º período</strong><b>•</b><div class="blur-fake-line short"></div></article>
+          <article class="cycle-period"><strong>3º período</strong><b>•</b><div class="blur-fake-line short"></div></article>
+        </div>
+        <div class="blur-preview-overlay">
+          <span class="blur-lock-pill">🔒 Ciclos e Quadrimestres</span>
+          <p>Seu Ano Pessoal, quadrimestres ativos e os 12 Meses Pessoais do ciclo.</p>
+        </div>
+      </div>
+    `;
+  }
+  if (cycleMonthsGrid) {
+    cycleMonthsGrid.innerHTML = Array.from({length: 6}, () =>
+      `<div class="cycle-month-pill blur-preview-content" aria-hidden="true"><small>Mês</small><b>•</b><span>—</span></div>`
+    ).join('');
+  }
+}
+
 // Cálculo principal
 async function calculate() {
   const name = fullnameInput.value.trim().toLocaleUpperCase('pt-BR');
@@ -2785,9 +2911,15 @@ async function calculate() {
     addCard('Personalidade exterior', outer, outerCalc),
     addCard('Número de poder', power, powerCalc)
   );
-  const nameBalance = renderNameBalance(name, { birth, life, power });
-  renderResultReadings([birth, life, soul, outer, power]);
-  renderPersonalCycle(cycles);
+  const currentScope = adminExplicitlyAuthenticated ? 'combo' : (window.__inkmayimDeliveredSku || 'sample');
+  let nameBalance = { counts: {}, intensified: [], absent: [] };
+  if (currentScope === 'sample') {
+    renderSampleBlurredSections();
+  } else {
+    nameBalance = renderNameBalance(name, { birth, life, power });
+    renderResultReadings([birth, life, soul, outer, power]);
+    renderPersonalCycle(cycles);
+  }
 
   applyAccessScope();
   $('results').classList.add('show');
@@ -3337,6 +3469,9 @@ $('accessForm')?.addEventListener('submit', async e => {
     statusEl.classList.add('ok');
     accessDialog.close();
 
+    if (!initialDescriptionsLoaded) {
+      await loadDescriptionsFromSupabase();
+    }
     if (fullnameInput.value && birthInput.value) {
       await calculate();
     } else {
@@ -3360,6 +3495,9 @@ async function tryRedeemReportToken() {
     const payload = await res.json();
     if (!payload?.nome_completo || !payload?.data_nascimento) return;
     window.__inkmayimDeliveredSku = payload.sku || 'combo';
+    if (!initialDescriptionsLoaded) {
+      await loadDescriptionsFromSupabase();
+    }
     fullnameInput.value = String(payload.nome_completo).toLocaleUpperCase('pt-BR');
     birthInput.value = payload.data_nascimento;
     await calculate();
@@ -3838,7 +3976,7 @@ ensureDescriptionSlots();
   } catch (e) { console.error(e); }
   adminExplicitlyAuthenticated = false;
   setAdminUI(null);
-  try { await loadDescriptionsFromSupabase(); } catch (e) { console.error(e); }
+  /* Blindagem: descrições completas não são carregadas na amostra gratuita */
   try { if (typeof tryRedeemReportToken === 'function') await tryRedeemReportToken(); } catch (e) { console.error(e); }
 })();
 </script>
@@ -3885,4 +4023,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v11-atualizado.html…
+Exibindo index-v12-atualizado.html…
