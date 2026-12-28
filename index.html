@@ -234,17 +234,106 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 
 .sample-lock-box{
-  margin:22px 0 6px;
-  padding:24px 20px;
-  border:1px solid rgba(203,183,141,.38);
-  border-radius:16px;
-  background:rgba(203,183,141,.06);
+  margin:24px 0 6px;
+  padding:28px 24px;
+  border:1px solid rgba(203,183,141,.35);
+  border-radius:18px;
+  background:rgba(203,183,141,.045);
   text-align:center;
 }
-.sample-lock-box h4{font:400 1.35rem var(--serif);color:var(--gold);margin:0 0 8px}
-.sample-lock-box p{color:var(--muted);font-size:.88rem;max-width:600px;margin:0 auto 16px}
+.sample-lock-box > h4{font:400 1.45rem var(--serif);color:var(--gold);margin:0 0 8px}
+.sample-lock-box > p{color:var(--muted);font-size:.88rem;max-width:620px;margin:0 auto 22px}
+.offer-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  text-align:left;
+}
+.offer-card{
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:22px 20px;
+  background:var(--panel);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.offer-card.is-featured{
+  border-color:rgba(203,183,141,.55);
+  background:rgba(203,183,141,.06);
+}
+.offer-eyebrow{
+  font-size:.62rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+  margin:0 0 6px;
+}
+.offer-title{
+  font:400 1.38rem/1.2 var(--serif);
+  color:var(--pale);
+  margin:0 0 6px;
+}
+.offer-price{
+  font:400 1.55rem/1.2 var(--serif);
+  color:var(--gold);
+  margin:0 0 12px;
+}
+.offer-desc{
+  font-size:.84rem;
+  line-height:1.55;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+.offer-meta{
+  font-size:.73rem;
+  color:var(--pale);
+  opacity:.82;
+  padding-top:10px;
+  border-top:1px solid rgba(203,183,141,.16);
+  margin:0 0 16px;
+}
+.offer-card .cta{
+  margin-top:0;
+  width:100%;
+  justify-content:center;
+}
+.upgrade-bar{
+  margin:22px 0 6px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  text-align:left;
+}
+.upgrade-bar p{
+  margin:0;
+  font-size:.84rem;
+  color:var(--muted);
+  max-width:600px;
+}
+.upgrade-bar p strong{color:var(--pale);font-weight:600}
+.upgrade-link{
+  border:0;
+  background:transparent;
+  color:var(--gold);
+  font:600 .8rem var(--sans);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:4px 0;
+  cursor:pointer;
+}
+.upgrade-link:hover{text-decoration:underline}
 .sample-lock-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .sample-lock-actions .cta{margin-top:0}
+@media(max-width:720px){
+  .offer-grid{grid-template-columns:1fr}
+  .upgrade-bar{flex-direction:column;align-items:flex-start}
+}
 .admin-nosave-toggle{
   display:none;
   align-items:center;
@@ -1502,9 +1591,32 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
         <div class="result-grid" id="grid"></div>
         <div class="sample-lock-box" id="sampleLockBox" hidden>
           <h4>Amostra gratuita concluída</h4>
-          <p>Você já visualizou os seus 5 números principais e o que cada um representa. Para ver a descrição e a análise completa, o equilíbrio do nome, os ciclos pessoais e o relatório em PDF:</p>
-          <div class="sample-lock-actions">
-            <button class="cta" id="buyMapaBtn" type="button">Quero o Mapa Completo</button>
+          <p>Você já visualizou os seus 5 números principais. Escolha como deseja aprofundar a leitura do seu mapa:</p>
+          <div class="offer-grid">
+            <article class="offer-card">
+              <div>
+                <div class="offer-eyebrow">Acesso imediato</div>
+                <h5 class="offer-title">Mapa Numerológico</h5>
+                <div class="offer-price">R$ 36,90</div>
+                <p class="offer-desc">Relatório completo em PDF gerado na hora, com cálculos, descrições, tríades e ciclos pessoais.</p>
+              </div>
+              <div>
+                <p class="offer-meta">Entrega automática na tela</p>
+                <button class="cta secondary" id="buyMapaBtn" type="button">Liberar mapa imediato</button>
+              </div>
+            </article>
+            <article class="offer-card is-featured">
+              <div>
+                <div class="offer-eyebrow">Estudo autoral · Sob encomenda</div>
+                <h5 class="offer-title">Leitura Comentada</h5>
+                <div class="offer-price">R$ 157,00</div>
+                <p class="offer-desc">O mapa completo somado a um caderno escrito à mão, cruzando seus números, tríades e o momento atual.</p>
+              </div>
+              <div>
+                <p class="offer-meta">Envio por e-mail em até 7 dias úteis</p>
+                <button class="cta" id="buyComentadaBtn" type="button">Solicitar leitura comentada</button>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -1556,6 +1668,11 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
           <h5>Ciclos Pessoais e quadrimestres bloqueados</h5>
           <p>Este acesso inclui apenas o Mapa Numerológico. Desbloqueie os Ciclos Pessoais para ver Ano, Mês, Dia e quadrimestres.</p>
           <button class="cta secondary" type="button" data-open-access>Acessar ou desbloquear Ciclos</button>
+        </div>
+
+        <div class="upgrade-bar" id="upgradeComentadaBar" hidden>
+          <p><strong>Deseja um olhar mais profundo?</strong> Solicite a Leitura Comentada — um estudo autoral cruzando seus números, tríades e ciclos.</p>
+          <button class="upgrade-link" id="upgradeComentadaBtn" type="button">Solicitar aprofundamento →</button>
         </div>
 
         <div class="copy-row" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
@@ -1714,7 +1831,13 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 <dialog class="access-dialog" id="checkoutDialog" aria-labelledby="checkoutDialogTitle">
   <h2 id="checkoutDialogTitle">Finalizar Mapa Completo</h2>
-  <p>Informe o seu e-mail para vincular a compra ao seu mapa. Você será redirecionado ao ambiente seguro do Mercado Pago (R$ 36,90).</p>
+  <p id="checkoutDialogDesc">Informe o seu e-mail para vincular a compra ao seu mapa. Você será redirecionado ao ambiente seguro do Mercado Pago (R$ 36,90).</p>
+  <dl class="confirm-data" id="checkoutDataPreview" style="margin:0 0 14px;padding:12px 14px;">
+    <dt>Nome completo</dt>
+    <dd id="checkoutPreviewName">—</dd>
+    <dt>Data de nascimento</dt>
+    <dd id="checkoutPreviewBirth">—</dd>
+  </dl>
   <form id="checkoutForm" method="dialog">
     <div class="access-fields">
       <div class="access-field">
@@ -3014,25 +3137,43 @@ function applyAccessScope() {
     openReportBtn.disabled = isSample;
   }
   if (buyMapaBtn) buyMapaBtn.hidden = !isSample;
+  if ($('buyComentadaBtn')) $('buyComentadaBtn').hidden = !isSample;
+  if ($('upgradeComentadaBar')) $('upgradeComentadaBar').hidden = isSample;
 }
 
 const checkoutDialog = $('checkoutDialog');
-function openCheckoutDialog() {
+let selectedCheckoutSku = 'mapa';
+
+function openCheckoutDialog(sku = 'mapa') {
   if (!checkoutDialog) return;
-  const nome = (fullnameInput.value || '').trim();
+  const nome = (fullnameInput.value || '').trim().toLocaleUpperCase('pt-BR');
   const data = (birthInput.value || '').trim();
   if (!nome || !data) {
     $('error').textContent = 'Calcule o seu mapa primeiro para vincular a compra aos seus dados.';
     fullnameInput.focus();
     return;
   }
+  selectedCheckoutSku = sku === 'comentada' ? 'comentada' : 'mapa';
+  const titleEl = $('checkoutDialogTitle');
+  const descEl = $('checkoutDialogDesc');
+  if (selectedCheckoutSku === 'comentada') {
+    if (titleEl) titleEl.textContent = 'Solicitar Leitura Comentada';
+    if (descEl) descEl.textContent = 'Informe o seu e-mail. Após a confirmação no Mercado Pago (R$ 157,00), você receberá o PDF comentado no e-mail informado em até 7 dias úteis.';
+  } else {
+    if (titleEl) titleEl.textContent = 'Finalizar Mapa Completo';
+    if (descEl) descEl.textContent = 'Informe o seu e-mail para vincular a compra ao seu mapa. Você será redirecionado ao ambiente seguro do Mercado Pago (R$ 36,90).';
+  }
+  if ($('checkoutPreviewName')) $('checkoutPreviewName').textContent = nome;
+  if ($('checkoutPreviewBirth')) $('checkoutPreviewBirth').textContent = formatBirthDate(data);
   $('checkoutStatus').textContent = '';
   $('checkoutStatus').classList.remove('ok');
   checkoutDialog.showModal();
   $('checkoutEmail')?.focus();
 }
 
-$('buyMapaBtn')?.addEventListener('click', openCheckoutDialog);
+$('buyMapaBtn')?.addEventListener('click', () => openCheckoutDialog('mapa'));
+$('buyComentadaBtn')?.addEventListener('click', () => openCheckoutDialog('comentada'));
+$('upgradeComentadaBtn')?.addEventListener('click', () => openCheckoutDialog('comentada'));
 $('closeCheckoutDialogBtn')?.addEventListener('click', () => checkoutDialog?.close());
 checkoutDialog?.addEventListener('click', e => {
   if (e.target === checkoutDialog) checkoutDialog.close();
@@ -3070,7 +3211,7 @@ $('checkoutForm')?.addEventListener('submit', async e => {
         email,
         nome_completo,
         data_nascimento,
-        sku: 'mapa'
+        sku: selectedCheckoutSku
       })
     });
     const data = await res.json().catch(() => ({}));
@@ -3691,4 +3832,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v6-atualizado.html…
+Exibindo index-v8-atualizado.html…
