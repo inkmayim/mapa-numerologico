@@ -245,9 +245,27 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .sample-lock-box > p{color:var(--muted);font-size:.88rem;max-width:620px;margin:0 auto 22px}
 .offer-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
   text-align:left;
+}
+.offer-card.is-current{
+  border-color:rgba(166,171,162,.28);
+  background:rgba(14,20,18,.45);
+}
+.offer-status-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:11px 16px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-align:center;
 }
 .offer-card{
   border:1px solid var(--line);
@@ -1590,9 +1608,21 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
         </div>
         <div class="result-grid" id="grid"></div>
         <div class="sample-lock-box" id="sampleLockBox" hidden>
-          <h4>Amostra gratuita concluída</h4>
-          <p>Você já visualizou os seus 5 números principais. Escolha como deseja aprofundar a leitura do seu mapa:</p>
+          <h4>Escolha o seu formato de leitura</h4>
+          <p>Compare o que está disponível na amostra gratuita e nas versões completas:</p>
           <div class="offer-grid">
+            <article class="offer-card is-current">
+              <div>
+                <div class="offer-eyebrow">Visualização atual</div>
+                <h5 class="offer-title">Amostra Gratuita</h5>
+                <div class="offer-price">R$ 0</div>
+                <p class="offer-desc">Os 5 números principais do seu nome e data de nascimento, com o resumo do que cada posição representa.</p>
+              </div>
+              <div>
+                <p class="offer-meta">Exibido acima na tela</p>
+                <span class="offer-status-pill">Você está vendo esta versão</span>
+              </div>
+            </article>
             <article class="offer-card">
               <div>
                 <div class="offer-eyebrow">Acesso imediato</div>
@@ -3832,4 +3862,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v8-atualizado.html…
+Exibindo index-v9-atualizado.html…
