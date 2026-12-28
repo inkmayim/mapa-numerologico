@@ -4041,7 +4041,7 @@ async function loadOrders() {
   const status = $('ordersStatus');
   if (status) status.textContent = 'Carregando pedidos…';
   const { data, error } = await supabaseClient
-    .from('pedidos')
+    .from('entregas_relatorio')
     .select('*')
     .in('sku', ['comentada', 'mapa'])
     .order('created_at', { ascending: false })
@@ -4050,7 +4050,7 @@ async function loadOrders() {
   if (error) {
     console.error('Erro ao carregar pedidos:', error);
     if (status) {
-      status.textContent = 'Não foi possível carregar a tabela "pedidos" no Supabase. Verifique se o nome da tabela e as políticas de SELECT para admin estão configuradas.';
+      status.textContent = 'Não foi possível carregar a tabela "entregas_relatorio" no Supabase. Verifique se o nome da tabela e as políticas de SELECT para admin estão configuradas.';
     }
     ordersCache = [];
     renderOrders();
@@ -4280,4 +4280,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v14-atualizado.html…
+Exibindo index-v15-atualizado.html…
