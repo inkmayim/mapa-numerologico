@@ -639,6 +639,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .footer-login-area.login-open:not(.admin-unlocked) .auth-panel{display:block;animation:appear .3s ease}
 .footer-login-area.admin-unlocked .description-editor:not([hidden]){display:block}
 .footer-login-area.admin-unlocked #savedMaps:not([hidden]){display:block}
+.footer-login-area.admin-unlocked #ordersPanel:not([hidden]){display:block}
 .footer-login-area + .sig{margin-top:14px}
 
 .auth-panel{margin:0 auto 22px;max-width:780px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--deep);text-align:left}
@@ -651,7 +652,20 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .auth-status{font-size:.78rem;color:var(--muted);margin-top:10px;min-height:1.3em}
 
-.admin-section-switcher{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:12px;margin:18px 0 24px}
+.admin-section-switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:12px;margin:18px 0 24px}
+.order-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.order-filter-btn{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.76rem;transition:.18s}
+.order-filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+.order-filter-btn.active{background:var(--gold);border-color:var(--gold);color:#121a17;font-weight:600}
+.order-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--pale)}
+.order-badge.sku-comentada{border-color:var(--gold);background:rgba(203,183,141,.16);color:var(--gold)}
+.order-badge.sku-mapa{border-color:rgba(166,171,162,.45);background:rgba(166,171,162,.1);color:var(--pale)}
+.order-badge.status-paid{border-color:rgba(143,190,143,.5);color:#b7dfb7;background:rgba(143,190,143,.09)}
+.order-badge.status-pending{border-color:rgba(240,198,116,.5);color:#f0c674;background:rgba(240,198,116,.08)}
+.order-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(203,183,141,.14);font-size:.8rem}
+.order-meta-grid div span{display:block;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.order-meta-grid div strong{color:var(--pale);font-weight:500;overflow-wrap:anywhere}
+@media(max-width:760px){.order-meta-grid{grid-template-columns:1fr}}
 .admin-section-switcher[hidden]{display:none}
 .admin-section-button{min-height:48px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--gold);transition:background .18s ease,border-color .18s ease,color .18s ease}
 .admin-section-button:hover{border-color:var(--gold);background:rgba(203,183,141,.08)}
@@ -726,7 +740,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   .result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  .admin-section-switcher{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-section-switcher{grid-template-columns:repeat(3,minmax(0,1fr))}
   .auth-user-row{grid-column:1/-1;justify-content:center;flex-wrap:wrap;margin-top:2px}
   .auth-user-row .auth-user{text-align:center;white-space:normal}
   .saved-map-results{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1816,6 +1830,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
       <nav class="admin-section-switcher" id="adminSectionSwitcher" aria-label="Seções administrativas" hidden>
         <button class="admin-section-button active" id="showDescriptions" type="button" aria-controls="descriptionEditor" aria-pressed="true">Descrições</button>
         <button class="admin-section-button" id="showSavedMaps" type="button" aria-controls="savedMaps" aria-pressed="false">Mapas calculados</button>
+        <button class="admin-section-button" id="showOrders" type="button" aria-controls="ordersPanel" aria-pressed="false">Pedidos</button>
         <div class="auth-user-row" id="authUserRow">
           <div class="auth-user" id="authUser"></div>
         </div>
@@ -1872,6 +1887,22 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
         <div id="savedMapsList"></div>
         <button class="cta secondary load-more-maps" id="loadMoreMaps" type="button" hidden>Carregar mapas mais antigos</button>
         <div class="maps-pagination-note" id="mapsPaginationNote"></div>
+      </section>
+
+      <section class="saved-maps" id="ordersPanel" hidden>
+        <h4>Pedidos (Mapa e Leitura Comentada)</h4>
+        <p>Compras registradas no Supabase com <code>sku = 'comentada'</code> ou <code>sku = 'mapa'</code>. Use os filtros para acompanhar os envios manuais da Leitura Comentada.</p>
+        <div class="maps-tools">
+          <input id="orderSearch" type="search" placeholder="Buscar por nome, e-mail ou ID do pedido">
+          <button class="cta secondary" id="refreshOrders" type="button">Atualizar lista</button>
+        </div>
+        <div class="order-filters" role="group" aria-label="Filtrar pedidos por tipo">
+          <button class="order-filter-btn active" type="button" data-order-filter="all">Todos</button>
+          <button class="order-filter-btn" type="button" data-order-filter="comentada">Leitura Comentada</button>
+          <button class="order-filter-btn" type="button" data-order-filter="mapa">Mapa Completo</button>
+        </div>
+        <div class="maps-status" id="ordersStatus" role="status" aria-live="polite"></div>
+        <div id="ordersList"></div>
       </section>
     </div>
 
@@ -2027,6 +2058,8 @@ let resultReadingDB = JSON.parse(JSON.stringify(emptyDescriptions));
 let savedMapsCache = [];
 let savedMapsOffset = 0;
 let savedMapsHasMore = false;
+let ordersCache = [];
+let activeOrderFilter = 'all';
 let adminExplicitlyAuthenticated = false;
 let initialDescriptionsLoaded = false;
 
@@ -3891,19 +3924,184 @@ $('refreshMaps').addEventListener('click', () => loadSavedMaps(true));
 $('loadMoreMaps').addEventListener('click', () => loadSavedMaps(false));
 $('mapSearch').addEventListener('input', renderSavedMaps);
 
+// Pedidos (Mapa Completo e Leitura Comentada)
+function normalizeOrderSku(row) {
+  return String(row?.sku || '').trim().toLowerCase();
+}
+function formatOrderSkuLabel(sku) {
+  if (sku === 'comentada') return 'Leitura Comentada';
+  if (sku === 'mapa') return 'Mapa Completo';
+  return sku || '—';
+}
+function renderOrders() {
+  const target = $('ordersList');
+  if (!target) return;
+  target.replaceChildren();
+
+  const query = ($('orderSearch')?.value || '').trim().toLocaleLowerCase('pt-BR');
+  const filtered = ordersCache.filter(order => {
+    const sku = normalizeOrderSku(order);
+    if (activeOrderFilter !== 'all' && sku !== activeOrderFilter) return false;
+    if (!query) return true;
+    const hay = [
+      order.nome_completo,
+      order.email,
+      order.pedido_id,
+      order.payment_id,
+      order.id,
+      order.sku
+    ].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR');
+    return hay.includes(query);
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.className = 'maps-status';
+    empty.textContent = query || activeOrderFilter !== 'all'
+      ? 'Nenhum pedido encontrado para este filtro.'
+      : 'Nenhum pedido encontrado.';
+    target.append(empty);
+    return;
+  }
+
+  for (const order of filtered) {
+    const sku = normalizeOrderSku(order);
+    const card = document.createElement('article');
+    card.className = 'saved-map-card';
+
+    const top = document.createElement('div');
+    top.className = 'saved-map-top';
+    const name = document.createElement('strong');
+    name.textContent = order.nome_completo || order.email || 'Pedido sem nome';
+    const time = document.createElement('time');
+    time.textContent = order.created_at ? formatSavedMapCreatedAt(order.created_at) : '';
+    top.append(name, time);
+
+    const badges = document.createElement('div');
+    badges.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-top:8px';
+    const skuBadge = document.createElement('span');
+    skuBadge.className = 'order-badge sku-' + sku;
+    skuBadge.textContent = formatOrderSkuLabel(sku);
+    badges.append(skuBadge);
+
+    if (order.status) {
+      const st = String(order.status).toLowerCase();
+      const stBadge = document.createElement('span');
+      stBadge.className = 'order-badge ' + (st === 'approved' || st === 'paid' || st === 'aprovado' ? 'status-paid' : 'status-pending');
+      stBadge.textContent = order.status;
+      badges.append(stBadge);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'order-meta-grid';
+    const pedidoVal = order.pedido_id || order.payment_id || order.id || '—';
+    const birthVal = order.data_nascimento ? formatBirthDate(order.data_nascimento) : '—';
+    const items = [
+      ['E-mail', order.email || '—'],
+      ['Data de nascimento', birthVal],
+      ['ID do pedido / pagamento', String(pedidoVal)],
+      ['SKU', sku || '—']
+    ];
+    for (const [lbl, val] of items) {
+      const cell = document.createElement('div');
+      const s = document.createElement('span');
+      s.textContent = lbl;
+      const b = document.createElement('strong');
+      b.textContent = val;
+      cell.append(s, b);
+      meta.append(cell);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'saved-map-actions';
+
+    if (order.nome_completo && order.data_nascimento) {
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'cta secondary';
+      viewBtn.textContent = 'Abrir mapa na calculadora';
+      viewBtn.addEventListener('click', () => openSavedMapInCalculator(order));
+      actions.append(viewBtn);
+    }
+
+    if (order.email) {
+      const mailBtn = document.createElement('a');
+      mailBtn.className = 'cta secondary';
+      mailBtn.href = 'mailto:' + encodeURIComponent(order.email) + '?subject=' + encodeURIComponent('Sua ' + formatOrderSkuLabel(sku) + ' — INKMAYIM');
+      mailBtn.textContent = 'Enviar e-mail';
+      actions.append(mailBtn);
+    }
+
+    card.append(top, badges, meta, actions);
+    target.append(card);
+  }
+}
+
+async function loadOrders() {
+  const status = $('ordersStatus');
+  if (status) status.textContent = 'Carregando pedidos…';
+  const { data, error } = await supabaseClient
+    .from('pedidos')
+    .select('*')
+    .in('sku', ['comentada', 'mapa'])
+    .order('created_at', { ascending: false })
+    .limit(300);
+
+  if (error) {
+    console.error('Erro ao carregar pedidos:', error);
+    if (status) {
+      status.textContent = 'Não foi possível carregar a tabela "pedidos" no Supabase. Verifique se o nome da tabela e as políticas de SELECT para admin estão configuradas.';
+    }
+    ordersCache = [];
+    renderOrders();
+    return false;
+  }
+
+  ordersCache = data || [];
+  const countComentada = ordersCache.filter(o => normalizeOrderSku(o) === 'comentada').length;
+  const countMapa = ordersCache.filter(o => normalizeOrderSku(o) === 'mapa').length;
+  if (status) {
+    status.textContent = `${ordersCache.length} pedido(s) carregado(s) — ${countComentada} Leitura(s) Comentada(s) e ${countMapa} Mapa(s) Completo(s).`;
+  }
+  renderOrders();
+  return true;
+}
+
+$('refreshOrders')?.addEventListener('click', () => loadOrders());
+$('orderSearch')?.addEventListener('input', renderOrders);
+document.querySelectorAll('.order-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeOrderFilter = btn.getAttribute('data-order-filter') || 'all';
+    document.querySelectorAll('.order-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderOrders();
+  });
+});
+
 // Autenticação Administrativa
 function showAdminSection(section) {
   const showDescriptions = section === 'descriptions';
+  const showMaps = section === 'maps';
+  const showOrders = section === 'orders';
+
   descriptionEditor.hidden = !showDescriptions;
-  $('savedMaps').hidden = showDescriptions;
+  $('savedMaps').hidden = !showMaps;
+  if ($('ordersPanel')) $('ordersPanel').hidden = !showOrders;
+
   $('showDescriptions').classList.toggle('active', showDescriptions);
   $('showDescriptions').setAttribute('aria-pressed', String(showDescriptions));
-  $('showSavedMaps').classList.toggle('active', !showDescriptions);
-  $('showSavedMaps').setAttribute('aria-pressed', String(!showDescriptions));
-  if (!showDescriptions) loadSavedMaps(true);
+  $('showSavedMaps').classList.toggle('active', showMaps);
+  $('showSavedMaps').setAttribute('aria-pressed', String(showMaps));
+  if ($('showOrders')) {
+    $('showOrders').classList.toggle('active', showOrders);
+    $('showOrders').setAttribute('aria-pressed', String(showOrders));
+  }
+
+  if (showMaps) loadSavedMaps(true);
+  if (showOrders) loadOrders();
 }
 $('showDescriptions').addEventListener('click', () => showAdminSection('descriptions'));
 $('showSavedMaps').addEventListener('click', () => showAdminSection('maps'));
+$('showOrders')?.addEventListener('click', () => showAdminSection('orders'));
 
 function setAdminUI(user) {
   const loginActions = authPanel.querySelector('.auth-actions');
@@ -3931,6 +4129,7 @@ function setAdminUI(user) {
     $('adminNoSaveWrap')?.classList.remove('show');
     descriptionEditor.hidden = true;
     $('savedMaps').hidden = true;
+    if ($('ordersPanel')) $('ordersPanel').hidden = true;
     if (!user) {
       adminExplicitlyAuthenticated = false;
       savedMapsCache = [];
@@ -4081,4 +4280,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v13-atualizado.html…
+Exibindo index-v14-atualizado.html…
