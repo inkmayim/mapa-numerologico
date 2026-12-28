@@ -1972,6 +1972,27 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 </dialog>
 
 
+
+<dialog class="access-dialog" id="sendEmailDialog" aria-labelledby="sendEmailDialogTitle" style="width:min(520px,calc(100% - 28px));">
+  <h2 id="sendEmailDialogTitle">Enviar Leitura Comentada</h2>
+  <p id="sendEmailDialogDesc">Como o botão usa o aplicativo de e-mail do seu computador/celular, ele não envia o arquivo sozinho sem que você anexe o PDF.</p>
+  <dl class="confirm-data" style="margin:0 0 14px;padding:12px 14px;">
+    <dt>Destinatário</dt>
+    <dd id="sendEmailTo">—</dd>
+    <dt>Assunto sugerido</dt>
+    <dd id="sendEmailSubject">—</dd>
+  </dl>
+  <div class="access-status ok" id="sendEmailStatus" role="status" aria-live="polite" style="margin:0 0 12px;"></div>
+  <div class="access-actions" style="justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cta secondary" id="copyEmailAddressBtn" type="button">Copiar e-mail</button>
+      <a class="cta secondary" id="openMailtoLinkBtn" href="#" style="text-decoration:none;">Abrir app de e-mail</a>
+      <button class="cta" id="confirmEmailSentBtn" type="button">Já enviei · Marcar como enviado ✓</button>
+    </div>
+    <button class="cta secondary" id="closeSendEmailDialogBtn" type="button">Fechar</button>
+  </div>
+</dialog>
+
 <dialog class="access-dialog" id="comentadaEditorDialog" aria-labelledby="comentadaEditorTitle" style="width:min(780px,calc(100% - 28px));max-height:92vh;overflow:auto;">
   <h2 id="comentadaEditorTitle">Escrever Leitura Comentada</h2>
   <p id="comentadaEditorSubtitle" style="margin-bottom:14px;">Cliente: —</p>
@@ -4112,15 +4133,23 @@ function renderOrders() {
     const writeBtn = document.createElement('button');
     writeBtn.type = 'button';
     writeBtn.className = 'cta secondary';
-    writeBtn.textContent = order.leitura_comentada_texto ? 'Editar / PDF Comentado' : 'Escrever / PDF Comentado';
+    writeBtn.textContent = order.leitura_comentada_texto ? 'Editar Leitura Comentada' : 'Escrever Leitura Comentada';
     writeBtn.addEventListener('click', () => openComentadaEditor(order));
     actions.append(writeBtn);
 
+    const viewPdfBtn = document.createElement('button');
+    viewPdfBtn.type = 'button';
+    viewPdfBtn.className = 'cta secondary';
+    viewPdfBtn.textContent = 'Visualizar PDF Comentado';
+    viewPdfBtn.addEventListener('click', () => previewComentadaPdf(order));
+    actions.append(viewPdfBtn);
+
     if (order.email) {
-      const mailBtn = document.createElement('a');
+      const mailBtn = document.createElement('button');
+      mailBtn.type = 'button';
       mailBtn.className = 'cta secondary';
-      mailBtn.href = 'mailto:' + encodeURIComponent(order.email) + '?subject=' + encodeURIComponent('Sua ' + formatOrderSkuLabel(sku) + ' — INKMAYIM');
       mailBtn.textContent = 'Enviar e-mail';
+      mailBtn.addEventListener('click', () => openSendEmailDialog(order, sku));
       actions.append(mailBtn);
     }
 
@@ -4147,6 +4176,74 @@ function renderOrders() {
   }
 }
 
+
+
+async function previewComentadaPdf(order) {
+  const localDraftKey = 'inkmayim_comentada_draft_' + (order.id || order.provider_payment_id || '');
+  const savedLocal = localStorage.getItem(localDraftKey) || '';
+  const text = String(order.leitura_comentada_texto || savedLocal || '').trim();
+
+  if (order.nome_completo && order.data_nascimento) {
+    fullnameInput.value = String(order.nome_completo).toLocaleUpperCase('pt-BR');
+    birthInput.value = order.data_nascimento;
+    await calculate();
+  }
+
+  const bodyMarkup = buildOption2ReportMarkup(text);
+  $('screenReportBody').innerHTML = bodyMarkup;
+
+  const rawName = (fullnameInput.value || order.nome_completo || 'leitura-comentada').trim();
+  const safeName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'leitura-comentada';
+  lastScreenReportFilename = 'INKMAYIM-leitura-comentada-' + safeName + '.html';
+
+  const styles = document.querySelector('style')?.textContent || '';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · Leitura Comentada · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+
+  screenReportDialog.showModal();
+}
+
+let activeSendEmailOrder = null;
+function openSendEmailDialog(order, sku) {
+  activeSendEmailOrder = order;
+  const dialog = $('sendEmailDialog');
+  const toEl = $('sendEmailTo');
+  const subjEl = $('sendEmailSubject');
+  const statusEl = $('sendEmailStatus');
+  const mailtoLink = $('openMailtoLinkBtn');
+  if (!dialog) return;
+
+  const subject = 'Sua ' + formatOrderSkuLabel(sku) + ' — INKMAYIM';
+  if (toEl) toEl.textContent = order.email || '—';
+  if (subjEl) subjEl.textContent = subject;
+  if (statusEl) statusEl.textContent = 'Pronto para envio. Copie o e-mail ou abra seu aplicativo de e-mail para anexar o PDF.';
+  if (mailtoLink) {
+    mailtoLink.href = 'mailto:' + encodeURIComponent(order.email || '') + '?subject=' + encodeURIComponent(subject);
+  }
+  dialog.showModal();
+}
+
+$('closeSendEmailDialogBtn')?.addEventListener('click', () => $('sendEmailDialog')?.close());
+$('sendEmailDialog')?.addEventListener('click', e => {
+  if (e.target === $('sendEmailDialog')) $('sendEmailDialog').close();
+});
+$('copyEmailAddressBtn')?.addEventListener('click', async () => {
+  const email = activeSendEmailOrder?.email || '';
+  const statusEl = $('sendEmailStatus');
+  if (!email) return;
+  try {
+    await navigator.clipboard.writeText(email);
+    if (statusEl) statusEl.textContent = 'E-mail copiado: ' + email + ' ✓';
+  } catch {
+    if (statusEl) statusEl.textContent = 'Não foi possível copiar automaticamente. Selecione o e-mail acima.';
+  }
+});
+$('confirmEmailSentBtn')?.addEventListener('click', async () => {
+  if (!activeSendEmailOrder) return;
+  const statusEl = $('sendEmailStatus');
+  await updateOrderStatus(activeSendEmailOrder, 'enviado');
+  if (statusEl) statusEl.textContent = 'Pedido marcado como e-mail enviado! ✓';
+  $('sendEmailDialog')?.close();
+});
 
 let activeComentadaOrder = null;
 
@@ -4535,4 +4632,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v21-atualizado.html…
+Exibindo index-v22-atualizado.html…
