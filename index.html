@@ -99,9 +99,30 @@ section{padding:78px 0;border-top:1px solid rgba(203,183,141,.14)}
 .small{font-size:.78rem;color:var(--muted);margin:8px 0 0}
 .privacy-inline{margin:12px 0 0;text-align:center;font-size:.72rem;color:var(--muted)}
 .privacy-inline a,.privacy-footer a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.privacy-footer{margin:6px 0 8px}
 .map-save-status{text-align:center;color:var(--gold);font-size:.8rem;min-height:1.4em;margin-top:8px}
 .calc-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
 .error{color:#f0a39a;text-align:center;margin-top:10px;min-height:1.5em}
+
+/* Pré-visualização borrada na Amostra Gratuita */
+.blur-preview-wrap{position:relative;border-radius:12px;overflow:hidden;margin-top:8px}
+.blur-preview-content{filter:blur(5px);opacity:.65;user-select:none;pointer-events:none}
+.blur-preview-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:6px;padding:16px;
+  background:radial-gradient(circle,rgba(14,20,18,.62) 0%,rgba(14,20,18,.38) 100%);
+}
+.blur-preview-overlay p{margin:0;font-size:.78rem;color:var(--pale);max-width:280px;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.blur-lock-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(203,183,141,.7);
+  background:rgba(14,20,18,.82);
+  color:var(--gold);
+  font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
 
 /* Diálogos / Modais */
 dialog.screen-report-dialog{
@@ -221,7 +242,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .description-preview-head h3{font:400 1.3rem var(--serif);color:var(--gold);margin:0}
 .description-preview-close{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--pale);font-size:1.25rem}
 .description-preview-close:hover{border-color:var(--gold);color:var(--gold)}
-.description-preview-content{padding:22px;line-height:1.8;overflow-wrap:anywhere}
+.description-preview-content{padding:22px;line-height:1.8;overflow-wrap:break-word}
 .description-preview-content h1,.description-preview-content h2,.description-preview-content h3{font-family:var(--serif);font-weight:400;line-height:1.3;margin:1.2em 0 .5em}
 .description-preview-content h1{font-size:1.65rem}
 .description-preview-content h2{font-size:1.35rem;color:var(--gold)}
@@ -231,7 +252,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .description-preview-content strong{color:var(--pale);font-weight:750}
 .description-preview-content blockquote{margin:1em 0;padding-left:1em;border-left:2px solid var(--gold);color:var(--muted)}
 .description-preview-content code{background:rgba(255,255,255,.07);padding:.1em .3em;border-radius:4px}
-
 
 .sample-lock-box{
   margin:24px 0 6px;
@@ -344,7 +364,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .sample-lock-actions .cta{margin-top:0}
 @media(max-width:720px){
   .offer-grid{grid-template-columns:1fr}
-  .upgrade-bar{flex-direction:column;align-items:flex-start}
 }
 .admin-nosave-toggle{
   display:none;
@@ -362,8 +381,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .is-sample-mode #savePdf{display:none!important}
 .sr-btn.pdf-btn{background:#8c754b;border-color:#8c754b;color:#ffffff}
 .sr-btn.pdf-btn:hover{background:#735f3a;border-color:#735f3a}
-/* @media print consolidado ao final */
-
 
 .access-dialog{
   width:min(460px,calc(100% - 32px));
@@ -398,7 +415,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .is-scope-mapa #personalCycle{display:none!important}
 .is-scope-ciclos #readingSection,
 .is-scope-ciclos #nameBalanceSection{display:none!important}
-/* #nameBalanceSection exibido com blur seguro na amostra */
 
 /* Resultados em 3 faixas equilibradas */
 .results{margin-top:35px;display:none}
@@ -570,7 +586,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .cycle-month-pill b{display:block;font:1.35rem/1.2 var(--serif);color:var(--gold);margin:3px 0}
 .cycle-month-pill span{display:block;font-size:.62rem;color:var(--pale);line-height:1.3}
 @media(max-width:640px){.cycle-months-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
 
 /* Passos e Rodapé */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -750,165 +765,18 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   .reveal{opacity:1;transform:none}
 }
 
-/* Exportação / Impressão em PDF bem estruturada */
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #1c1e1d !important;
-    font-size: 10.5pt !important;
-    line-height: 1.5 !important;
-  }
-  body:before,
-  .top,
-  .hero,
-  #origem,
-  #pitagoras,
-  #roda,
-  .fields,
-  .calc-actions,
-  .privacy-inline,
-  .error,
-  .map-save-status,
-  .copy-row,
-  .reading-more,
-  section.reveal:not(#calculadora),
-  .footer,
-  dialog:not(.screen-report-dialog),
-  body:not(.printing-report) dialog.screen-report-dialog {
-    display: none !important;
-  }
-  #calculadora {
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  #calculadora .section-head {
-    display: none !important;
-  }
-  .calc-shell,
-  .calc-shell.glass {
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    max-width: 100% !important;
-  }
-  .results,
-  .results.show {
-    display: block !important;
-    margin-top: 0 !important;
-  }
-  .result-title {
-    color: #141a17 !important;
-    font-size: 20pt !important;
-    margin-bottom: 4px !important;
-  }
-  .result-name {
-    color: #4a4f4b !important;
-    font-size: 11pt !important;
-    margin-bottom: 18px !important;
-    border-bottom: 1px solid #cbb78d;
-    padding-bottom: 10px;
-  }
-  .letter-map,
-  .result-card,
-  .personal-cycle,
-  .cycle-card,
-  .cycle-period,
-  .reading-card {
-    background: #ffffff !important;
-    border: 1px solid #d5ccb8 !important;
-    color: #1c1e1d !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .letter-unit {
-    border-color: #d5ccb8 !important;
-    background: #f9f7f2 !important;
-  }
-  .letter-unit.is-vowel {
-    border-color: #8f7e5b !important;
-    background: #efe9dc !important;
-  }
-  .letter-unit b,
-  .reading-excerpt,
-  .reading-full,
-  .cycle-detail,
-  .result-card .label,
-  .result-card .method,
-  .reading-card h5,
-  .reading-card .reading-subtitle,
-  .personal-cycle-head h4,
-  .reading-head h4 {
-    color: #1c1e1d !important;
-  }
-  .result-card .value,
-  .cycle-card .cycle-value,
-  .cycle-period b,
-  .letter-unit span,
-  .reading-head .eyebrow,
-  .personal-cycle-head .eyebrow {
-    color: #7c673d !important;
-  }
-  .result-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  .results-balanced-row {
-    display: block !important;
-    margin-top: 16px !important;
-  }
-  .results-balanced-row .personal-cycle {
-    margin-top: 14px !important;
-  }
-  .reading-section {
-    max-width: 100% !important;
-    margin-top: 20px !important;
-  }
-  .reading-full {
-    display: block !important;
-    color: #2c302d !important;
-  }
-  .reading-excerpt {
-    display: none !important;
-  }
-  .freq-dot {
-    background: #8f7e5b !important;
-  }
-  .period-active-badge {
-    background: #8f7e5b !important;
-    color: #ffffff !important;
-  }
-}
-
-
 /* ===== MONOGRAFIA SOFISTICADA (RELATÓRIO & PDF A4) ===== */
 .mono-report {
   background: #ffffff;
   color: #18201c;
   font-family: Georgia, 'Times New Roman', serif;
-}
-
-.mono-page.is-comentada {
-  min-height: auto;
-  overflow: hidden;
-}
-.mono-page.is-comentada .mono-frame {
-  border: none;
-  outline: none;
-  padding: 14mm 16mm;
   width: 100%;
   max-width: 100%;
-  box-sizing: border-box;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
 }
-.mono-page.is-comentada .mono-header {
-  padding-bottom: 3mm;
-  border-bottom: 1px solid rgba(143, 126, 91, 0.35);
-}
+
 .mono-page {
   width: 210mm;
+  max-width: 100%;
   min-height: 297mm;
   margin: 0 auto 24px;
   padding: 14mm;
@@ -917,6 +785,11 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   box-shadow: 0 12px 34px rgba(14, 20, 18, 0.08);
   display: flex;
   flex-direction: column;
+}
+
+.mono-page.is-comentada {
+  min-height: auto;
+  overflow: visible;
 }
 
 .mono-frame {
@@ -929,6 +802,25 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   flex-direction: column;
   justify-content: space-between;
   background: #ffffff;
+  box-sizing: border-box;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mono-page.is-comentada .mono-frame {
+  border: none;
+  outline: none;
+  padding: 14mm 16mm;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.mono-page.is-comentada .mono-header {
+  padding-bottom: 3mm;
+  border-bottom: 1px solid rgba(143, 126, 91, 0.35);
 }
 
 .mono-header {
@@ -982,6 +874,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   color: #18201c;
   margin: 0 0 3mm;
   max-width: 145mm;
+  overflow-wrap: break-word;
 }
 
 .mono-cover-birth {
@@ -1056,6 +949,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 .mono-calc-box {
   display: inline-block;
+  max-width: 100%;
   padding: 2mm 4.5mm;
   background: #f5f2ec;
   border: 1px solid #e4dccb;
@@ -1064,6 +958,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   font-size: 8.5pt;
   color: #5e6661;
   margin-top: 2mm;
+  overflow-wrap: break-word;
 }
 
 .mono-prose {
@@ -1074,15 +969,15 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   font: 400 10pt/1.68 Georgia, 'Times New Roman', serif;
   color: #262e29;
   text-align: left;
-  overflow-wrap: anywhere;
-  word-wrap: break-word;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
 }
 .mono-prose pre, .mono-prose code, .mono-prose table, .mono-prose img {
   max-width: 100%;
   box-sizing: border-box;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .mono-prose p {
@@ -1101,57 +996,16 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   margin: 0 0 3.8mm;
 }
 
+.mono-prose li {
+  margin-bottom: 1.4mm;
+}
+
 .mono-prose blockquote {
   margin: 3.5mm 0;
   padding-left: 4mm;
   border-left: 2px solid #8f7e5b;
   color: #4f5752;
   font-style: italic;
-}
-
-/* Removido ::first-letter para evitar bug de espaçamento no PDF */
-
-.mono-kpis {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4mm;
-  margin-bottom: 8mm;
-}
-
-.mono-kpi {
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 6px;
-  padding: 5mm 2.5mm;
-  text-align: center;
-}
-
-.mono-kpi.is-master {
-  border-color: #8f7e5b;
-  background: #efe9dc;
-}
-
-.mono-kpi-label {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.5pt;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #5e6661;
-  min-height: 2.6em;
-}
-
-.mono-kpi-val {
-  font: 400 26pt/1.15 Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
-  margin: 2mm 0;
-}
-
-.mono-kpi-calc {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.5pt;
-  color: #6e7570;
-  line-height: 1.4;
-  white-space: pre-line;
 }
 
 .mono-letters-box {
@@ -1162,17 +1016,23 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: flex-start;
   gap: 3mm 5mm;
+  max-width: 100%;
 }
 
 .mono-word {
-  display: flex;
-  gap: 1.5mm;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 1.4mm;
+  max-width: 100%;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .mono-tile {
-  width: 7.5mm;
-  min-height: 11mm;
+  width: 7mm;
+  min-height: 10.5mm;
   border: 1px solid #dfd8c8;
   background: #ffffff;
   border-radius: 3px;
@@ -1180,6 +1040,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .mono-tile.is-vowel {
@@ -1188,13 +1049,13 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 }
 
 .mono-tile b {
-  font: 400 9.5pt/1.1 Georgia, 'Times New Roman', serif;
+  font: 400 9.2pt/1.1 Georgia, 'Times New Roman', serif;
   color: #18201c;
 }
 
 .mono-tile span {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.5pt;
+  font-size: 6.3pt;
   color: #8f7e5b;
 }
 
@@ -1228,49 +1089,14 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   color: #6e7570;
   margin: 0;
 }
-.mono-months-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.8mm;
-}
-.mono-month-card {
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 5px;
-  padding: 2.8mm 2mm;
-  text-align: center;
-}
-.mono-month-card.is-active {
-  border-color: #8f7e5b;
-  background: #efe9dc;
-}
-.mono-month-card small {
-  display: block;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.2pt;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #6e7570;
-}
-.mono-month-card b {
-  display: block;
-  font: 400 16pt/1.15 Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
-  margin: 1mm 0;
-}
-.mono-month-card span {
-  display: block;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.2pt;
-  color: #3d4540;
-  line-height: 1.25;
-}
 
 .mono-card {
   background: #f5f2ec;
   border: 1px solid #e4dccb;
   border-radius: 6px;
   padding: 5mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .mono-card.is-active {
@@ -1300,75 +1126,9 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   line-height: 1.45;
   color: #3d4540;
   margin: 0;
+  overflow-wrap: break-word;
 }
 
-.mono-freq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2.8mm;
-  margin: 4mm 0 8mm;
-}
-
-.mono-freq-row {
-  display: grid;
-  grid-template-columns: 8mm 1fr 34mm;
-  align-items: center;
-  gap: 3mm;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8.5pt;
-}
-
-.mono-freq-num {
-  font-family: Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
-  text-align: center;
-  font-size: 11pt;
-}
-
-.mono-freq-track {
-  display: flex;
-  align-items: center;
-  gap: 2mm;
-  height: 4mm;
-}
-
-.mono-freq-track.is-absent::before {
-  content: "";
-  width: 100%;
-  border-bottom: 1px dashed rgba(143, 126, 91, 0.35);
-}
-
-.mono-freq-dot {
-  width: 3mm;
-  height: 3mm;
-  border-radius: 50%;
-  background: #8f7e5b;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-.mono-freq-tag {
-  text-align: right;
-  font-size: 7.5pt;
-  color: #5e6661;
-}
-
-.mono-triads-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3.5mm;
-  margin: 4mm 0 5mm;
-}
-.mono-triad-card {
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 6px;
-  padding: 4mm 3.5mm;
-}
-.mono-triad-card.is-active {
-  border-color: #8f7e5b;
-  background: #efe9dc;
-}
 .mono-triad-title {
   font: 400 10.5pt/1.2 Georgia, 'Times New Roman', serif;
   color: #18201c;
@@ -1423,17 +1183,19 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   margin: 0;
 }
 
-
-/* Página 2: 5 pilares em linhas horizontais (sem cards apertados) */
+/* Página 2: 5 pilares em linhas horizontais */
 .mono-kpi-table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 7mm;
   border: 1px solid #e4dccb;
   background: #faf8f4;
+  table-layout: fixed;
 }
 .mono-kpi-table tr {
   border-bottom: 1px solid #e4dccb;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 .mono-kpi-table tr:last-child {
   border-bottom: none;
@@ -1453,6 +1215,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   border-right: 1px solid #e4dccb;
 }
 .mono-kpi-td-label {
+  width: 48mm;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 8.5pt;
   letter-spacing: 0.08em;
@@ -1463,48 +1226,11 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .mono-kpi-td-calc {
   text-align: right;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 7.8pt;
+  font-size: 7.6pt;
+  line-height: 1.4;
   color: #5e6661;
-  white-space: nowrap;
-}
-
-/* Tira do nome em tabela fixa (nunca desalinha na exportação) */
-.mono-letters-table {
-  margin: 0 auto;
-  border-collapse: separate;
-  border-spacing: 1.5mm 2mm;
-  table-layout: fixed;
-}
-.mono-letters-table td {
-  width: 7mm;
-  height: 11mm;
-  border: 1px solid #dfd8c8;
-  background: #ffffff;
-  border-radius: 3px;
-  text-align: center;
-  vertical-align: middle;
-  padding: 0;
-}
-.mono-letters-table td.is-spacer {
-  width: 3.5mm;
-  border: none;
-  background: transparent;
-}
-.mono-letters-table td.is-vowel {
-  border-color: #8f7e5b;
-  background: #f5f2ec;
-}
-.mono-letters-table b {
-  display: block;
-  font: 400 9.5pt/1.1 Georgia, 'Times New Roman', serif;
-  color: #18201c;
-}
-.mono-letters-table span {
-  display: block;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.4pt;
-  color: #8f7e5b;
-  line-height: 1.2;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* Página 8: Tabela 3x4 para os 12 Meses Pessoais (ordem garantida) */
@@ -1521,6 +1247,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   padding: 2.8mm 2mm;
   text-align: center;
   vertical-align: middle;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 .mono-months-table td.is-active {
   border-color: #8f7e5b;
@@ -1570,6 +1298,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .mono-triad-row-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 .mono-triad-row-left {
   width: 44mm;
@@ -1581,20 +1310,17 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   vertical-align: top;
   padding-left: 4mm;
 }
-.mono-prose li,
-.mono-prose h1,
-.mono-prose h2,
-.mono-prose h3,
-.mono-prose blockquote {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
 
-/* Impressão orgânica A4 (um único @page, sem regras conflitantes) */
+/* Impressão / Exportação PDF A4 consolidada (sem blocos conflitantes) */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm 12mm;
+    margin: 12mm;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   html, body {
     margin: 0 !important;
@@ -1602,20 +1328,19 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     width: 100% !important;
     max-width: 100% !important;
     overflow: visible !important;
-  }
-  body {
     background: #ffffff !important;
     color: #18201c !important;
     font-size: 10pt !important;
     line-height: 1.58 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
-  body:before,
-  .wrap,
-  .sr-topbar,
-  dialog:not(.screen-report-dialog),
-  body:not(.printing-report) dialog.screen-report-dialog {
+  body::before {
+    display: none !important;
+  }
+
+  /* Modo 1: Impressão do relatório monográfico (fallback direto) */
+  body.printing-report .wrap,
+  body.printing-report .sr-topbar,
+  body.printing-report dialog:not(.screen-report-dialog) {
     display: none !important;
   }
   body.printing-report dialog.screen-report-dialog[open] {
@@ -1640,49 +1365,47 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     width: 100% !important;
     min-height: auto !important;
     height: auto !important;
-    margin: 0 0 10mm !important;
+    margin: 0 !important;
     padding: 0 !important;
     box-shadow: none !important;
+    display: block !important;
+    overflow: visible !important;
     break-after: page !important;
     page-break-after: always !important;
   }
   body.printing-report .mono-page:last-child {
-    margin-bottom: 0 !important;
     break-after: auto !important;
     page-break-after: auto !important;
   }
   body.printing-report .mono-frame {
     border: 1px solid #8f7e5b !important;
     outline: none !important;
-    padding: 10mm 12mm !important;
+    padding: 8mm 10mm !important;
+    display: block !important;
   }
   body.printing-report .mono-page.is-comentada {
     break-before: page !important;
     page-break-before: always !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
   }
   body.printing-report .mono-page.is-comentada .mono-frame {
     border: none !important;
     padding: 4mm 6mm !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
   }
   body.printing-report .mono-prose {
     text-align: left !important;
     hyphens: none !important;
     width: 100% !important;
     max-width: 100% !important;
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
   }
   body.printing-report .mono-prose p,
-  body.printing-report blockquote,
-  body.printing-report ul,
-  body.printing-report ol {
+  body.printing-report .mono-prose blockquote,
+  body.printing-report .mono-prose li,
+  body.printing-report .mono-card,
+  body.printing-report .mono-triad-row,
+  body.printing-report .mono-kpi-table tr,
+  body.printing-report .mono-word {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
     orphans: 3;
@@ -1695,8 +1418,128 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
-}
 
+  /* Modo 2: Impressão direta da página da calculadora (Ctrl+P) */
+  body:not(.printing-report) .top,
+  body:not(.printing-report) .hero,
+  body:not(.printing-report) #origem,
+  body:not(.printing-report) #pitagoras,
+  body:not(.printing-report) #roda,
+  body:not(.printing-report) .fields,
+  body:not(.printing-report) .calc-actions,
+  body:not(.printing-report) .privacy-inline,
+  body:not(.printing-report) .error,
+  body:not(.printing-report) .map-save-status,
+  body:not(.printing-report) .copy-row,
+  body:not(.printing-report) .reading-more,
+  body:not(.printing-report) section.reveal:not(#calculadora),
+  body:not(.printing-report) .footer,
+  body:not(.printing-report) dialog {
+    display: none !important;
+  }
+  body:not(.printing-report) #calculadora {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body:not(.printing-report) #calculadora .section-head {
+    display: none !important;
+  }
+  body:not(.printing-report) .calc-shell,
+  body:not(.printing-report) .calc-shell.glass {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  body:not(.printing-report) .results,
+  body:not(.printing-report) .results.show {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+  body:not(.printing-report) .result-title {
+    color: #141a17 !important;
+    font-size: 20pt !important;
+    margin-bottom: 4px !important;
+  }
+  body:not(.printing-report) .result-name {
+    color: #4a4f4b !important;
+    font-size: 11pt !important;
+    margin-bottom: 18px !important;
+    border-bottom: 1px solid #cbb78d;
+    padding-bottom: 10px;
+  }
+  body:not(.printing-report) .letter-map,
+  body:not(.printing-report) .result-card,
+  body:not(.printing-report) .personal-cycle,
+  body:not(.printing-report) .cycle-card,
+  body:not(.printing-report) .cycle-period,
+  body:not(.printing-report) .reading-card {
+    background: #ffffff !important;
+    border: 1px solid #d5ccb8 !important;
+    color: #1c1e1d !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  body:not(.printing-report) .letter-unit {
+    border-color: #d5ccb8 !important;
+    background: #f9f7f2 !important;
+  }
+  body:not(.printing-report) .letter-unit.is-vowel {
+    border-color: #8f7e5b !important;
+    background: #efe9dc !important;
+  }
+  body:not(.printing-report) .letter-unit b,
+  body:not(.printing-report) .reading-excerpt,
+  body:not(.printing-report) .reading-full,
+  body:not(.printing-report) .cycle-detail,
+  body:not(.printing-report) .result-card .label,
+  body:not(.printing-report) .result-card .method,
+  body:not(.printing-report) .reading-card h5,
+  body:not(.printing-report) .reading-card .reading-subtitle,
+  body:not(.printing-report) .personal-cycle-head h4,
+  body:not(.printing-report) .reading-head h4 {
+    color: #1c1e1d !important;
+  }
+  body:not(.printing-report) .result-card .value,
+  body:not(.printing-report) .cycle-card .cycle-value,
+  body:not(.printing-report) .cycle-period b,
+  body:not(.printing-report) .letter-unit span,
+  body:not(.printing-report) .reading-head .eyebrow,
+  body:not(.printing-report) .personal-cycle-head .eyebrow {
+    color: #7c673d !important;
+  }
+  body:not(.printing-report) .result-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  body:not(.printing-report) .results-balanced-row {
+    display: block !important;
+    margin-top: 16px !important;
+  }
+  body:not(.printing-report) .results-balanced-row .personal-cycle {
+    margin-top: 14px !important;
+  }
+  body:not(.printing-report) .reading-section {
+    max-width: 100% !important;
+    margin-top: 20px !important;
+  }
+  body:not(.printing-report) .reading-full {
+    display: block !important;
+    color: #2c302d !important;
+  }
+  body:not(.printing-report) .reading-excerpt {
+    display: none !important;
+  }
+  body:not(.printing-report) .freq-dot {
+    background: #8f7e5b !important;
+  }
+  body:not(.printing-report) .period-active-badge {
+    background: #8f7e5b !important;
+    color: #ffffff !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -2074,7 +1917,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 <dialog class="screen-report-dialog" id="screenReportDialog" aria-labelledby="screenReportTitle">
   <div class="sr-topbar">
-    <div class="sr-brand">INKMAYIM · Relatório de Tela</div>
+    <div class="sr-brand" id="screenReportTitle">INKMAYIM · Relatório de Tela</div>
     <div class="sr-actions">
       <button class="sr-btn" id="sendReportEmailBtn" type="button" hidden>Enviar PDF por e-mail</button>
       <button class="sr-btn pdf-btn" id="printReportPdf" type="button">Baixar em PDF</button>
@@ -2137,8 +1980,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     </div>
   </form>
 </dialog>
-
-
 
 <dialog class="access-dialog" id="sendEmailDialog" aria-labelledby="sendEmailDialogTitle" style="width:min(540px,calc(100% - 28px));">
   <h2 id="sendEmailDialogTitle">Enviar Leitura Comentada</h2>
@@ -2263,7 +2104,7 @@ let adminExplicitlyAuthenticated = false;
 let initialDescriptionsLoaded = false;
 
 // --- Logout automático por inatividade (10 minutos) ---
-const ADMIN_INACTIVITY_LIMIT = 10 * 60 * 1000; // 10 minutos
+const ADMIN_INACTIVITY_LIMIT = 10 * 60 * 1000;
 let adminInactivityTimer = null;
 
 function stopAdminInactivityTimer() {
@@ -2941,7 +2782,6 @@ function renderNameBalance(name, mainNumbers = null) {
   if (triadsGrid) {
     triadsGrid.replaceChildren();
     for (const t of TRIADS_CONFIG) {
-      const totalLetters = t.nums.reduce((sum, n) => sum + counts[n], 0);
       const activeList = triadMatches[t.id] || [];
       const card = document.createElement('article');
       card.className = 'triad-card' + (activeList.length ? ' is-active' : '');
@@ -2996,9 +2836,7 @@ function renderNameBalance(name, mainNumbers = null) {
   return { counts, intensified, absent };
 }
 
-
 function renderSampleBlurredSections() {
-  // 1) Essência dos números — mesmos componentes reais (reading-card, subtitle, meta, excerpt, botão)
   const readingTarget = $('readingCards');
   if (readingTarget) {
     readingTarget.replaceChildren();
@@ -3030,7 +2868,6 @@ function renderSampleBlurredSections() {
     });
   }
 
-  // 2) Equilíbrio do nome / Tríades — mesmas 3 triad-card reais + 2 cycle-card em nameBalanceGrid
   const triadsGrid = $('nameTriadsGrid');
   const balanceGrid = $('nameBalanceGrid');
   if (triadsGrid) {
@@ -3081,7 +2918,6 @@ function renderSampleBlurredSections() {
     `;
   }
 
-  // 3) Ciclos pessoais — mesmos 2 cycle-card, 3 cycle-period completos e 12 cycle-month-pill em grade 4x3
   if ($('cycleDates')) $('cycleDates').textContent = 'Ciclo vigente: ••/••/•••• a ••/••/••••';
   const cycleGrid = $('cycleGrid');
   const cyclePeriods = $('cyclePeriods');
@@ -3345,10 +3181,10 @@ privacyDialog.addEventListener('click', e => {
   if (e.target === privacyDialog) privacyDialog.close();
 });
 
-
 const screenReportDialog = $('screenReportDialog');
 let lastScreenReportHtml = '';
 let lastScreenReportFilename = 'relatorio-inkmayim.html';
+let lastReportTitle = 'INKMAYIM · Relatório';
 let activeReportOrder = null;
 
 function syncReportEmailButton() {
@@ -3436,52 +3272,6 @@ function buildOption2ReportMarkup(comentadaText = '') {
       '</div>' +
     '</section>';
 
-  function splitMarkdownIntoChunks(markdownText, maxChars = 2950) {
-    const rawBlocks = String(markdownText || '')
-      .replace(/\r\n?/g, '\n')
-      .split(/\n\s*\n/)
-      .map(b => b.trim())
-      .filter(Boolean);
-
-    const blocks = [];
-    for (const block of rawBlocks) {
-      if (block.length <= maxChars) {
-        blocks.push(block);
-        continue;
-      }
-      const sentences = block.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [block];
-      let part = '';
-      for (const s of sentences) {
-        const cleanS = s.trim();
-        if (!cleanS) continue;
-        if (!part) {
-          part = cleanS;
-        } else if ((part.length + 1 + cleanS.length) <= maxChars) {
-          part += ' ' + cleanS;
-        } else {
-          blocks.push(part);
-          part = cleanS;
-        }
-      }
-      if (part) blocks.push(part);
-    }
-
-    const chunks = [];
-    let current = '';
-    for (const block of blocks) {
-      if (!current) {
-        current = block;
-      } else if ((current.length + 2 + block.length) <= maxChars) {
-        current += '\n\n' + block;
-      } else {
-        chunks.push(current);
-        current = block;
-      }
-    }
-    if (current) chunks.push(current);
-    return chunks;
-  }
-
   const page1 = wrapPage(
     '<div class="mono-cover-body">' +
       emblemSvg +
@@ -3494,10 +3284,13 @@ function buildOption2ReportMarkup(comentadaText = '') {
     1
   );
 
-  const lettersTableCells = words.map((w, wi) =>
-    w.map(u =>
-      '<td class="' + (u.vowel ? 'is-vowel' : '') + '"><b>' + escapeHtml(u.ch) + '</b><span>' + escapeHtml(u.num) + '</span></td>'
-    ).join('') + (wi < words.length - 1 ? '<td class="is-spacer"></td>' : '')
+  // Palavras agrupadas em flex-wrap para nunca ultrapassar a largura A4 em nomes longos
+  const lettersWordsHtml = words.map(w =>
+    '<div class="mono-word">' +
+      w.map(u =>
+        '<div class="mono-tile' + (u.vowel ? ' is-vowel' : '') + '"><b>' + escapeHtml(u.ch) + '</b><span>' + escapeHtml(u.num) + '</span></div>'
+      ).join('') +
+    '</div>'
   ).join('');
 
   const page2 = wrapPage(
@@ -3515,7 +3308,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
         '</tr>'
       ).join('') + '</table>' +
       (words.length
-        ? '<div class="mono-letters-box"><table class="mono-letters-table"><tr>' + lettersTableCells + '</tr></table></div>'
+        ? '<div class="mono-letters-box">' + lettersWordsHtml + '</div>'
         : '') +
     '</div>',
     2
@@ -3658,9 +3451,10 @@ $('savePdf')?.addEventListener('click', () => {
   const rawName = (fullnameInput.value || 'mapa-numerologico').trim();
   const safeName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'mapa-numerologico';
   lastScreenReportFilename = 'INKMAYIM-relatorio-' + safeName + '.html';
+  lastReportTitle = 'INKMAYIM · ' + rawName;
 
   const styles = document.querySelector('style')?.textContent || '';
-  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(lastReportTitle) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
 
   screenReportDialog.showModal();
 });
@@ -3670,10 +3464,6 @@ screenReportDialog?.addEventListener('click', e => { if (e.target === screenRepo
 
 $('sendReportEmailBtn')?.addEventListener('click', () => {
   if (!activeReportOrder) return;
-  const nowIso = new Date().toISOString();
-  saveOrderSentTimestamp(activeReportOrder, nowIso);
-  if (Object.prototype.hasOwnProperty.call(activeReportOrder, 'email_enviado_em')) { syncEmailSentToSupabase(activeReportOrder, nowIso); }
-  renderOrders();
   const sku = normalizeOrderSku(activeReportOrder) || 'comentada';
   openSendEmailDialog(activeReportOrder, sku);
 });
@@ -3703,19 +3493,19 @@ $('printReportPdf')?.addEventListener('click', () => {
   }
 
   const printStyles = `
-    @page { size: A4 portrait; margin: 12mm 12mm; }
-    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4 portrait; margin: 12mm; }
+    *, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow: visible; background: #ffffff; color: #18201c; font-family: Georgia, 'Times New Roman', serif; }
     .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #ffffff; color: #18201c; }
     .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; }
     .mono-page:last-child { break-after: auto; page-break-after: auto; }
-    .mono-frame { width: 100%; max-width: 100%; border: 1px solid #8f7e5b; padding: 8mm 10mm; display: block; background: #ffffff; overflow: visible; }
+    .mono-frame { width: 100%; max-width: 100%; border: 1px solid #8f7e5b; padding: 8mm 10mm; display: block; background: #ffffff; overflow: visible; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     .mono-header { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; color: #8f7e5b; margin-bottom: 7mm; }
     .mono-footer { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 7.5pt; letter-spacing: 0.18em; text-transform: uppercase; color: #8f7e5b; margin-top: 8mm; padding-top: 3mm; border-top: 1px solid rgba(143,126,91,0.25); }
-    .mono-cover-body { text-align: center; padding: 18mm 0; }
+    .mono-cover-body { text-align: center; padding: 26mm 0 18mm; }
     .mono-cover-emblem { width: 52mm; height: 52mm; margin: 0 auto 8mm; display: block; }
     .mono-cover-kicker { font-family: system-ui, sans-serif; font-size: 8.5pt; letter-spacing: 0.25em; text-transform: uppercase; color: #8f7e5b; margin-bottom: 3mm; }
-    .mono-cover-name { font: 400 22pt/1.25 Georgia, serif; margin: 0 0 2mm; }
+    .mono-cover-name { font: 400 22pt/1.25 Georgia, serif; margin: 0 auto 2mm; max-width: 150mm; overflow-wrap: break-word; }
     .mono-cover-birth { font-family: system-ui, sans-serif; font-size: 10pt; color: #5e6661; margin: 0; }
     .mono-cover-rule { width: 32mm; height: 1px; background: #8f7e5b; margin: 7mm auto; }
     .mono-cover-note { font: italic 10pt/1.55 Georgia, serif; color: #5e6661; max-width: 120mm; margin: 0 auto; }
@@ -3726,70 +3516,43 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-diamond-rule::before, .mono-diamond-rule::after { content: ""; flex: 1; height: 1px; background: rgba(143,126,91,0.55); }
     .mono-diamond-rule span { width: 6px; height: 6px; border: 1px solid #8f7e5b; transform: rotate(45deg); }
     .mono-chapter-sub { font: italic 10.5pt/1.5 Georgia, serif; color: #3d4540; max-width: 145mm; margin: 0 auto 3mm; }
-    .mono-calc-box { display: inline-block; padding: 2mm 4mm; background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 8pt; color: #5e6661; }
-    .mono-prose { width: 100%; max-width: 100%; box-sizing: border-box; font: 400 9.6pt/1.62 Georgia, serif; color: #262e29; text-align: left; hyphens: none; overflow-wrap: anywhere; word-wrap: break-word; word-break: break-word; }
+    .mono-calc-box { display: inline-block; max-width: 100%; padding: 2mm 4mm; background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 8pt; color: #5e6661; overflow-wrap: break-word; }
+    .mono-prose { width: 100%; max-width: 100%; font: 400 9.6pt/1.62 Georgia, serif; color: #262e29; text-align: left; hyphens: none; overflow-wrap: break-word; word-break: normal; }
     .mono-prose p { margin: 0 0 3mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
-    .mono-prose ul, .mono-prose ol { margin: 0 0 3mm; padding-left: 5.5mm; max-width: 100%; box-sizing: border-box; }
-    .mono-prose li { margin-bottom: 1.5mm; max-width: 100%; overflow-wrap: anywhere; }
-    .mono-prose pre, .mono-prose code, .mono-prose table { max-width: 100%; box-sizing: border-box; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .mono-prose ul, .mono-prose ol { margin: 0 0 3mm; padding-left: 5.5mm; max-width: 100%; }
+    .mono-prose li { margin-bottom: 1.5mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; overflow-wrap: break-word; }
+    .mono-prose pre, .mono-prose code, .mono-prose table { max-width: 100%; white-space: pre-wrap; overflow-wrap: break-word; }
     .mono-prose h1, .mono-prose h2, .mono-prose h3 { color: #8f7e5b; font-weight: 400; margin: 4.5mm 0 2mm; break-after: avoid; page-break-after: avoid; max-width: 100%; }
-    .mono-prose blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 2px solid #8f7e5b; color: #4f5752; font-style: italic; break-inside: avoid; max-width: 100%; }
-    .mono-page.is-comentada { width: 100%; max-width: 100%; padding: 0; margin: 0; }
-    .mono-page.is-comentada .mono-frame { border: none; padding: 4mm 6mm; width: 100%; max-width: 100%; box-sizing: border-box; }
-    /* Removido ::first-letter no PDF */
-    .mono-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; margin-bottom: 6mm; }
-    .mono-kpi { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm 2mm; text-align: center; }
-    .mono-kpi-label { font-family: system-ui, sans-serif; font-size: 6.5pt; text-transform: uppercase; color: #5e6661; }
-    .mono-kpi-val { font: 400 22pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1.5mm 0; }
-    .mono-kpi-calc { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #6e7570; white-space: pre-line; }
-    .mono-letters-box { padding: 4mm; background: #faf8f4; border: 1px solid #e4dccb; border-radius: 5px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5mm 4mm; }
-    .mono-word { display: flex; gap: 1.2mm; }
-    .mono-tile { width: 7mm; min-height: 10mm; border: 1px solid #dfd8c8; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .mono-tile.is-vowel { border-color: #8f7e5b; background: #f5f2ec; }
-    .mono-tile b { font: 400 9pt/1.1 Georgia, serif; }
-    .mono-tile span { font-family: system-ui, sans-serif; font-size: 6.2pt; color: #8f7e5b; }
-    .mono-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
-    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
-    .mono-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm; break-inside: avoid; }
-    .mono-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
-    .mono-card small { display: block; font-family: system-ui, sans-serif; font-size: 6.8pt; text-transform: uppercase; color: #6e7570; }
-    .mono-card b { display: block; font: 400 20pt/1.2 Georgia, serif; color: #8f7e5b; margin: 1.5mm 0; }
-    .mono-card p { font-family: system-ui, sans-serif; font-size: 7.8pt; line-height: 1.45; color: #3d4540; margin: 0; }
-    .mono-months-head { text-align: center; margin: 5mm 0 3mm; }
-    .mono-months-head h3 { font: 400 10.5pt Georgia, serif; text-transform: uppercase; margin: 0 0 1mm; }
-    .mono-months-head p { font-family: system-ui, sans-serif; font-size: 7.5pt; color: #6e7570; margin: 0; }
-    .mono-months-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
-    .mono-month-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 4px; padding: 2.5mm 2mm; text-align: center; break-inside: avoid; }
-    .mono-month-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
-    .mono-month-card small { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #6e7570; }
-    .mono-month-card b { display: block; font: 400 14pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1mm 0; }
-    .mono-month-card span { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #3d4540; }
-    .mono-triads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
-    .mono-triad-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 3.5mm; break-inside: avoid; }
-    .mono-triad-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
-    .mono-triad-title { font: 400 10pt Georgia, serif; margin: 0 0 1mm; }
-    .mono-triad-nums { font-family: system-ui, sans-serif; font-size: 6.8pt; letter-spacing: 0.12em; color: #8f7e5b; font-weight: 700; margin-bottom: 2mm; }
-    .mono-triad-chips { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-bottom: 2mm; }
-    .mono-triad-chip { font-family: system-ui, sans-serif; font-size: 6.5pt; padding: 1mm 1.8mm; border: 1px solid #d5ccb8; border-radius: 3px; background: #fff; }
-    .mono-triad-main { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #8f7e5b; font-weight: 600; margin: 0 0 1.5mm; }
-    .mono-triad-desc { font-family: system-ui, sans-serif; font-size: 6.8pt; line-height: 1.4; color: #3d4540; margin: 0; }
-
-    .mono-kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 6mm; border: 1px solid #e4dccb; background: #faf8f4; }
-    .mono-kpi-table tr { border-bottom: 1px solid #e4dccb; }
+    .mono-prose blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 2px solid #8f7e5b; color: #4f5752; font-style: italic; break-inside: avoid; page-break-inside: avoid; max-width: 100%; }
+    .mono-page.is-comentada { width: 100%; max-width: 100%; padding: 0; margin: 0; break-before: page; page-break-before: always; }
+    .mono-page.is-comentada .mono-frame { border: none; padding: 4mm 6mm; width: 100%; max-width: 100%; }
+    .mono-page.is-comentada .mono-header { padding-bottom: 3mm; border-bottom: 1px solid rgba(143,126,91,0.35); }
+    .mono-kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 6mm; border: 1px solid #e4dccb; background: #faf8f4; table-layout: fixed; }
+    .mono-kpi-table tr { border-bottom: 1px solid #e4dccb; break-inside: avoid; page-break-inside: avoid; }
     .mono-kpi-table tr:last-child { border-bottom: none; }
     .mono-kpi-table tr.is-master { background: #efe9dc; }
     .mono-kpi-table td { padding: 3.2mm 4mm; vertical-align: middle; }
     .mono-kpi-td-num { width: 16mm; text-align: center; font: 400 22pt/1 Georgia, serif; color: #8f7e5b; border-right: 1px solid #e4dccb; }
-    .mono-kpi-td-label { font-family: system-ui, sans-serif; font-size: 8.2pt; letter-spacing: 0.08em; text-transform: uppercase; color: #18201c; font-weight: 700; }
-    .mono-kpi-td-calc { text-align: right; font-family: system-ui, sans-serif; font-size: 7.5pt; color: #5e6661; white-space: nowrap; }
-    .mono-letters-table { margin: 0 auto; border-collapse: separate; border-spacing: 1.4mm 1.8mm; table-layout: fixed; }
-    .mono-letters-table td { width: 6.8mm; height: 10.5mm; border: 1px solid #dfd8c8; background: #fff; border-radius: 3px; text-align: center; vertical-align: middle; padding: 0; }
-    .mono-letters-table td.is-spacer { width: 3.2mm; border: none; background: transparent; }
-    .mono-letters-table td.is-vowel { border-color: #8f7e5b; background: #f5f2ec; }
-    .mono-letters-table b { display: block; font: 400 9pt/1.1 Georgia, serif; color: #18201c; }
-    .mono-letters-table span { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #8f7e5b; }
+    .mono-kpi-td-label { width: 46mm; font-family: system-ui, sans-serif; font-size: 8.2pt; letter-spacing: 0.08em; text-transform: uppercase; color: #18201c; font-weight: 700; }
+    .mono-kpi-td-calc { text-align: right; font-family: system-ui, sans-serif; font-size: 7.5pt; line-height: 1.4; color: #5e6661; overflow-wrap: break-word; word-break: normal; }
+    .mono-letters-box { padding: 4mm; background: #faf8f4; border: 1px solid #e4dccb; border-radius: 5px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5mm 4.5mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
+    .mono-word { display: inline-flex; flex-wrap: nowrap; gap: 1.2mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
+    .mono-tile { width: 6.8mm; min-height: 10mm; border: 1px solid #dfd8c8; background: #ffffff; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mono-tile.is-vowel { border-color: #8f7e5b; background: #f5f2ec; }
+    .mono-tile b { font: 400 9pt/1.1 Georgia, serif; color: #18201c; }
+    .mono-tile span { font-family: system-ui, sans-serif; font-size: 6.2pt; color: #8f7e5b; }
+    .mono-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
+    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+    .mono-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm; break-inside: avoid; page-break-inside: avoid; }
+    .mono-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-card small { display: block; font-family: system-ui, sans-serif; font-size: 6.8pt; text-transform: uppercase; color: #6e7570; }
+    .mono-card b { display: block; font: 400 20pt/1.2 Georgia, serif; color: #8f7e5b; margin: 1.5mm 0; }
+    .mono-card p { font-family: system-ui, sans-serif; font-size: 7.8pt; line-height: 1.45; color: #3d4540; margin: 0; overflow-wrap: break-word; }
+    .mono-months-head { text-align: center; margin: 5mm 0 3mm; break-after: avoid; page-break-after: avoid; }
+    .mono-months-head h3 { font: 400 10.5pt Georgia, serif; text-transform: uppercase; margin: 0 0 1mm; }
+    .mono-months-head p { font-family: system-ui, sans-serif; font-size: 7.5pt; color: #6e7570; margin: 0; }
     .mono-months-table { width: 100%; border-collapse: separate; border-spacing: 2.2mm; table-layout: fixed; }
-    .mono-months-table td { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 4px; padding: 2.5mm 2mm; text-align: center; vertical-align: middle; break-inside: avoid; }
+    .mono-months-table td { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 4px; padding: 2.5mm 2mm; text-align: center; vertical-align: middle; break-inside: avoid; page-break-inside: avoid; }
     .mono-months-table td.is-active { border-color: #8f7e5b; background: #efe9dc; }
     .mono-months-table small { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; text-transform: uppercase; color: #6e7570; }
     .mono-months-table b { display: block; font: 400 14pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1mm 0; }
@@ -3797,31 +3560,42 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-triads-stack { display: flex; flex-direction: column; gap: 3mm; margin: 4mm 0 5mm; }
     .mono-triad-row { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 3.5mm 4mm; break-inside: avoid; page-break-inside: avoid; }
     .mono-triad-row.is-active { border-color: #8f7e5b; background: #efe9dc; }
-    .mono-triad-row-table { width: 100%; border-collapse: collapse; }
+    .mono-triad-row-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .mono-triad-row-left { width: 42mm; vertical-align: top; padding-right: 3.5mm; border-right: 1px solid rgba(143,126,91,0.25); }
     .mono-triad-row-right { vertical-align: top; padding-left: 3.5mm; }
-    .mono-prose li, .mono-prose h1, .mono-prose h2, .mono-prose h3, .mono-prose blockquote { break-inside: avoid; page-break-inside: avoid; }
-
+    .mono-triad-title { font: 400 10pt/1.2 Georgia, serif; margin: 0 0 1mm; color: #18201c; }
+    .mono-triad-nums { font-family: system-ui, sans-serif; font-size: 6.8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #8f7e5b; font-weight: 700; margin-bottom: 2mm; }
+    .mono-triad-chips { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-bottom: 2mm; }
+    .mono-triad-chip { font-family: system-ui, sans-serif; font-size: 6.5pt; padding: 1mm 1.8mm; border: 1px solid #d5ccb8; border-radius: 3px; background: #ffffff; color: #3d4540; }
+    .mono-triad-chip.is-absent { border-style: dashed; opacity: 0.55; }
+    .mono-triad-chip.is-excess { border-color: #8f7e5b; background: #f5f2ec; color: #18201c; font-weight: 600; }
+    .mono-triad-main { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #8f7e5b; font-weight: 600; margin: 0 0 1.5mm; }
+    .mono-triad-desc { font-family: system-ui, sans-serif; font-size: 6.8pt; line-height: 1.42; color: #3d4540; margin: 0; overflow-wrap: break-word; }
   `;
 
   doc.open();
-  doc.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>INKMAYIM · Relatório</title><style>${printStyles}</style></head><body>${reportContent}</body></html>`);
+  doc.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapeHtml(lastReportTitle)}</title><style>${printStyles}</style></head><body>${reportContent}</body></html>`);
   doc.close();
 
   const cleanup = () => {
     setTimeout(() => {
       if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-    }, 800);
+    }, 1000);
   };
 
-  iframe.contentWindow.addEventListener('afterprint', cleanup, { once: true });
-  setTimeout(() => {
+  let printed = false;
+  const triggerPrint = () => {
+    if (printed) return;
+    printed = true;
+    iframe.contentWindow.addEventListener('afterprint', cleanup, { once: true });
     iframe.contentWindow.focus();
     iframe.contentWindow.print();
-    setTimeout(cleanup, 4000);
-  }, 200);
-});
+    setTimeout(cleanup, 15000);
+  };
 
+  iframe.addEventListener('load', () => setTimeout(triggerPrint, 120), { once: true });
+  setTimeout(triggerPrint, 400);
+});
 
 function applyAccessScope() {
   const resultsEl = $('results');
@@ -3835,7 +3609,6 @@ function applyAccessScope() {
   } else if (scope === 'ciclos') {
     resultsEl.classList.add('is-scope-ciclos');
   }
-  // Quando scope === 'mapa' ou 'combo', tanto a leitura do Mapa quanto os Ciclos ficam liberados.
 
   if ($('sampleLockBox')) $('sampleLockBox').hidden = !isSample;
   if ($('mapaLockedNote')) $('mapaLockedNote').hidden = scope !== 'ciclos';
@@ -3906,7 +3679,6 @@ $('checkoutForm')?.addEventListener('submit', async e => {
   statusEl.textContent = 'Gerando link de pagamento no Mercado Pago…';
   statusEl.classList.remove('ok');
 
-  // Salva o e-mail para preencher automaticamente no retorno
   localStorage.setItem('inkmayim_email_compra', email);
   localStorage.setItem('inkmayim_ultimo_sku', selectedCheckoutSku);
 
@@ -4034,9 +3806,14 @@ async function tryRedeemReportToken() {
 
 $('copy').addEventListener('click', () => {
   const cards = [...$('grid').children].map(x => x.querySelector('.label').textContent + ': ' + x.querySelector('.value').textContent);
-  const readings = [...$('readingCards').querySelectorAll('.reading-card')].map(x => x.querySelector('h5').textContent + '\n' + x.querySelector('.reading-excerpt,.reading-note').textContent);
+  const readings = [...$('readingCards').querySelectorAll('.reading-card')].map(x => x.querySelector('h5').textContent + '\n' + (x.querySelector('.reading-excerpt,.reading-note')?.textContent || ''));
   const cycles = [...$('cycleGrid').children].map(x => x.querySelector('.cycle-label').textContent + ': ' + x.querySelector('.cycle-value').textContent + ' (' + x.querySelector('.cycle-detail').textContent + ')');
-  const periods = [...$('cyclePeriods').children].map(x => x.querySelector('strong').textContent + ': ' + x.querySelector('b').textContent + ' · ' + [...x.querySelectorAll('small')].map(y => y.textContent).join(' · '));
+  const periods = [...$('cyclePeriods').children].map(x => {
+    const strong = x.querySelector('strong');
+    const b = x.querySelector('b');
+    if (!strong || !b) return '';
+    return strong.textContent + ': ' + b.textContent + ' · ' + [...x.querySelectorAll('small')].map(y => y.textContent).join(' · ');
+  }).filter(Boolean);
   const txt = 'Mapa numerológico INKMAYIM\n' + $('resultName').textContent + '\n' + cards.join('\n') + '\n\nCICLOS PESSOAIS\n' + $('cycleDates').textContent + '\n' + cycles.join('\n') + '\n' + periods.join('\n') + '\n\n' + readings.join('\n\n');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt)
@@ -4227,7 +4004,6 @@ function renderSavedMaps() {
     return;
   }
 
-  // Agrupa registros duplicados (mesmo nome normalizado + data de nascimento)
   const groupsMap = new Map();
   for (const mapRecord of filtered) {
     const normName = (mapRecord.nome_completo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toUpperCase();
@@ -4419,6 +4195,7 @@ async function syncEmailSentToSupabase(order, isoDate) {
     return false;
   }
 }
+
 async function updateOrderStatus(order, newStatus) {
   const hasSentProof = hasOrderEmailSent(order);
   if (newStatus === 'concluido' && !hasSentProof) {
@@ -4610,15 +4387,7 @@ function renderOrders() {
       mailBtn.type = 'button';
       mailBtn.className = 'cta secondary';
       mailBtn.textContent = (stNorm === 'enviado' || stNorm === 'concluido') ? 'Enviar novamente' : 'Enviar e-mail';
-      mailBtn.addEventListener('click', () => {
-        if (stNorm === 'enviado' || stNorm === 'concluido') {
-          const nowIso = new Date().toISOString();
-          saveOrderSentTimestamp(order, nowIso);
-          if (Object.prototype.hasOwnProperty.call(order, 'email_enviado_em')) { syncEmailSentToSupabase(order, nowIso); }
-          renderOrders();
-        }
-        openSendEmailDialog(order, sku);
-      });
+      mailBtn.addEventListener('click', () => openSendEmailDialog(order, sku));
       actions.append(mailBtn);
     }
 
@@ -4670,8 +4439,6 @@ function renderOrders() {
   }
 }
 
-
-
 async function previewComentadaPdf(order) {
   const localDraftKey = 'inkmayim_comentada_draft_' + (order.id || order.provider_payment_id || '');
   const savedLocal = localStorage.getItem(localDraftKey) || '';
@@ -4691,9 +4458,10 @@ async function previewComentadaPdf(order) {
   const rawName = (fullnameInput.value || order.nome_completo || 'leitura-comentada').trim();
   const safeName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'leitura-comentada';
   lastScreenReportFilename = 'INKMAYIM-leitura-comentada-' + safeName + '.html';
+  lastReportTitle = 'INKMAYIM · Leitura Comentada · ' + rawName;
 
   const styles = document.querySelector('style')?.textContent || '';
-  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · Leitura Comentada · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(lastReportTitle) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
 
   screenReportDialog.showModal();
 }
@@ -4706,7 +4474,6 @@ function openSendEmailDialog(order, sku) {
   const toEl = $('sendEmailTo');
   const subjEl = $('sendEmailSubject');
   const statusEl = $('sendEmailStatus');
-  const mailtoLink = $('openMailtoLinkBtn');
   const fileInput = $('sendEmailPdfInput');
   const sendBtn = $('sendResendEmailBtn');
   if (!dialog) return;
@@ -4720,13 +4487,6 @@ function openSendEmailDialog(order, sku) {
   if (statusEl) {
     statusEl.classList.add('ok');
     statusEl.textContent = 'Selecione o PDF abaixo para enviar direto pelo Resend, ou copie o e-mail.';
-  }
-  if (mailtoLink) {
-    const emailEnc = encodeURIComponent(order.email || '');
-    const subjEnc = encodeURIComponent(subject);
-    mailtoLink.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + emailEnc + '&su=' + subjEnc;
-    mailtoLink.target = '_blank';
-    mailtoLink.rel = 'noopener noreferrer';
   }
   dialog.showModal();
 }
@@ -4805,7 +4565,9 @@ $('sendResendEmailBtn')?.addEventListener('click', async () => {
     const nowIso = new Date().toISOString();
     activeSendEmailOrder.status = 'enviado';
     saveOrderSentTimestamp(activeSendEmailOrder, nowIso);
-    if (Object.prototype.hasOwnProperty.call(activeSendEmailOrder, 'email_enviado_em')) { await syncEmailSentToSupabase(activeSendEmailOrder, nowIso); }
+    if (Object.prototype.hasOwnProperty.call(activeSendEmailOrder, 'email_enviado_em')) {
+      await syncEmailSentToSupabase(activeSendEmailOrder, nowIso);
+    }
     if (activeReportOrder && activeReportOrder.id === activeSendEmailOrder.id) {
       activeReportOrder.status = 'enviado';
       activeReportOrder.email_enviado_em = nowIso;
@@ -4846,17 +4608,6 @@ $('copyEmailAddressBtn')?.addEventListener('click', async () => {
       statusEl.textContent = 'Não foi possível copiar automaticamente. Selecione o e-mail acima.';
     }
   }
-});
-$('confirmEmailSentBtn')?.addEventListener('click', async () => {
-  if (!activeSendEmailOrder) return;
-  const statusEl = $('sendEmailStatus');
-  await updateOrderStatus(activeSendEmailOrder, 'enviado');
-  syncReportEmailButton();
-  if (statusEl) {
-    statusEl.classList.add('ok');
-    statusEl.textContent = 'Pedido marcado como e-mail enviado! ✓';
-  }
-  $('sendEmailDialog')?.close();
 });
 
 let activeComentadaOrder = null;
@@ -5013,9 +4764,10 @@ $('generateComentadaPdfBtn')?.addEventListener('click', async () => {
   const rawName = (fullnameInput.value || activeComentadaOrder.nome_completo || 'leitura-comentada').trim();
   const safeName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'leitura-comentada';
   lastScreenReportFilename = 'INKMAYIM-leitura-comentada-' + safeName + '.html';
+  lastReportTitle = 'INKMAYIM · Leitura Comentada · ' + rawName;
 
   const styles = document.querySelector('style')?.textContent || '';
-  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · Leitura Comentada · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(lastReportTitle) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
 
   screenReportDialog.showModal();
 });
@@ -5224,7 +4976,7 @@ ensureDescriptionSlots();
   try { if (typeof tryRedeemReportToken === 'function') await tryRedeemReportToken(); } catch (e) { console.error(e); }
 })();
 </script>
-  <script>
+<script>
 (function tratarRetornoMercadoPago() {
   const params = new URLSearchParams(window.location.search);
   const status = params.get("status") || params.get("collection_status");
@@ -5313,8 +5065,3 @@ ensureDescriptionSlots();
 </script>
 </body>
 </html>
-Exibindo index-v6.html…
-Exibindo index-v32.html…
-Exibindo index-v32_4-atualizado.html…
-Exibindo index_ultima_versao_3-corrigido-v5.html…
-Exibindo index-v3.html…
