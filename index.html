@@ -1868,6 +1868,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
           <button class="order-filter-btn active" type="button" data-order-filter="all">Todos</button>
           <button class="order-filter-btn" type="button" data-order-filter="ativo">Pendentes / Ativos</button>
           <button class="order-filter-btn" type="button" data-order-filter="enviado">E-mail enviado</button>
+          <button class="order-filter-btn" type="button" data-order-filter="concluido">Concluídos</button>
           <button class="order-filter-btn" type="button" data-order-filter="cancelado">Cancelados</button>
         </div>
         <div class="maps-status" id="ordersStatus" role="status" aria-live="polite"></div>
@@ -3444,6 +3445,10 @@ screenReportDialog?.addEventListener('click', e => { if (e.target === screenRepo
 
 $('sendReportEmailBtn')?.addEventListener('click', () => {
   if (!activeReportOrder) return;
+  const nowIso = new Date().toISOString();
+  saveOrderSentTimestamp(activeReportOrder, nowIso);
+  supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeReportOrder.id).then(() => {});
+  renderOrders();
   const sku = normalizeOrderSku(activeReportOrder) || 'comentada';
   openSendEmailDialog(activeReportOrder, sku);
 });
@@ -4007,22 +4012,55 @@ function formatOrderSkuLabel(sku) {
 function normalizeOrderStatus(row) {
   const st = String(row?.status || 'ativo').trim().toLowerCase();
   if (st.includes('cancel') || st.includes('reembols')) return 'cancelado';
+  if (st.includes('conclu')) return 'concluido';
   if (st.includes('enviad')) return 'enviado';
   return 'ativo';
+}
+
+function getOrderSentTimestamp(order) {
+  if (!order) return '';
+  if (order.email_enviado_em) return order.email_enviado_em;
+  const key = 'inkmayim_email_sent_at_' + (order.id || order.pedido_id || order.payment_id || '');
+  return localStorage.getItem(key) || '';
+}
+
+function saveOrderSentTimestamp(order, isoDate) {
+  if (!order) return;
+  const ts = isoDate || new Date().toISOString();
+  order.email_enviado_em = ts;
+  const key = 'inkmayim_email_sent_at_' + (order.id || order.pedido_id || order.payment_id || '');
+  try { localStorage.setItem(key, ts); } catch (_) {}
 }
 async function updateOrderStatus(order, newStatus) {
   const label = newStatus === 'cancelado'
     ? 'cancelar este pedido (reembolso/desistência)'
-    : 'marcar este pedido como E-mail enviado';
+    : newStatus === 'concluido'
+      ? 'marcar este pedido como Concluído'
+      : 'marcar este pedido como E-mail enviado';
   if (!window.confirm('Deseja ' + label + ' para "' + (order.nome_completo || order.email || 'cliente') + '"?')) return;
 
   const statusEl = $('ordersStatus');
   if (statusEl) statusEl.textContent = 'Atualizando status no Supabase…';
 
-  const { error } = await supabaseClient
+  const payload = { status: newStatus };
+  const sentAtIso = newStatus === 'enviado' ? new Date().toISOString() : null;
+  if (sentAtIso) {
+    saveOrderSentTimestamp(order, sentAtIso);
+    payload.email_enviado_em = sentAtIso;
+  }
+
+  let { error } = await supabaseClient
     .from('entregas_relatorio')
-    .update({ status: newStatus })
+    .update(payload)
     .eq('id', order.id);
+
+  // Fallback caso a coluna email_enviado_em ainda não exista no Supabase
+  if (error && sentAtIso) {
+    ({ error } = await supabaseClient
+      .from('entregas_relatorio')
+      .update({ status: newStatus })
+      .eq('id', order.id));
+  }
 
   if (error) {
     console.error('Erro ao atualizar status do pedido:', error);
@@ -4036,7 +4074,9 @@ async function updateOrderStatus(order, newStatus) {
   if (statusEl) {
     statusEl.textContent = newStatus === 'cancelado'
       ? 'Pedido marcado como cancelado.'
-      : 'Pedido marcado como e-mail enviado. ✓';
+      : newStatus === 'concluido'
+        ? 'Pedido marcado como concluído. ✓'
+        : 'Pedido marcado como e-mail enviado. ✓';
   }
   renderOrders();
 }
@@ -4098,6 +4138,9 @@ function renderOrders() {
     if (stNorm === 'cancelado') {
       stBadge.className = 'order-badge status-cancelled';
       stBadge.textContent = 'Cancelado';
+    } else if (stNorm === 'concluido') {
+      stBadge.className = 'order-badge status-sent';
+      stBadge.textContent = 'Concluído';
     } else if (stNorm === 'enviado') {
       stBadge.className = 'order-badge status-sent';
       stBadge.textContent = 'E-mail enviado';
@@ -4133,7 +4176,8 @@ function renderOrders() {
       ['Data da compra', purchaseDateStr],
       ['Prazo de entrega', deadlineStr],
       ['ID do pedido / pagamento', String(pedidoVal)],
-      ['SKU', sku || '—']
+      ['SKU', sku || '—'],
+      ['Último envio de e-mail', getOrderSentTimestamp(order) ? formatSavedMapCreatedAt(getOrderSentTimestamp(order)) : '—']
     ];
     for (const [lbl, val] of items) {
       const cell = document.createElement('div');
@@ -4160,7 +4204,7 @@ function renderOrders() {
     const writeBtn = document.createElement('button');
     writeBtn.type = 'button';
     writeBtn.className = 'cta secondary';
-    writeBtn.textContent = order.leitura_comentada_texto ? 'Editar Leitura Comentada' : 'Escrever Leitura Comentada';
+    writeBtn.textContent = 'Fazer Leitura Comentada';
     writeBtn.addEventListener('click', () => openComentadaEditor(order));
     actions.append(writeBtn);
 
@@ -4175,18 +4219,35 @@ function renderOrders() {
       const mailBtn = document.createElement('button');
       mailBtn.type = 'button';
       mailBtn.className = 'cta secondary';
-      mailBtn.textContent = stNorm === 'enviado' ? 'Enviar novamente' : 'Enviar e-mail';
-      mailBtn.addEventListener('click', () => openSendEmailDialog(order, sku));
+      mailBtn.textContent = (stNorm === 'enviado' || stNorm === 'concluido') ? 'Enviar novamente' : 'Enviar e-mail';
+      mailBtn.addEventListener('click', () => {
+        if (stNorm === 'enviado' || stNorm === 'concluido') {
+          const nowIso = new Date().toISOString();
+          saveOrderSentTimestamp(order, nowIso);
+          supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', order.id).then(() => {});
+          renderOrders();
+        }
+        openSendEmailDialog(order, sku);
+      });
       actions.append(mailBtn);
     }
 
-    if (stNorm !== 'enviado' && stNorm !== 'cancelado') {
+    if (stNorm !== 'enviado' && stNorm !== 'concluido' && stNorm !== 'cancelado') {
       const sentBtn = document.createElement('button');
       sentBtn.type = 'button';
       sentBtn.className = 'cta secondary';
       sentBtn.textContent = 'Marcar e-mail enviado';
       sentBtn.addEventListener('click', () => updateOrderStatus(order, 'enviado'));
       actions.append(sentBtn);
+    }
+
+    if (stNorm !== 'concluido' && stNorm !== 'cancelado') {
+      const doneBtn = document.createElement('button');
+      doneBtn.type = 'button';
+      doneBtn.className = 'cta secondary';
+      doneBtn.textContent = 'Concluído';
+      doneBtn.addEventListener('click', () => updateOrderStatus(order, 'concluido'));
+      actions.append(doneBtn);
     }
 
     if (stNorm !== 'cancelado') {
@@ -4335,9 +4396,13 @@ $('sendResendEmailBtn')?.addEventListener('click', async () => {
       throw new Error(data.error || 'Falha ao enviar o e-mail pelo Resend.');
     }
 
+    const nowIso = new Date().toISOString();
     activeSendEmailOrder.status = 'enviado';
+    saveOrderSentTimestamp(activeSendEmailOrder, nowIso);
+    supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeSendEmailOrder.id).then(() => {});
     if (activeReportOrder && activeReportOrder.id === activeSendEmailOrder.id) {
       activeReportOrder.status = 'enviado';
+      activeReportOrder.email_enviado_em = nowIso;
     }
     syncReportEmailButton();
     renderOrders();
@@ -4507,9 +4572,10 @@ async function loadOrders() {
   ordersCache = data || [];
   const countAtivos = ordersCache.filter(o => normalizeOrderStatus(o) === 'ativo').length;
   const countEnviados = ordersCache.filter(o => normalizeOrderStatus(o) === 'enviado').length;
+  const countConcluidos = ordersCache.filter(o => normalizeOrderStatus(o) === 'concluido').length;
   const countCancelados = ordersCache.filter(o => normalizeOrderStatus(o) === 'cancelado').length;
   if (status) {
-    status.textContent = `${ordersCache.length} pedido(s) — ${countAtivos} pendente(s), ${countEnviados} enviado(s), ${countCancelados} cancelado(s).`;
+    status.textContent = `${ordersCache.length} pedido(s) — ${countAtivos} pendente(s), ${countEnviados} enviado(s), ${countConcluidos} concluído(s), ${countCancelados} cancelado(s).`;
   }
   renderOrders();
   return true;
@@ -4777,4 +4843,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v24-atualizado.html…
+Exibindo index-v25-atualizado.html…
