@@ -1441,6 +1441,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     background: #ffffff !important;
     overflow: visible !important;
   }
@@ -1470,11 +1472,13 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   body.printing-report .mono-page.is-comentada {
     page: comentada !important;
     display: block !important;
-    width: auto !important;
+    width: 210mm !important;
     height: auto !important;
     min-height: auto !important;
     max-height: none !important;
-    padding: 0 !important;
+    padding: 16mm 18mm 18mm 18mm !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada .mono-frame {
@@ -1514,8 +1518,10 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   body.printing-report .mono-page.is-comentada .mono-diamond-rule {
     margin-bottom: 2.5mm !important;
   }
+  body.printing-report .mono-page.is-comentada h1,
   body.printing-report .mono-page.is-comentada h2,
-  body.printing-report .mono-page.is-comentada h3 {
+  body.printing-report .mono-page.is-comentada h3,
+  body.printing-report .mono-page.is-comentada hr {
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
@@ -4997,3 +5003,4 @@ ensureDescriptionSlots();
 Exibindo index-v6.html…
 Exibindo index-v32.html…
 Exibindo index-v32_4-atualizado.html…
+Exibindo index_ultima_versao_3-corrigido.html…
