@@ -662,6 +662,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .order-badge.sku-mapa{border-color:rgba(166,171,162,.45);background:rgba(166,171,162,.1);color:var(--pale)}
 .order-badge.status-paid{border-color:rgba(143,190,143,.5);color:#b7dfb7;background:rgba(143,190,143,.09)}
 .order-badge.status-pending{border-color:rgba(240,198,116,.5);color:#f0c674;background:rgba(240,198,116,.08)}
+.order-badge.status-sent{border-color:rgba(143,190,143,.55);color:#b7dfb7;background:rgba(143,190,143,.12)}
+.order-badge.status-cancelled{border-color:rgba(240,163,154,.5);color:#f0a39a;background:rgba(240,163,154,.1)}
 .order-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(203,183,141,.14);font-size:.8rem}
 .order-meta-grid div span{display:block;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .order-meta-grid div strong{color:var(--pale);font-weight:500;overflow-wrap:anywhere}
@@ -1890,16 +1892,17 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
       </section>
 
       <section class="saved-maps" id="ordersPanel" hidden>
-        <h4>Pedidos (Mapa e Leitura Comentada)</h4>
-        <p>Compras registradas no Supabase com <code>sku = 'comentada'</code> ou <code>sku = 'mapa'</code>. Use os filtros para acompanhar os envios manuais da Leitura Comentada.</p>
+        <h4>Pedidos · Leitura Comentada</h4>
+        <p>Acompanhamento das compras com <code>sku = 'comentada'</code> registradas no Supabase. Marque como e-mail enviado após a entrega ou cancele em caso de reembolso/desistência.</p>
         <div class="maps-tools">
           <input id="orderSearch" type="search" placeholder="Buscar por nome, e-mail ou ID do pedido">
           <button class="cta secondary" id="refreshOrders" type="button">Atualizar lista</button>
         </div>
-        <div class="order-filters" role="group" aria-label="Filtrar pedidos por tipo">
+        <div class="order-filters" role="group" aria-label="Filtrar pedidos por status">
           <button class="order-filter-btn active" type="button" data-order-filter="all">Todos</button>
-          <button class="order-filter-btn" type="button" data-order-filter="comentada">Leitura Comentada</button>
-          <button class="order-filter-btn" type="button" data-order-filter="mapa">Mapa Completo</button>
+          <button class="order-filter-btn" type="button" data-order-filter="ativo">Pendentes / Ativos</button>
+          <button class="order-filter-btn" type="button" data-order-filter="enviado">E-mail enviado</button>
+          <button class="order-filter-btn" type="button" data-order-filter="cancelado">Cancelados</button>
         </div>
         <div class="maps-status" id="ordersStatus" role="status" aria-live="polite"></div>
         <div id="ordersList"></div>
@@ -3924,7 +3927,7 @@ $('refreshMaps').addEventListener('click', () => loadSavedMaps(true));
 $('loadMoreMaps').addEventListener('click', () => loadSavedMaps(false));
 $('mapSearch').addEventListener('input', renderSavedMaps);
 
-// Pedidos (Mapa Completo e Leitura Comentada)
+// Pedidos (Somente Leitura Comentada)
 function normalizeOrderSku(row) {
   return String(row?.sku || '').trim().toLowerCase();
 }
@@ -3933,6 +3936,43 @@ function formatOrderSkuLabel(sku) {
   if (sku === 'mapa') return 'Mapa Completo';
   return sku || '—';
 }
+function normalizeOrderStatus(row) {
+  const st = String(row?.status || 'ativo').trim().toLowerCase();
+  if (st.includes('cancel') || st.includes('reembols')) return 'cancelado';
+  if (st.includes('enviad')) return 'enviado';
+  return 'ativo';
+}
+async function updateOrderStatus(order, newStatus) {
+  const label = newStatus === 'cancelado'
+    ? 'cancelar este pedido (reembolso/desistência)'
+    : 'marcar este pedido como E-mail enviado';
+  if (!window.confirm('Deseja ' + label + ' para "' + (order.nome_completo || order.email || 'cliente') + '"?')) return;
+
+  const statusEl = $('ordersStatus');
+  if (statusEl) statusEl.textContent = 'Atualizando status no Supabase…';
+
+  const { error } = await supabaseClient
+    .from('entregas_relatorio')
+    .update({ status: newStatus })
+    .eq('id', order.id);
+
+  if (error) {
+    console.error('Erro ao atualizar status do pedido:', error);
+    if (statusEl) {
+      statusEl.textContent = 'Não foi possível atualizar o status. Verifique a permissão de UPDATE na tabela entregas_relatorio no Supabase.';
+    }
+    return;
+  }
+
+  order.status = newStatus;
+  if (statusEl) {
+    statusEl.textContent = newStatus === 'cancelado'
+      ? 'Pedido marcado como cancelado.'
+      : 'Pedido marcado como e-mail enviado. ✓';
+  }
+  renderOrders();
+}
+
 function renderOrders() {
   const target = $('ordersList');
   if (!target) return;
@@ -3940,8 +3980,8 @@ function renderOrders() {
 
   const query = ($('orderSearch')?.value || '').trim().toLocaleLowerCase('pt-BR');
   const filtered = ordersCache.filter(order => {
-    const sku = normalizeOrderSku(order);
-    if (activeOrderFilter !== 'all' && sku !== activeOrderFilter) return false;
+    const stNorm = normalizeOrderStatus(order);
+    if (activeOrderFilter !== 'all' && stNorm !== activeOrderFilter) return false;
     if (!query) return true;
     const hay = [
       order.nome_completo,
@@ -3949,7 +3989,8 @@ function renderOrders() {
       order.pedido_id,
       order.payment_id,
       order.id,
-      order.sku
+      order.sku,
+      order.status
     ].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR');
     return hay.includes(query);
   });
@@ -3959,13 +4000,14 @@ function renderOrders() {
     empty.className = 'maps-status';
     empty.textContent = query || activeOrderFilter !== 'all'
       ? 'Nenhum pedido encontrado para este filtro.'
-      : 'Nenhum pedido encontrado.';
+      : 'Ainda não há pedidos de Leitura Comentada.';
     target.append(empty);
     return;
   }
 
   for (const order of filtered) {
     const sku = normalizeOrderSku(order);
+    const stNorm = normalizeOrderStatus(order);
     const card = document.createElement('article');
     card.className = 'saved-map-card';
 
@@ -3984,13 +4026,18 @@ function renderOrders() {
     skuBadge.textContent = formatOrderSkuLabel(sku);
     badges.append(skuBadge);
 
-    if (order.status) {
-      const st = String(order.status).toLowerCase();
-      const stBadge = document.createElement('span');
-      stBadge.className = 'order-badge ' + (st === 'approved' || st === 'paid' || st === 'aprovado' ? 'status-paid' : 'status-pending');
-      stBadge.textContent = order.status;
-      badges.append(stBadge);
+    const stBadge = document.createElement('span');
+    if (stNorm === 'cancelado') {
+      stBadge.className = 'order-badge status-cancelled';
+      stBadge.textContent = 'Cancelado';
+    } else if (stNorm === 'enviado') {
+      stBadge.className = 'order-badge status-sent';
+      stBadge.textContent = 'E-mail enviado';
+    } else {
+      stBadge.className = 'order-badge status-paid';
+      stBadge.textContent = order.status || 'Ativo';
     }
+    badges.append(stBadge);
 
     const meta = document.createElement('div');
     meta.className = 'order-meta-grid';
@@ -4032,6 +4079,24 @@ function renderOrders() {
       actions.append(mailBtn);
     }
 
+    if (stNorm !== 'enviado' && stNorm !== 'cancelado') {
+      const sentBtn = document.createElement('button');
+      sentBtn.type = 'button';
+      sentBtn.className = 'cta secondary';
+      sentBtn.textContent = 'Marcar e-mail enviado';
+      sentBtn.addEventListener('click', () => updateOrderStatus(order, 'enviado'));
+      actions.append(sentBtn);
+    }
+
+    if (stNorm !== 'cancelado') {
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'cta secondary danger-btn';
+      cancelBtn.textContent = 'Cancelar pedido';
+      cancelBtn.addEventListener('click', () => updateOrderStatus(order, 'cancelado'));
+      actions.append(cancelBtn);
+    }
+
     card.append(top, badges, meta, actions);
     target.append(card);
   }
@@ -4039,11 +4104,11 @@ function renderOrders() {
 
 async function loadOrders() {
   const status = $('ordersStatus');
-  if (status) status.textContent = 'Carregando pedidos…';
+  if (status) status.textContent = 'Carregando pedidos de Leitura Comentada…';
   const { data, error } = await supabaseClient
     .from('entregas_relatorio')
     .select('*')
-    .in('sku', ['comentada', 'mapa'])
+    .eq('sku', 'comentada')
     .order('created_at', { ascending: false })
     .limit(300);
 
@@ -4058,10 +4123,11 @@ async function loadOrders() {
   }
 
   ordersCache = data || [];
-  const countComentada = ordersCache.filter(o => normalizeOrderSku(o) === 'comentada').length;
-  const countMapa = ordersCache.filter(o => normalizeOrderSku(o) === 'mapa').length;
+  const countAtivos = ordersCache.filter(o => normalizeOrderStatus(o) === 'ativo').length;
+  const countEnviados = ordersCache.filter(o => normalizeOrderStatus(o) === 'enviado').length;
+  const countCancelados = ordersCache.filter(o => normalizeOrderStatus(o) === 'cancelado').length;
   if (status) {
-    status.textContent = `${ordersCache.length} pedido(s) carregado(s) — ${countComentada} Leitura(s) Comentada(s) e ${countMapa} Mapa(s) Completo(s).`;
+    status.textContent = `${ordersCache.length} pedido(s) — ${countAtivos} pendente(s), ${countEnviados} enviado(s), ${countCancelados} cancelado(s).`;
   }
   renderOrders();
   return true;
@@ -4096,6 +4162,7 @@ function showAdminSection(section) {
     $('showOrders').setAttribute('aria-pressed', String(showOrders));
   }
 
+  try { localStorage.setItem('inkmayim_admin_tab', section); } catch (_) {}
   if (showMaps) loadSavedMaps(true);
   if (showOrders) loadOrders();
 }
@@ -4117,7 +4184,8 @@ function setAdminUI(user) {
     $('results').classList.remove('is-sample-mode');
     if ($('sampleLockBox')) $('sampleLockBox').hidden = true;
     loadEditorField();
-    showAdminSection('descriptions');
+    const savedTab = (() => { try { return localStorage.getItem('inkmayim_admin_tab') || 'descriptions'; } catch (_) { return 'descriptions'; } })();
+    showAdminSection(['descriptions', 'maps', 'orders'].includes(savedTab) ? savedTab : 'descriptions');
     resetAdminInactivityTimer();
   } else {
     stopAdminInactivityTimer();
@@ -4280,4 +4348,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v15-atualizado.html…
+Exibindo index-v16-atualizado.html…
