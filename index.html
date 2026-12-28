@@ -2017,10 +2017,12 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     <dd>Até 7 dias úteis</dd>
   </dl>
   <p style="font-size:.82rem;color:var(--muted);line-height:1.55;margin:0 0 16px;">
-    Você receberá o caderno completo em PDF diretamente no e-mail acima. Caso não encontre na caixa de entrada após o prazo, verifique também a pasta de Spam ou Lixo Eletrônico.
+    Enviamos um e-mail de confirmação com estes dados e instruções. Você receberá o caderno completo em PDF diretamente no e-mail acima (verifique também Spam/Lixo Eletrônico). Enquanto isso, seu acesso ao <strong>mapa completo na tela e ao relatório automático</strong> já está liberado.
   </p>
+  <div class="access-status" id="comentadaAccessStatus" role="status" aria-live="polite" style="margin:0 0 12px;"></div>
   <div class="access-actions">
-    <button class="cta" id="closeComentadaConfirmBtn" type="button">Entendi</button>
+    <button class="cta secondary" id="closeComentadaConfirmBtn" type="button">Fechar</button>
+    <button class="cta" id="openMapaFromComentadaBtn" type="button">Ver mapa completo na tela ✧</button>
   </div>
 </dialog>
 
@@ -3574,7 +3576,7 @@ $('accessForm')?.addEventListener('submit', async e => {
       return;
     }
 
-    const validSku = ['mapa', 'ciclos', 'combo'].includes(row.sku) ? row.sku : 'mapa';
+    const validSku = ['mapa', 'ciclos', 'combo', 'comentada'].includes(row.sku) ? row.sku : 'mapa';
     window.__inkmayimDeliveredSku = validSku;
     if (row.nome_completo) fullnameInput.value = String(row.nome_completo).toLocaleUpperCase('pt-BR');
     if (row.data_nascimento) birthInput.value = row.data_nascimento;
@@ -4063,9 +4065,27 @@ function renderOrders() {
     meta.className = 'order-meta-grid';
     const pedidoVal = order.pedido_id || order.payment_id || order.id || '—';
     const birthVal = order.data_nascimento ? formatBirthDate(order.data_nascimento) : '—';
+    const createdDate = order.created_at ? new Date(order.created_at) : null;
+    const purchaseDateStr = createdDate && !Number.isNaN(createdDate.getTime())
+      ? createdDate.toLocaleDateString('pt-BR') + ', ' + createdDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      : '—';
+    let deadlineStr = '—';
+    if (createdDate && !Number.isNaN(createdDate.getTime())) {
+      const due = new Date(createdDate.getTime());
+      let added = 0;
+      while (added < 7) {
+        due.setDate(due.getDate() + 1);
+        const day = due.getDay();
+        if (day !== 0 && day !== 6) added++;
+      }
+      deadlineStr = due.toLocaleDateString('pt-BR') + ' (7 dias úteis)';
+    }
+
     const items = [
       ['E-mail', order.email || '—'],
       ['Data de nascimento', birthVal],
+      ['Data da compra', purchaseDateStr],
+      ['Prazo de entrega', deadlineStr],
       ['ID do pedido / pagamento', String(pedidoVal)],
       ['SKU', sku || '—']
     ];
@@ -4341,8 +4361,10 @@ ensureDescriptionSlots();
     if (skuRetorno === "comentada") {
       const dialogComentada = document.getElementById("comentadaConfirmDialog");
       const closeBtn = document.getElementById("closeComentadaConfirmBtn");
+      const openMapaBtn = document.getElementById("openMapaFromComentadaBtn");
       const emailEl = document.getElementById("comentadaConfirmEmail");
       const payEl = document.getElementById("comentadaConfirmPaymentId");
+      const statusEl = document.getElementById("comentadaAccessStatus");
 
       if (emailEl) emailEl.textContent = emailSalvo || "Informe seu e-mail se precisar de suporte";
       if (payEl) payEl.textContent = paymentId;
@@ -4351,6 +4373,35 @@ ensureDescriptionSlots();
         closeBtn.dataset.bound = "1";
         closeBtn.addEventListener("click", () => dialogComentada?.close());
       }
+
+      if (openMapaBtn && !openMapaBtn.dataset.bound) {
+        openMapaBtn.dataset.bound = "1";
+        openMapaBtn.addEventListener("click", () => {
+          const dialogAcesso = document.getElementById("accessDialog");
+          const campoEmail = document.getElementById("accessEmail");
+          const campoPedido = document.getElementById("accessOrderId");
+          const btnLiberar = document.getElementById("submitAccessBtn");
+
+          if (statusEl) statusEl.textContent = "";
+          dialogComentada?.close();
+
+          if (dialogAcesso && !dialogAcesso.open) {
+            dialogAcesso.showModal();
+          }
+          if (campoPedido) {
+            campoPedido.value = paymentId;
+            campoPedido.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          if (campoEmail && emailSalvo) {
+            campoEmail.value = emailSalvo;
+            campoEmail.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          if (campoEmail && campoEmail.value && campoPedido && campoPedido.value && btnLiberar) {
+            btnLiberar.click();
+          }
+        });
+      }
+
       if (dialogComentada && !dialogComentada.open) {
         dialogComentada.showModal();
       }
@@ -4384,4 +4435,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v17-atualizado.html…
+Exibindo index-v19-atualizado.html…
