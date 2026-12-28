@@ -362,27 +362,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .is-sample-mode #savePdf{display:none!important}
 .sr-btn.pdf-btn{background:#8c754b;border-color:#8c754b;color:#ffffff}
 .sr-btn.pdf-btn:hover{background:#735f3a;border-color:#735f3a}
-@media print{
-  body.printing-report > .wrap{display:none!important}
-  body.printing-report dialog.screen-report-dialog[open]{
-    display:block!important;
-    position:static!important;
-    width:100%!important;
-    max-width:100%!important;
-    max-height:none!important;
-    margin:0!important;
-    padding:0!important;
-    border:none!important;
-    border-radius:0!important;
-    background:#ffffff!important;
-    color:#18201c!important;
-    box-shadow:none!important;
-    overflow:visible!important;
-  }
-  body.printing-report .sr-topbar{display:none!important}
-  body.printing-report .sr-body{padding:0!important;background:#ffffff!important}
-  body.printing-report .sr-drawer{break-inside:avoid;page-break-inside:avoid}
-}
+/* @media print consolidado ao final */
 
 
 .access-dialog{
@@ -1472,13 +1452,14 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada {
-    height: 297mm !important;
+    height: auto !important;
     min-height: 297mm !important;
-    max-height: 297mm !important;
-    overflow: hidden !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada .mono-frame {
-    height: 100% !important;
+    height: auto !important;
+    min-height: 273mm !important;
     padding: 10mm 13mm 9mm !important;
   }
   body.printing-report .mono-page.is-comentada .mono-header {
@@ -1489,7 +1470,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     padding-top: 2.5mm !important;
   }
   body.printing-report .mono-page.is-comentada .mono-prose {
-    overflow: hidden !important;
+    overflow: visible !important;
     font-size: 9.4pt !important;
     line-height: 1.52 !important;
   }
@@ -2097,8 +2078,7 @@ const VOWELS = new Set(['A','E','I','O','U']); // Y é consoante em todos os cá
 const MASTER_NUMBERS = [11, 22, 33];
 const SUPABASE_URL = 'https://tqlynsvwxpwydffznlrf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_FshjR3655ZszvM9zSScVqQ_8BKA8YOg';
-// Cole aqui a URL do checkout (InfinitePay / Yampi / Nuvemshop)
-const CHECKOUT_URL = 'https://link.infinitepay.io/inkmayim/VC1DLUItUg-G2he38wejr-36,90';
+// Checkout padronizado via Mercado Pago (Edge Function clever-api)
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const $ = id => document.getElementById(id);
@@ -2995,7 +2975,7 @@ function renderSampleBlurredSections() {
     cyclePeriods.innerHTML = `
       <div class="blur-preview-wrap" style="grid-column:1/-1;margin-top:0">
         <div class="blur-preview-content" aria-hidden="true">
-          <div class="cycle-periods" style="margin-top:0">
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0">
             ${[1, 2, 3].map(i => `
               <article class="cycle-period">
                 <strong>${i}º período</strong>
@@ -3554,7 +3534,7 @@ $('sendReportEmailBtn')?.addEventListener('click', () => {
   if (!activeReportOrder) return;
   const nowIso = new Date().toISOString();
   saveOrderSentTimestamp(activeReportOrder, nowIso);
-  if (Object.prototype.hasOwnProperty.call(activeReportOrder, 'email_enviado_em')) { supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeReportOrder.id).then(() => {}); }
+  if (Object.prototype.hasOwnProperty.call(activeReportOrder, 'email_enviado_em')) { syncEmailSentToSupabase(activeReportOrder, nowIso); }
   renderOrders();
   const sku = normalizeOrderSku(activeReportOrder) || 'comentada';
   openSendEmailDialog(activeReportOrder, sku);
@@ -4554,7 +4534,7 @@ $('sendResendEmailBtn')?.addEventListener('click', async () => {
     const nowIso = new Date().toISOString();
     activeSendEmailOrder.status = 'enviado';
     saveOrderSentTimestamp(activeSendEmailOrder, nowIso);
-    if (Object.prototype.hasOwnProperty.call(activeSendEmailOrder, 'email_enviado_em')) { supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeSendEmailOrder.id).then(() => {}); }
+    if (Object.prototype.hasOwnProperty.call(activeSendEmailOrder, 'email_enviado_em')) { await syncEmailSentToSupabase(activeSendEmailOrder, nowIso); }
     if (activeReportOrder && activeReportOrder.id === activeSendEmailOrder.id) {
       activeReportOrder.status = 'enviado';
       activeReportOrder.email_enviado_em = nowIso;
@@ -4999,3 +4979,4 @@ ensureDescriptionSlots();
 </html>
 Exibindo index-v6.html…
 Exibindo index-v32.html…
+Exibindo index-v32_2-atualizado.html…
