@@ -340,35 +340,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   width:100%;
   justify-content:center;
 }
-.upgrade-bar{
-  margin:22px 0 6px;
-  padding-top:16px;
-  border-top:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-  text-align:left;
-}
-.upgrade-bar p{
-  margin:0;
-  font-size:.84rem;
-  color:var(--muted);
-  max-width:600px;
-}
-.upgrade-bar p strong{color:var(--pale);font-weight:600}
-.upgrade-link{
-  border:0;
-  background:transparent;
-  color:var(--gold);
-  font:600 .8rem var(--sans);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  padding:4px 0;
-  cursor:pointer;
-}
-.upgrade-link:hover{text-decoration:underline}
 .sample-lock-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .sample-lock-actions .cta{margin-top:0}
 @media(max-width:720px){
@@ -1782,11 +1753,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
           <button class="cta secondary" type="button" data-open-access>Acessar ou desbloquear Ciclos</button>
         </div>
 
-        <div class="upgrade-bar" id="upgradeComentadaBar" hidden>
-          <p><strong>Deseja um olhar mais profundo?</strong> Solicite a Leitura Comentada — um estudo autoral cruzando seus números, tríades e ciclos.</p>
-          <button class="upgrade-link" id="upgradeComentadaBtn" type="button">Solicitar aprofundamento →</button>
-        </div>
-
         <div class="copy-row" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
           <button class="cta" id="savePdf" type="button" hidden disabled>Abrir relatório</button>
           <button class="cta secondary" id="copy" type="button">Copiar resultados</button>
@@ -2003,6 +1969,24 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
       <button class="cta" id="submitAccessBtn" type="submit">Liberar acesso</button>
     </div>
   </form>
+</dialog>
+
+
+<dialog class="access-dialog" id="comentadaEditorDialog" aria-labelledby="comentadaEditorTitle" style="width:min(780px,calc(100% - 28px));max-height:92vh;overflow:auto;">
+  <h2 id="comentadaEditorTitle">Escrever Leitura Comentada</h2>
+  <p id="comentadaEditorSubtitle" style="margin-bottom:14px;">Cliente: —</p>
+  <div class="editor-field full" style="margin-bottom:12px;">
+    <label for="comentadaEditorText">Texto autoral da leitura (suporta Markdown básico: ## título, **negrito**, > citação, listas)</label>
+    <textarea id="comentadaEditorText" style="min-height:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--night);color:var(--pale);padding:14px;font:inherit;line-height:1.65;resize:vertical;" placeholder="## Abertura e Eixo Central&#10;Escreva aqui a análise autoral cruzando os números, tríades e ciclos atuais..."></textarea>
+  </div>
+  <div class="access-status" id="comentadaEditorStatus" role="status" aria-live="polite" style="margin:0 0 12px;"></div>
+  <div class="access-actions" style="justify-content:space-between;gap:10px;flex-wrap:wrap;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cta secondary" id="saveComentadaTextBtn" type="button">Salvar rascunho</button>
+      <button class="cta" id="generateComentadaPdfBtn" type="button">Salvar e gerar PDF Comentado ✧</button>
+    </div>
+    <button class="cta secondary" id="closeComentadaEditorBtn" type="button">Fechar</button>
+  </div>
 </dialog>
 
 <dialog class="access-dialog" id="comentadaConfirmDialog" aria-labelledby="comentadaConfirmTitle">
@@ -3178,7 +3162,7 @@ function escapeHtml(v) {
   return String(v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function buildOption2ReportMarkup() {
+function buildOption2ReportMarkup(comentadaText = '') {
   const fullHeader = ($('resultName').textContent || fullnameInput.value || 'Mapa Numerológico').trim();
   const [rawNamePart, rawBirthPart] = fullHeader.split(' · ');
   const displayName = (rawNamePart || fullHeader).trim();
@@ -3374,7 +3358,23 @@ function buildOption2ReportMarkup() {
     9
   );
 
-  return '<div class="mono-report">' + page1 + page2 + chapterPages + page8 + page9 + '</div>';
+  let comentadaPages = '';
+  const cleanComentada = String(comentadaText || '').trim();
+  if (cleanComentada) {
+    comentadaPages = wrapPage(
+      '<div style="flex:1;display:flex;flex-direction:column;">' +
+        '<div class="mono-chapter-top">' +
+          '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
+          '<div class="mono-diamond-rule"><span></span></div>' +
+          '<p class="mono-chapter-sub">Estudo autoral cruzando seus números, tríades e ciclos atuais.</p>' +
+        '</div>' +
+        '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
+      '</div>',
+      10
+    );
+  }
+
+  return '<div class="mono-report">' + page1 + page2 + chapterPages + page8 + page9 + comentadaPages + '</div>';
 }
 
 $('savePdf')?.addEventListener('click', () => {
@@ -3438,7 +3438,6 @@ function applyAccessScope() {
   }
   if (buyMapaBtn) buyMapaBtn.hidden = !isSample;
   if ($('buyComentadaBtn')) $('buyComentadaBtn').hidden = !isSample;
-  if ($('upgradeComentadaBar')) $('upgradeComentadaBar').hidden = isSample;
 }
 
 const checkoutDialog = $('checkoutDialog');
@@ -3473,7 +3472,6 @@ function openCheckoutDialog(sku = 'mapa') {
 
 $('buyMapaBtn')?.addEventListener('click', () => openCheckoutDialog('mapa'));
 $('buyComentadaBtn')?.addEventListener('click', () => openCheckoutDialog('comentada'));
-$('upgradeComentadaBtn')?.addEventListener('click', () => openCheckoutDialog('comentada'));
 $('closeCheckoutDialogBtn')?.addEventListener('click', () => checkoutDialog?.close());
 checkoutDialog?.addEventListener('click', e => {
   if (e.target === checkoutDialog) checkoutDialog.close();
@@ -4111,6 +4109,13 @@ function renderOrders() {
       actions.append(viewBtn);
     }
 
+    const writeBtn = document.createElement('button');
+    writeBtn.type = 'button';
+    writeBtn.className = 'cta secondary';
+    writeBtn.textContent = order.leitura_comentada_texto ? 'Editar / PDF Comentado' : 'Escrever / PDF Comentado';
+    writeBtn.addEventListener('click', () => openComentadaEditor(order));
+    actions.append(writeBtn);
+
     if (order.email) {
       const mailBtn = document.createElement('a');
       mailBtn.className = 'cta secondary';
@@ -4141,6 +4146,101 @@ function renderOrders() {
     target.append(card);
   }
 }
+
+
+let activeComentadaOrder = null;
+
+function openComentadaEditor(order) {
+  activeComentadaOrder = order;
+  const dialog = $('comentadaEditorDialog');
+  const subtitle = $('comentadaEditorSubtitle');
+  const textarea = $('comentadaEditorText');
+  const statusEl = $('comentadaEditorStatus');
+  if (!dialog || !textarea) return;
+
+  if (subtitle) {
+    subtitle.textContent = 'Cliente: ' + (order.nome_completo || order.email || '—') +
+      (order.data_nascimento ? ' · ' + formatBirthDate(order.data_nascimento) : '');
+  }
+  const localDraftKey = 'inkmayim_comentada_draft_' + (order.id || order.provider_payment_id || '');
+  const savedLocal = localStorage.getItem(localDraftKey) || '';
+  textarea.value = order.leitura_comentada_texto || savedLocal || '';
+  if (statusEl) {
+    statusEl.textContent = '';
+    statusEl.classList.remove('ok');
+  }
+  dialog.showModal();
+  textarea.focus();
+}
+
+async function saveComentadaDraft(order, text) {
+  const statusEl = $('comentadaEditorStatus');
+  const localDraftKey = 'inkmayim_comentada_draft_' + (order.id || order.provider_payment_id || '');
+  localStorage.setItem(localDraftKey, text);
+  order.leitura_comentada_texto = text;
+
+  if (statusEl) {
+    statusEl.textContent = 'Salvando…';
+    statusEl.classList.remove('ok');
+  }
+
+  const { error } = await supabaseClient
+    .from('entregas_relatorio')
+    .update({ leitura_comentada_texto: text })
+    .eq('id', order.id);
+
+  if (error) {
+    console.warn('Não foi possível salvar na coluna leitura_comentada_texto (usando rascunho local):', error);
+    if (statusEl) {
+      statusEl.textContent = 'Rascunho salvo localmente neste navegador. (Para salvar no Supabase, crie a coluna leitura_comentada_texto na tabela entregas_relatorio.)';
+      statusEl.classList.add('ok');
+    }
+    return false;
+  }
+
+  if (statusEl) {
+    statusEl.textContent = 'Rascunho salvo no Supabase com sucesso. ✓';
+    statusEl.classList.add('ok');
+  }
+  renderOrders();
+  return true;
+}
+
+$('closeComentadaEditorBtn')?.addEventListener('click', () => $('comentadaEditorDialog')?.close());
+$('comentadaEditorDialog')?.addEventListener('click', e => {
+  if (e.target === $('comentadaEditorDialog')) $('comentadaEditorDialog').close();
+});
+
+$('saveComentadaTextBtn')?.addEventListener('click', async () => {
+  if (!activeComentadaOrder) return;
+  await saveComentadaDraft(activeComentadaOrder, $('comentadaEditorText')?.value || '');
+});
+
+$('generateComentadaPdfBtn')?.addEventListener('click', async () => {
+  if (!activeComentadaOrder) return;
+  const text = ($('comentadaEditorText')?.value || '').trim();
+  await saveComentadaDraft(activeComentadaOrder, text);
+
+  if (activeComentadaOrder.nome_completo && activeComentadaOrder.data_nascimento) {
+    fullnameInput.value = String(activeComentadaOrder.nome_completo).toLocaleUpperCase('pt-BR');
+    birthInput.value = activeComentadaOrder.data_nascimento;
+    await calculate();
+  }
+
+  $('comentadaEditorDialog')?.close();
+
+  const bodyMarkup = buildOption2ReportMarkup(text);
+  $('screenReportBody').innerHTML = bodyMarkup;
+
+  const rawName = (fullnameInput.value || activeComentadaOrder.nome_completo || 'leitura-comentada').trim();
+  const safeName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'leitura-comentada';
+  lastScreenReportFilename = 'INKMAYIM-leitura-comentada-' + safeName + '.html';
+
+  const styles = document.querySelector('style')?.textContent || '';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INKMAYIM · Leitura Comentada · ' + escapeHtml(rawName) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+
+  screenReportDialog.showModal();
+});
 
 async function loadOrders() {
   const status = $('ordersStatus');
@@ -4435,4 +4535,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v19-atualizado.html…
+Exibindo index-v21-atualizado.html…
