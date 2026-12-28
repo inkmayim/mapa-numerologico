@@ -2005,6 +2005,25 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   </form>
 </dialog>
 
+<dialog class="access-dialog" id="comentadaConfirmDialog" aria-labelledby="comentadaConfirmTitle">
+  <h2 id="comentadaConfirmTitle">Pedido confirmado ✧</h2>
+  <p>Recebemos a confirmação do seu pagamento da <strong>Leitura Comentada</strong>. Seu estudo será elaborado manualmente, cruzando seus números, tríades e ciclos atuais.</p>
+  <dl class="confirm-data" style="margin:0 0 14px;padding:12px 14px;">
+    <dt>E-mail para recebimento</dt>
+    <dd id="comentadaConfirmEmail">—</dd>
+    <dt>ID do pagamento / pedido</dt>
+    <dd id="comentadaConfirmPaymentId">—</dd>
+    <dt>Prazo de entrega</dt>
+    <dd>Até 7 dias úteis</dd>
+  </dl>
+  <p style="font-size:.82rem;color:var(--muted);line-height:1.55;margin:0 0 16px;">
+    Você receberá o caderno completo em PDF diretamente no e-mail acima. Caso não encontre na caixa de entrada após o prazo, verifique também a pasta de Spam ou Lixo Eletrônico.
+  </p>
+  <div class="access-actions">
+    <button class="cta" id="closeComentadaConfirmBtn" type="button">Entendi</button>
+  </div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 'use strict';
@@ -3478,6 +3497,7 @@ $('checkoutForm')?.addEventListener('submit', async e => {
 
   // Salva o e-mail para preencher automaticamente no retorno
   localStorage.setItem('inkmayim_email_compra', email);
+  localStorage.setItem('inkmayim_ultimo_sku', selectedCheckoutSku);
 
   try {
     const res = await fetch(SUPABASE_URL + '/functions/v1/clever-api', {
@@ -4310,35 +4330,51 @@ ensureDescriptionSlots();
   const params = new URLSearchParams(window.location.search);
   const status = params.get("status") || params.get("collection_status");
   const paymentId = params.get("payment_id") || params.get("collection_id");
+  const skuRetorno = (params.get("sku") || localStorage.getItem("inkmayim_ultimo_sku") || "mapa").toLowerCase();
 
   if (status !== "approved" || !paymentId) return;
 
   localStorage.setItem("inkmayim_ultimo_payment_id", paymentId);
+  const emailSalvo = localStorage.getItem("inkmayim_email_compra") || "";
 
   setTimeout(() => {
-    const dialog = document.getElementById("accessDialog");
-    const campoEmail = document.getElementById("accessEmail");
-    const campoPedido = document.getElementById("accessOrderId");
-    const btnLiberar = document.getElementById("submitAccessBtn");
+    if (skuRetorno === "comentada") {
+      const dialogComentada = document.getElementById("comentadaConfirmDialog");
+      const closeBtn = document.getElementById("closeComentadaConfirmBtn");
+      const emailEl = document.getElementById("comentadaConfirmEmail");
+      const payEl = document.getElementById("comentadaConfirmPaymentId");
 
-    if (dialog && !dialog.open) {
-      dialog.showModal();
-    }
+      if (emailEl) emailEl.textContent = emailSalvo || "Informe seu e-mail se precisar de suporte";
+      if (payEl) payEl.textContent = paymentId;
 
-    if (campoPedido) {
-      campoPedido.value = paymentId;
-      campoPedido.dispatchEvent(new Event("input", { bubbles: true }));
-    }
+      if (closeBtn && !closeBtn.dataset.bound) {
+        closeBtn.dataset.bound = "1";
+        closeBtn.addEventListener("click", () => dialogComentada?.close());
+      }
+      if (dialogComentada && !dialogComentada.open) {
+        dialogComentada.showModal();
+      }
+      localStorage.removeItem("inkmayim_ultimo_sku");
+    } else {
+      const dialog = document.getElementById("accessDialog");
+      const campoEmail = document.getElementById("accessEmail");
+      const campoPedido = document.getElementById("accessOrderId");
+      const btnLiberar = document.getElementById("submitAccessBtn");
 
-    const emailSalvo = localStorage.getItem("inkmayim_email_compra");
-    if (campoEmail && emailSalvo) {
-      campoEmail.value = emailSalvo;
-      campoEmail.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-
-    // Se ambos os campos estiverem preenchidos, já dispara o envio automático
-    if (campoEmail && campoEmail.value && campoPedido && campoPedido.value && btnLiberar) {
-      btnLiberar.click();
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+      }
+      if (campoPedido) {
+        campoPedido.value = paymentId;
+        campoPedido.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (campoEmail && emailSalvo) {
+        campoEmail.value = emailSalvo;
+        campoEmail.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (campoEmail && campoEmail.value && campoPedido && campoPedido.value && btnLiberar) {
+        btnLiberar.click();
+      }
     }
 
     window.history.replaceState({}, document.title, window.location.pathname);
@@ -4348,4 +4384,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v16-atualizado.html…
+Exibindo index-v17-atualizado.html…
