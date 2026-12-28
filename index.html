@@ -3445,7 +3445,7 @@ $('sendReportEmailBtn')?.addEventListener('click', () => {
   if (!activeReportOrder) return;
   const nowIso = new Date().toISOString();
   saveOrderSentTimestamp(activeReportOrder, nowIso);
-  supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeReportOrder.id).then(() => {});
+  if (Object.prototype.hasOwnProperty.call(activeReportOrder, 'email_enviado_em')) { supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeReportOrder.id).then(() => {}); }
   renderOrders();
   const sku = normalizeOrderSku(activeReportOrder) || 'comentada';
   openSendEmailDialog(activeReportOrder, sku);
@@ -4042,23 +4042,16 @@ async function updateOrderStatus(order, newStatus) {
 
   const payload = { status: newStatus };
   const sentAtIso = newStatus === 'enviado' ? new Date().toISOString() : null;
+  const hasEmailSentCol = Object.prototype.hasOwnProperty.call(order, 'email_enviado_em');
   if (sentAtIso) {
     saveOrderSentTimestamp(order, sentAtIso);
-    payload.email_enviado_em = sentAtIso;
+    if (hasEmailSentCol) payload.email_enviado_em = sentAtIso;
   }
 
-  let { error } = await supabaseClient
+  const { error } = await supabaseClient
     .from('entregas_relatorio')
     .update(payload)
     .eq('id', order.id);
-
-  // Fallback caso a coluna email_enviado_em ainda não exista no Supabase
-  if (error && sentAtIso) {
-    ({ error } = await supabaseClient
-      .from('entregas_relatorio')
-      .update({ status: newStatus })
-      .eq('id', order.id));
-  }
 
   if (error) {
     console.error('Erro ao atualizar status do pedido:', error);
@@ -4222,7 +4215,7 @@ function renderOrders() {
         if (stNorm === 'enviado' || stNorm === 'concluido') {
           const nowIso = new Date().toISOString();
           saveOrderSentTimestamp(order, nowIso);
-          supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', order.id).then(() => {});
+          if (Object.prototype.hasOwnProperty.call(order, 'email_enviado_em')) { supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', order.id).then(() => {}); }
           renderOrders();
         }
         openSendEmailDialog(order, sku);
@@ -4397,7 +4390,7 @@ $('sendResendEmailBtn')?.addEventListener('click', async () => {
     const nowIso = new Date().toISOString();
     activeSendEmailOrder.status = 'enviado';
     saveOrderSentTimestamp(activeSendEmailOrder, nowIso);
-    supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeSendEmailOrder.id).then(() => {});
+    if (Object.prototype.hasOwnProperty.call(activeSendEmailOrder, 'email_enviado_em')) { supabaseClient.from('entregas_relatorio').update({ email_enviado_em: nowIso }).eq('id', activeSendEmailOrder.id).then(() => {}); }
     if (activeReportOrder && activeReportOrder.id === activeSendEmailOrder.id) {
       activeReportOrder.status = 'enviado';
       activeReportOrder.email_enviado_em = nowIso;
@@ -4841,4 +4834,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v26-atualizado.html…
+Exibindo index-v27-atualizado.html…
