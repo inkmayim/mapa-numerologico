@@ -1509,7 +1509,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:20px;
+  padding:14px;
   background:radial-gradient(circle, rgba(14,20,18,.52) 0%, rgba(14,20,18,.82) 100%);
   z-index:2;
 }
@@ -2766,27 +2766,31 @@ function renderNameBalance(name, mainNumbers = null) {
 
 
 function renderSampleBlurredSections() {
-  // 1) Essência dos números (placeholder genérico borrado - sem descrições reais)
+  // 1) Essência dos números — mesmos componentes reais (reading-card, subtitle, meta, excerpt, botão)
   const readingTarget = $('readingCards');
   if (readingTarget) {
     readingTarget.replaceChildren();
-    const labels = ['Dia de nascimento', 'Lição de vida', 'Número da alma', 'Personalidade exterior', 'Número de poder'];
-    labels.forEach(label => {
+    const items = [
+      { label: 'Dia de nascimento', subtitle: 'O dom natural que você já traz', meta: 'Número •' },
+      { label: 'Lição de vida', subtitle: 'A estrada que você deve percorrer', meta: 'Número •' },
+      { label: 'Número da alma', subtitle: 'O que já trazemos na bagagem', meta: 'Número •' },
+      { label: 'Personalidade exterior', subtitle: 'O que você aparenta ao mundo', meta: 'Número •' },
+      { label: 'Número de poder', subtitle: 'A integração entre o ser e o agir', meta: 'Número •' }
+    ];
+    items.forEach(item => {
       const card = document.createElement('article');
       card.className = 'reading-card';
       card.innerHTML = `
-        <h5>${label}</h5>
+        <h5>${item.label}</h5>
+        <p class="reading-subtitle">${item.subtitle}</p>
         <div class="blur-preview-wrap">
           <div class="blur-preview-content" aria-hidden="true">
-            <div class="blur-fake-line gold"></div>
-            <div class="blur-fake-line"></div>
-            <div class="blur-fake-line mid"></div>
-            <div class="blur-fake-line"></div>
-            <div class="blur-fake-line short"></div>
+            <div class="reading-number">${item.meta}</div>
+            <p class="reading-excerpt">Este espaço apresenta a leitura simbólica aprofundada para a posição correspondente do seu mapa numerológico, reunindo tendências naturais, aprendizados de percurso e expressões de equilíbrio e excesso.</p>
+            <button type="button" class="reading-more" tabindex="-1">Ler significado completo</button>
           </div>
           <div class="blur-preview-overlay">
-            <span class="blur-lock-pill">🔒 Disponível no Mapa Completo</span>
-            <p>Interpretação aprofundada liberada após a confirmação da compra.</p>
+            <span class="blur-lock-pill">Disponível no Mapa Completo</span>
           </div>
         </div>
       `;
@@ -2794,55 +2798,109 @@ function renderSampleBlurredSections() {
     });
   }
 
-  // 2) Equilíbrio do nome / Tríades (placeholder borrado - sem contagens reais)
+  // 2) Equilíbrio do nome / Tríades — mesmas 3 triad-card reais + 2 cycle-card em nameBalanceGrid
   const triadsGrid = $('nameTriadsGrid');
   const balanceGrid = $('nameBalanceGrid');
   if (triadsGrid) {
-    triadsGrid.innerHTML = `
-      <div class="blur-preview-wrap">
-        <div class="blur-preview-content" aria-hidden="true">
-          <article class="triad-card"><div class="triad-head"><strong>Mente</strong><span class="triad-nums">1 · 5 · 7</span></div><div class="blur-fake-line mid"></div><div class="blur-fake-line short"></div></article>
-          <article class="triad-card" style="margin-top:8px"><div class="triad-head"><strong>Manifestação</strong><span class="triad-nums">2 · 4 · 8</span></div><div class="blur-fake-line mid"></div><div class="blur-fake-line short"></div></article>
-          <article class="triad-card" style="margin-top:8px"><div class="triad-head"><strong>Criação</strong><span class="triad-nums">3 · 6 · 9</span></div><div class="blur-fake-line mid"></div><div class="blur-fake-line short"></div></article>
-        </div>
-        <div class="blur-preview-overlay">
-          <span class="blur-lock-pill">🔒 Tríades e Frequências</span>
-          <p>Distribuição do seu nome entre Mente, Manifestação e Criação, excessos e ausências.</p>
+    triadsGrid.replaceChildren();
+    const wrap = document.createElement('div');
+    wrap.className = 'blur-preview-wrap';
+    wrap.innerHTML = `
+      <div class="blur-preview-content" aria-hidden="true">
+        <div class="triads-grid" style="margin:0">
+          ${TRIADS_CONFIG.map(t => `
+            <article class="triad-card">
+              <div class="triad-head">
+                <strong>${t.title}</strong>
+                <span class="triad-nums">${t.nums.join(' · ')}</span>
+              </div>
+              <div class="triad-chips">
+                ${t.nums.map(n => `<span class="triad-chip"><b>${n}</b> •x</span>`).join('')}
+              </div>
+              <p class="triad-desc">${t.qualities} <em>${t.tip}</em></p>
+            </article>
+          `).join('')}
         </div>
       </div>
+      <div class="blur-preview-overlay">
+        <span class="blur-lock-pill">Tríades e Frequências</span>
+        <p>Distribuição real do seu nome entre Mente, Manifestação e Criação.</p>
+      </div>
+    `;
+    triadsGrid.append(wrap);
+  }
+  if (balanceGrid) {
+    balanceGrid.replaceChildren();
+    balanceGrid.innerHTML = `
+      <article class="cycle-card">
+        <div class="blur-preview-content" aria-hidden="true">
+          <div class="cycle-label">Números Intensificados (Excessos)</div>
+          <div class="cycle-value">•</div>
+          <div class="cycle-detail">Números que aparecem 3+ vezes no nome e fluem com naturalidade.</div>
+        </div>
+      </article>
+      <article class="cycle-card">
+        <div class="blur-preview-content" aria-hidden="true">
+          <div class="cycle-label">Números Ausentes (Lições)</div>
+          <div class="cycle-value">•</div>
+          <div class="cycle-detail">Temas menos familiares na partida — espaços abertos para aprendizagem.</div>
+        </div>
+      </article>
     `;
   }
-  if (balanceGrid) balanceGrid.replaceChildren();
 
-  // 3) Ciclos pessoais (placeholder borrado - sem cálculos de ano/quadrimestres/meses reais)
-  if ($('cycleDates')) $('cycleDates').textContent = 'Disponível na versão completa';
+  // 3) Ciclos pessoais — mesmos 2 cycle-card, 3 cycle-period completos e 12 cycle-month-pill em grade 4x3
+  if ($('cycleDates')) $('cycleDates').textContent = 'Ciclo vigente: ••/••/•••• a ••/••/••••';
   const cycleGrid = $('cycleGrid');
   const cyclePeriods = $('cyclePeriods');
   const cycleMonthsGrid = $('cycleMonthsGrid');
   if (cycleGrid) {
     cycleGrid.innerHTML = `
-      <article class="cycle-card"><div class="blur-preview-content" aria-hidden="true"><div class="cycle-label">Ano Pessoal</div><div class="cycle-value">•</div><div class="blur-fake-line short"></div></div></article>
-      <article class="cycle-card"><div class="blur-preview-content" aria-hidden="true"><div class="cycle-label">Idade no ciclo</div><div class="cycle-value">•</div><div class="blur-fake-line short"></div></div></article>
+      <article class="cycle-card">
+        <div class="blur-preview-content" aria-hidden="true">
+          <div class="cycle-label">Ano Pessoal</div>
+          <div class="cycle-value">•</div>
+          <div class="cycle-detail">Ano de referência •••• (• + • + •••• = •• → •)</div>
+          <div class="cycle-detail" style="color:var(--pale);margin-top:8px;padding-top:8px;border-top:1px solid rgba(203,183,141,.14)">Movimento simbólico regente do seu ciclo anual atual.</div>
+        </div>
+      </article>
+      <article class="cycle-card">
+        <div class="blur-preview-content" aria-hidden="true">
+          <div class="cycle-label">Idade no início do ciclo</div>
+          <div class="cycle-value">••</div>
+          <div class="cycle-detail">Idade considerada na origem do 1º período (quadrimestre)</div>
+        </div>
+      </article>
     `;
   }
   if (cyclePeriods) {
     cyclePeriods.innerHTML = `
-      <div class="blur-preview-wrap" style="grid-column:1/-1">
-        <div class="blur-preview-content" aria-hidden="true" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
-          <article class="cycle-period"><strong>1º período</strong><b>•</b><div class="blur-fake-line short"></div></article>
-          <article class="cycle-period"><strong>2º período</strong><b>•</b><div class="blur-fake-line short"></div></article>
-          <article class="cycle-period"><strong>3º período</strong><b>•</b><div class="blur-fake-line short"></div></article>
+      <div class="blur-preview-wrap" style="grid-column:1/-1;margin-top:0">
+        <div class="blur-preview-content" aria-hidden="true">
+          <div class="cycle-periods" style="margin-top:0">
+            ${[1, 2, 3].map(i => `
+              <article class="cycle-period">
+                <strong>${i}º período</strong>
+                <small style="opacity:0.78;margin-top:2px">quadrimestre</small>
+                <b>•</b>
+                <small class="period-formula">Ano de referência + base do período (•••• + •• → •)</small>
+                <small class="period-keywords" style="color:var(--gold);margin-top:6px;display:block">Aprendizados: tema principal do quadrimestre</small>
+                <small style="margin-top:6px">••/••/•••• a ••/••/••••</small>
+              </article>
+            `).join('')}
+          </div>
         </div>
         <div class="blur-preview-overlay">
-          <span class="blur-lock-pill">🔒 Ciclos e Quadrimestres</span>
+          <span class="blur-lock-pill">Ciclos e Quadrimestres</span>
           <p>Seu Ano Pessoal, quadrimestres ativos e os 12 Meses Pessoais do ciclo.</p>
         </div>
       </div>
     `;
   }
   if (cycleMonthsGrid) {
-    cycleMonthsGrid.innerHTML = Array.from({length: 6}, () =>
-      `<div class="cycle-month-pill blur-preview-content" aria-hidden="true"><small>Mês</small><b>•</b><span>—</span></div>`
+    const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    cycleMonthsGrid.innerHTML = months.map(m =>
+      `<div class="cycle-month-pill blur-preview-content" aria-hidden="true"><small>${m}/••</small><b>•</b><span>Tema</span></div>`
     ).join('');
   }
 }
@@ -4023,4 +4081,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v12-atualizado.html…
+Exibindo index-v13-atualizado.html…
