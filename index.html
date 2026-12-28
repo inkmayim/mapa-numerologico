@@ -1993,8 +1993,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="cta" id="sendResendEmailBtn" type="button">Enviar e-mail com PDF agora ✧</button>
       <button class="cta secondary" id="copyEmailAddressBtn" type="button">Copiar e-mail</button>
-      <a class="cta secondary" id="openMailtoLinkBtn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Abrir Gmail Web</a>
-      <button class="cta secondary" id="confirmEmailSentBtn" type="button">Já enviei · Marcar</button>
     </div>
     <button class="cta secondary" id="closeSendEmailDialogBtn" type="button">Fechar</button>
   </div>
@@ -4313,7 +4311,7 @@ function openSendEmailDialog(order, sku) {
   if (sendBtn) sendBtn.disabled = false;
   if (statusEl) {
     statusEl.classList.add('ok');
-    statusEl.textContent = 'Selecione o PDF abaixo para enviar direto pelo Resend, ou use Gmail Web / Copiar e-mail.';
+    statusEl.textContent = 'Selecione o PDF abaixo para enviar direto pelo Resend, ou copie o e-mail.';
   }
   if (mailtoLink) {
     const emailEnc = encodeURIComponent(order.email || '');
@@ -4843,4 +4841,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v25-atualizado.html…
+Exibindo index-v26-atualizado.html…
