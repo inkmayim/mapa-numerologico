@@ -1104,12 +1104,13 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   font-style: italic;
 }
 
-.mono-prose > p:first-of-type::first-letter {
-  font-size: 2.6em;
-  line-height: 0.9;
+.mono-page:not(.is-comentada) .mono-prose > p:first-of-type::first-letter,
+.mono-page.is-comentada .mono-prose > p:first-of-type::first-letter {
+  font-size: 2.35em;
+  line-height: 0.92;
   float: left;
-  padding-right: 6px;
-  padding-top: 2px;
+  padding-right: 5px;
+  padding-top: 1px;
   color: #8f7e5b;
   font-family: Georgia, 'Times New Roman', serif;
 }
@@ -1478,14 +1479,34 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   }
   body.printing-report .mono-page.is-comentada .mono-frame {
     height: 100% !important;
+    padding: 10mm 13mm 9mm !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-header {
+    margin-bottom: 5mm !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-footer {
+    margin-top: 5mm !important;
+    padding-top: 2.5mm !important;
   }
   body.printing-report .mono-page.is-comentada .mono-prose {
     overflow: hidden !important;
+    font-size: 9.4pt !important;
+    line-height: 1.52 !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-prose p {
+    margin: 0 0 2.6mm !important;
   }
   body.printing-report .mono-page.is-comentada .mono-chapter-top {
-    margin-bottom: 5mm !important;
+    margin-bottom: 3.5mm !important;
     break-after: avoid !important;
     page-break-after: avoid !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-chapter-title {
+    font-size: 16pt !important;
+    margin-bottom: 2mm !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-diamond-rule {
+    margin-bottom: 2.5mm !important;
   }
   body.printing-report .mono-page.is-comentada h2,
   body.printing-report .mono-page.is-comentada h3 {
@@ -3301,7 +3322,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
       '</div>' +
     '</section>';
 
-  function splitMarkdownIntoChunks(markdownText, maxChars = 1550) {
+  function splitMarkdownIntoChunks(markdownText, maxChars = 2950) {
     const rawBlocks = String(markdownText || '')
       .replace(/\r\n?/g, '\n')
       .split(/\n\s*\n/)
@@ -3477,7 +3498,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
   let comentadaPages = '';
   const cleanComentada = String(comentadaText || '').trim();
   if (cleanComentada) {
-    const chunks = splitMarkdownIntoChunks(cleanComentada, 1550);
+    const chunks = splitMarkdownIntoChunks(cleanComentada, 2950);
     comentadaPages = chunks.map((chunk, idx) => {
       const partLabel = chunks.length > 1 ? ' · Parte ' + (idx + 1) + ' de ' + chunks.length : '';
       const headerBlock = idx === 0
@@ -4977,4 +4998,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v31-atualizado.html…
+Exibindo index-v32.html…
