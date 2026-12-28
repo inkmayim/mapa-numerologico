@@ -750,6 +750,138 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   .reveal{opacity:1;transform:none}
 }
 
+/* Exportação / Impressão em PDF bem estruturada */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1c1e1d !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
+  }
+  body:before,
+  .top,
+  .hero,
+  #origem,
+  #pitagoras,
+  #roda,
+  .fields,
+  .calc-actions,
+  .privacy-inline,
+  .error,
+  .map-save-status,
+  .copy-row,
+  .reading-more,
+  section.reveal:not(#calculadora),
+  .footer,
+  dialog:not(.screen-report-dialog),
+  body:not(.printing-report) dialog.screen-report-dialog {
+    display: none !important;
+  }
+  #calculadora {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #calculadora .section-head {
+    display: none !important;
+  }
+  .calc-shell,
+  .calc-shell.glass {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .results,
+  .results.show {
+    display: block !important;
+    margin-top: 0 !important;
+  }
+  .result-title {
+    color: #141a17 !important;
+    font-size: 20pt !important;
+    margin-bottom: 4px !important;
+  }
+  .result-name {
+    color: #4a4f4b !important;
+    font-size: 11pt !important;
+    margin-bottom: 18px !important;
+    border-bottom: 1px solid #cbb78d;
+    padding-bottom: 10px;
+  }
+  .letter-map,
+  .result-card,
+  .personal-cycle,
+  .cycle-card,
+  .cycle-period,
+  .reading-card {
+    background: #ffffff !important;
+    border: 1px solid #d5ccb8 !important;
+    color: #1c1e1d !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .letter-unit {
+    border-color: #d5ccb8 !important;
+    background: #f9f7f2 !important;
+  }
+  .letter-unit.is-vowel {
+    border-color: #8f7e5b !important;
+    background: #efe9dc !important;
+  }
+  .letter-unit b,
+  .reading-excerpt,
+  .reading-full,
+  .cycle-detail,
+  .result-card .label,
+  .result-card .method,
+  .reading-card h5,
+  .reading-card .reading-subtitle,
+  .personal-cycle-head h4,
+  .reading-head h4 {
+    color: #1c1e1d !important;
+  }
+  .result-card .value,
+  .cycle-card .cycle-value,
+  .cycle-period b,
+  .letter-unit span,
+  .reading-head .eyebrow,
+  .personal-cycle-head .eyebrow {
+    color: #7c673d !important;
+  }
+  .result-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .results-balanced-row {
+    display: block !important;
+    margin-top: 16px !important;
+  }
+  .results-balanced-row .personal-cycle {
+    margin-top: 14px !important;
+  }
+  .reading-section {
+    max-width: 100% !important;
+    margin-top: 20px !important;
+  }
+  .reading-full {
+    display: block !important;
+    color: #2c302d !important;
+  }
+  .reading-excerpt {
+    display: none !important;
+  }
+  .freq-dot {
+    background: #8f7e5b !important;
+  }
+  .period-active-badge {
+    background: #8f7e5b !important;
+    color: #ffffff !important;
+  }
+}
+
+
 /* ===== MONOGRAFIA SOFISTICADA (RELATÓRIO & PDF A4) ===== */
 .mono-report {
   background: #ffffff;
@@ -1283,205 +1415,101 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   margin: 0;
 }
 
-/* Impressão A4 consolidada (compatível com iframe isolado e impressão direta) */
+/* Impressão orgânica A4 (um único @page, sem regras conflitantes) */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 16mm 14mm;
+    margin: 12mm 12mm;
   }
   html, body {
-    background: #ffffff !important;
-    color: #1c1e1d !important;
     margin: 0 !important;
     padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow: visible !important;
   }
-  body:before {
-    display: none !important;
+  body {
+    background: #ffffff !important;
+    color: #18201c !important;
+    font-size: 10pt !important;
+    line-height: 1.58 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
-  body.printing-report > .wrap {
+  body:before,
+  .wrap,
+  .sr-topbar,
+  dialog:not(.screen-report-dialog),
+  body:not(.printing-report) dialog.screen-report-dialog {
     display: none !important;
   }
   body.printing-report dialog.screen-report-dialog[open] {
     display: block !important;
     position: static !important;
-    width: auto !important;
+    width: 100% !important;
     max-width: none !important;
     max-height: none !important;
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     background: #ffffff !important;
     overflow: visible !important;
-  }
-  body.printing-report .sr-topbar {
-    display: none !important;
   }
   body.printing-report .sr-body {
     padding: 0 !important;
     background: #ffffff !important;
   }
-  *, *::before, *::after {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .mono-report {
-    background: #ffffff !important;
-    color: #18201c !important;
-  }
-  .mono-page {
+  body.printing-report .mono-page {
     width: 100% !important;
-    min-height: 265mm !important;
+    min-height: auto !important;
     height: auto !important;
-    margin: 0 !important;
+    margin: 0 0 10mm !important;
     padding: 0 !important;
     box-shadow: none !important;
-    page-break-after: always !important;
     break-after: page !important;
-    overflow: visible !important;
-    background: #ffffff !important;
+    page-break-after: always !important;
   }
-  .mono-page .mono-frame {
-    padding: 10mm 12mm !important;
-    min-height: 265mm !important;
-    box-sizing: border-box !important;
+  body.printing-report .mono-page:last-child {
+    margin-bottom: 0 !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
   }
-  .mono-page.is-comentada {
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: auto !important;
-    max-height: none !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-  .mono-page.is-comentada .mono-frame {
-    display: block !important;
-    border: none !important;
+  body.printing-report .mono-frame {
+    border: 1px solid #8f7e5b !important;
     outline: none !important;
-    height: auto !important;
-    min-height: auto !important;
+    padding: 10mm 12mm !important;
+  }
+  body.printing-report .mono-page.is-comentada {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-frame {
+    border: none !important;
     padding: 0 !important;
   }
-  .mono-page.is-comentada .mono-header {
-    margin-bottom: 6mm !important;
-    padding-bottom: 3mm !important;
-    border-bottom: 1px solid rgba(143, 126, 91, 0.35) !important;
-  }
-  .mono-page.is-comentada .mono-footer {
-    margin-top: 8mm !important;
-    padding-top: 3mm !important;
-  }
-  .mono-page.is-comentada .mono-prose {
-    overflow: visible !important;
-    font-size: 10pt !important;
-    line-height: 1.62 !important;
+  body.printing-report .mono-prose {
+    text-align: left !important;
     hyphens: none !important;
-    -webkit-hyphens: none !important;
-    orphans: 3 !important;
-    widows: 3 !important;
   }
-  .mono-page.is-comentada .mono-prose p {
-    margin: 0 0 2.8mm !important;
-    orphans: 3 !important;
-    widows: 3 !important;
-    hyphens: none !important;
-    -webkit-hyphens: none !important;
-  }
-  .mono-page.is-comentada .mono-chapter-top {
-    margin-bottom: 4mm !important;
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-  .mono-page.is-comentada .mono-chapter-title {
-    font-size: 16pt !important;
-    margin-bottom: 2mm !important;
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-  .mono-page.is-comentada .mono-diamond-rule {
-    margin-bottom: 2.5mm !important;
-  }
-  h1, h2, h3, h4,
-  .mono-chapter-top,
-  .mono-chapter-title {
-    break-after: avoid !important;
-    page-break-after: avoid !important;
-  }
-  .mono-page.is-comentada .mono-prose p,
-  .mono-page.is-comentada blockquote,
-  .mono-page.is-comentada ul,
-  .mono-page.is-comentada ol,
-  .mono-kpi,
-  .mono-card,
-  .mono-month-card,
-  .mono-triad-card {
+  body.printing-report .mono-prose p,
+  body.printing-report blockquote,
+  body.printing-report ul,
+  body.printing-report ol {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+    orphans: 3;
+    widows: 3;
   }
-  .mono-page:last-child {
-    page-break-after: auto !important;
-    break-after: auto !important;
+  body.printing-report h1,
+  body.printing-report h2,
+  body.printing-report h3,
+  body.printing-report .mono-chapter-top {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 }
-
-
-/* Prévia com blur seguro (sem dados reais no DOM enquanto em amostra) */
-.blur-preview-wrap{
-  position:relative;
-  border-radius:14px;
-  overflow:hidden;
-  margin-top:10px;
-}
-.blur-preview-content{
-  filter:blur(7px);
-  user-select:none;
-  pointer-events:none;
-  opacity:.72;
-}
-.blur-preview-overlay{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:14px;
-  background:radial-gradient(circle, rgba(14,20,18,.52) 0%, rgba(14,20,18,.82) 100%);
-  z-index:2;
-}
-.blur-lock-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 16px;
-  border-radius:999px;
-  border:1px solid var(--gold);
-  background:rgba(20,29,25,.92);
-  color:var(--gold);
-  font-size:.74rem;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-.blur-preview-overlay p{
-  margin:0;
-  max-width:380px;
-  font-size:.82rem;
-  color:var(--pale);
-  line-height:1.45;
-}
-.blur-fake-line{
-  height:10px;
-  border-radius:6px;
-  background:rgba(236,230,217,.22);
-  margin:8px 0;
-}
-.blur-fake-line.short{width:62%}
-.blur-fake-line.mid{width:84%}
-.blur-fake-line.gold{background:rgba(203,183,141,.35);width:44%;height:12px}
 
 </style>
 </head>
@@ -1961,6 +1989,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="cta secondary" id="saveComentadaTextBtn" type="button">Salvar rascunho</button>
       <button class="cta" id="generateComentadaPdfBtn" type="button">Salvar e gerar PDF Comentado ✧</button>
+      <button class="cta secondary" id="generateServerPdfBtn" type="button">Gerar PDF no servidor (A4 exato)</button>
     </div>
     <button class="cta secondary" id="closeComentadaEditorBtn" type="button">Fechar</button>
   </div>
@@ -3452,11 +3481,7 @@ $('sendReportEmailBtn')?.addEventListener('click', () => {
 
 $('printReportPdf')?.addEventListener('click', () => {
   const reportContent = $('screenReportBody')?.innerHTML || '';
-  if (!reportContent) return;
-
-  const styles = [...document.querySelectorAll('style')].map(s => s.textContent || '').join('
-');
-  const rawTitle = (fullnameInput?.value || 'INKMAYIM-relatorio').trim();
+  if (!reportContent.trim()) return;
 
   const iframe = document.createElement('iframe');
   iframe.setAttribute('aria-hidden', 'true');
@@ -3469,56 +3494,101 @@ $('printReportPdf')?.addEventListener('click', () => {
   iframe.style.visibility = 'hidden';
   document.body.appendChild(iframe);
 
-  const iframeDoc = iframe.contentWindow?.document || iframe.contentDocument;
-  if (!iframeDoc) {
-    iframe.remove();
+  const doc = iframe.contentWindow?.document;
+  if (!doc) {
+    document.body.removeChild(iframe);
+    document.body.classList.add('printing-report');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-report'), 1200);
     return;
   }
 
-  iframeDoc.open();
-  iframeDoc.write(`<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<title>${escapeHtml(rawTitle)}</title>
-<style>
-${styles}
-html, body {
-  background: #ffffff !important;
-  color: #18201c !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
-}
-body:before { display: none !important; }
-</style>
-</head>
-<body>
-${reportContent}
-</body>
-</html>`);
-  iframeDoc.close();
+  const printStyles = `
+    @page { size: A4 portrait; margin: 12mm 12mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow: visible; background: #ffffff; color: #18201c; font-family: Georgia, 'Times New Roman', serif; }
+    .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #ffffff; color: #18201c; }
+    .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; }
+    .mono-page:last-child { break-after: auto; page-break-after: auto; }
+    .mono-frame { width: 100%; max-width: 100%; border: 1px solid #8f7e5b; padding: 8mm 10mm; display: block; background: #ffffff; overflow: visible; }
+    .mono-header { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; color: #8f7e5b; margin-bottom: 7mm; }
+    .mono-footer { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 7.5pt; letter-spacing: 0.18em; text-transform: uppercase; color: #8f7e5b; margin-top: 8mm; padding-top: 3mm; border-top: 1px solid rgba(143,126,91,0.25); }
+    .mono-cover-body { text-align: center; padding: 18mm 0; }
+    .mono-cover-emblem { width: 52mm; height: 52mm; margin: 0 auto 8mm; display: block; }
+    .mono-cover-kicker { font-family: system-ui, sans-serif; font-size: 8.5pt; letter-spacing: 0.25em; text-transform: uppercase; color: #8f7e5b; margin-bottom: 3mm; }
+    .mono-cover-name { font: 400 22pt/1.25 Georgia, serif; margin: 0 0 2mm; }
+    .mono-cover-birth { font-family: system-ui, sans-serif; font-size: 10pt; color: #5e6661; margin: 0; }
+    .mono-cover-rule { width: 32mm; height: 1px; background: #8f7e5b; margin: 7mm auto; }
+    .mono-cover-note { font: italic 10pt/1.55 Georgia, serif; color: #5e6661; max-width: 120mm; margin: 0 auto; }
+    .mono-chapter-top { text-align: center; margin-bottom: 6mm; break-after: avoid; page-break-after: avoid; }
+    .mono-big-num { font: 400 46pt/1 Georgia, serif; color: #8f7e5b; margin: 0 0 2mm; }
+    .mono-chapter-title { font: 400 17pt/1.2 Georgia, serif; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 3mm; }
+    .mono-diamond-rule { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 4mm; width: 56mm; }
+    .mono-diamond-rule::before, .mono-diamond-rule::after { content: ""; flex: 1; height: 1px; background: rgba(143,126,91,0.55); }
+    .mono-diamond-rule span { width: 6px; height: 6px; border: 1px solid #8f7e5b; transform: rotate(45deg); }
+    .mono-chapter-sub { font: italic 10.5pt/1.5 Georgia, serif; color: #3d4540; max-width: 145mm; margin: 0 auto 3mm; }
+    .mono-calc-box { display: inline-block; padding: 2mm 4mm; background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 8pt; color: #5e6661; }
+    .mono-prose { font: 400 10pt/1.68 Georgia, serif; color: #262e29; text-align: left; hyphens: none; }
+    .mono-prose p { margin: 0 0 3.2mm; break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
+    .mono-prose h1, .mono-prose h2, .mono-prose h3 { color: #8f7e5b; font-weight: 400; margin: 4.5mm 0 2mm; break-after: avoid; page-break-after: avoid; }
+    .mono-prose blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 2px solid #8f7e5b; color: #4f5752; font-style: italic; break-inside: avoid; }
+    .mono-page.is-comentada .mono-frame { border: none; padding: 0; }
+    .mono-page:not(.is-comentada) .mono-prose > p:first-of-type::first-letter,
+    .mono-page.is-comentada .mono-prose > p:first-of-type::first-letter { font-size: 2.2em; line-height: 0.95; float: left; padding-right: 5px; color: #8f7e5b; }
+    .mono-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; margin-bottom: 6mm; }
+    .mono-kpi { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm 2mm; text-align: center; }
+    .mono-kpi-label { font-family: system-ui, sans-serif; font-size: 6.5pt; text-transform: uppercase; color: #5e6661; }
+    .mono-kpi-val { font: 400 22pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1.5mm 0; }
+    .mono-kpi-calc { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #6e7570; white-space: pre-line; }
+    .mono-letters-box { padding: 4mm; background: #faf8f4; border: 1px solid #e4dccb; border-radius: 5px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5mm 4mm; }
+    .mono-word { display: flex; gap: 1.2mm; }
+    .mono-tile { width: 7mm; min-height: 10mm; border: 1px solid #dfd8c8; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mono-tile.is-vowel { border-color: #8f7e5b; background: #f5f2ec; }
+    .mono-tile b { font: 400 9pt/1.1 Georgia, serif; }
+    .mono-tile span { font-family: system-ui, sans-serif; font-size: 6.2pt; color: #8f7e5b; }
+    .mono-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
+    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+    .mono-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm; break-inside: avoid; }
+    .mono-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-card small { display: block; font-family: system-ui, sans-serif; font-size: 6.8pt; text-transform: uppercase; color: #6e7570; }
+    .mono-card b { display: block; font: 400 20pt/1.2 Georgia, serif; color: #8f7e5b; margin: 1.5mm 0; }
+    .mono-card p { font-family: system-ui, sans-serif; font-size: 7.8pt; line-height: 1.45; color: #3d4540; margin: 0; }
+    .mono-months-head { text-align: center; margin: 5mm 0 3mm; }
+    .mono-months-head h3 { font: 400 10.5pt Georgia, serif; text-transform: uppercase; margin: 0 0 1mm; }
+    .mono-months-head p { font-family: system-ui, sans-serif; font-size: 7.5pt; color: #6e7570; margin: 0; }
+    .mono-months-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+    .mono-month-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 4px; padding: 2.5mm 2mm; text-align: center; break-inside: avoid; }
+    .mono-month-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-month-card small { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #6e7570; }
+    .mono-month-card b { display: block; font: 400 14pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1mm 0; }
+    .mono-month-card span { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #3d4540; }
+    .mono-triads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+    .mono-triad-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 3.5mm; break-inside: avoid; }
+    .mono-triad-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-triad-title { font: 400 10pt Georgia, serif; margin: 0 0 1mm; }
+    .mono-triad-nums { font-family: system-ui, sans-serif; font-size: 6.8pt; letter-spacing: 0.12em; color: #8f7e5b; font-weight: 700; margin-bottom: 2mm; }
+    .mono-triad-chips { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-bottom: 2mm; }
+    .mono-triad-chip { font-family: system-ui, sans-serif; font-size: 6.5pt; padding: 1mm 1.8mm; border: 1px solid #d5ccb8; border-radius: 3px; background: #fff; }
+    .mono-triad-main { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #8f7e5b; font-weight: 600; margin: 0 0 1.5mm; }
+    .mono-triad-desc { font-family: system-ui, sans-serif; font-size: 6.8pt; line-height: 1.4; color: #3d4540; margin: 0; }
+  `;
+
+  doc.open();
+  doc.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>INKMAYIM · Relatório</title><style>${printStyles}</style></head><body>${reportContent}</body></html>`);
+  doc.close();
 
   const cleanup = () => {
     setTimeout(() => {
       if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-    }, 300);
+    }, 800);
   };
 
+  iframe.contentWindow.addEventListener('afterprint', cleanup, { once: true });
   setTimeout(() => {
-    try {
-      const win = iframe.contentWindow;
-      if (win) {
-        win.focus();
-        win.addEventListener('afterprint', cleanup, { once: true });
-        win.print();
-      }
-    } catch (err) {
-      console.error('Erro ao imprimir via iframe:', err);
-    } finally {
-      setTimeout(cleanup, 2500);
-    }
-  }, 250);
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+    setTimeout(cleanup, 4000);
+  }, 200);
 });
 
 
@@ -4626,6 +4696,71 @@ $('saveComentadaTextBtn')?.addEventListener('click', async () => {
   await saveComentadaDraft(activeComentadaOrder, $('comentadaEditorText')?.value || '');
 });
 
+$('generateServerPdfBtn')?.addEventListener('click', async () => {
+  if (!activeComentadaOrder) return;
+  const btn = $('generateServerPdfBtn');
+  const statusEl = $('comentadaEditorStatus');
+  const text = ($('comentadaEditorText')?.value || '').trim();
+
+  if (!text) {
+    if (statusEl) {
+      statusEl.classList.remove('ok');
+      statusEl.textContent = 'Escreva o texto da Leitura Comentada antes de gerar o PDF no servidor.';
+    }
+    return;
+  }
+
+  btn.disabled = true;
+  if (statusEl) {
+    statusEl.classList.add('ok');
+    statusEl.textContent = 'Salvando rascunho e gerando PDF A4 no servidor…';
+  }
+
+  try {
+    await saveComentadaDraft(activeComentadaOrder, text);
+
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session?.access_token) {
+      throw new Error('Sessão expirada. Faça login novamente no painel.');
+    }
+
+    const res = await fetch(SUPABASE_URL + '/functions/v1/generate-report-pdf', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + session.access_token,
+        'apikey': SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({
+        orderId: activeComentadaOrder.id,
+        nome: activeComentadaOrder.nome_completo || 'Cliente',
+        dataNascimento: activeComentadaOrder.data_nascimento || '',
+        mapaHtml: '',
+        leituraComentadaHtml: renderMarkdown(text)
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !data.downloadUrl) {
+      throw new Error(data.error || 'Falha ao gerar PDF no servidor.');
+    }
+
+    if (statusEl) {
+      statusEl.classList.add('ok');
+      statusEl.innerHTML = 'PDF A4 gerado com sucesso! <a href="' + escapeHtml(data.downloadUrl) + '" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Abrir / Baixar PDF</a>';
+    }
+    window.open(data.downloadUrl, '_blank', 'noopener,noreferrer');
+  } catch (err) {
+    console.error('Erro ao gerar PDF no servidor:', err);
+    if (statusEl) {
+      statusEl.classList.remove('ok');
+      statusEl.textContent = err.message || 'Erro ao gerar PDF no servidor.';
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 $('generateComentadaPdfBtn')?.addEventListener('click', async () => {
   if (!activeComentadaOrder) return;
   const text = ($('comentadaEditorText')?.value || '').trim();
@@ -4950,4 +5085,4 @@ ensureDescriptionSlots();
 Exibindo index-v6.html…
 Exibindo index-v32.html…
 Exibindo index-v32_4-atualizado.html…
-Exibindo index_ultima versao-v2.html…
+Exibindo index_ultima_versao_3-corrigido-v5.html…
