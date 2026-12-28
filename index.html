@@ -2506,7 +2506,7 @@ function renderNameBalance(name, mainNumbers = null) {
       card.innerHTML = `
         <div class="triad-head">
           <strong>${t.title}${activeList.length ? '<span class="triad-badge">Ativa</span>' : ''}</strong>
-          <span class="triad-nums">${t.nums.join(' · ')} &nbsp;·&nbsp; ${totalLetters} letra${totalLetters === 1 ? '' : 's'}</span>
+          <span class="triad-nums">${t.nums.join(' · ')}</span>
         </div>
         <div class="triad-chips">${chipsHtml}</div>
         ${mainHtml}
@@ -2525,9 +2525,8 @@ function renderNameBalance(name, mainNumbers = null) {
     <div class="cycle-label">Números Intensificados (Excessos)</div>
     <div class="cycle-value">${intensified.length ? intensified.map(x => x.n).join(', ') : 'Nenhum'}</div>
     <div class="cycle-detail">
-      <strong>Tendências muito presentes no nome que pedem equilíbrio.</strong><br>
       ${intensified.length ? 'Aparecem 3+ vezes no nome: ' + intensified.map(x => x.n + ' (' + x.count + 'x)').join(', ') + '.' : 'Nenhum número aparece 3 ou mais vezes no nome.'}<br>
-      <em>Leitura simbólica:</em> são recursos que já fluem com naturalidade, mas que, em excesso, podem se manifestar como rigidez ou desequilíbrio.
+      São recursos que já fluem com naturalidade, mas que, em excesso, podem se manifestar como rigidez ou desequilíbrio.
     </div>
   `;
 
@@ -2537,9 +2536,8 @@ function renderNameBalance(name, mainNumbers = null) {
     <div class="cycle-label">Números Ausentes (Lições)</div>
     <div class="cycle-value">${absent.length ? absent.join(', ') : 'Nenhum'}</div>
     <div class="cycle-detail">
-      <strong>Qualidades que pedem cultivo consciente ao longo da vida.</strong><br>
       ${absent.length ? 'Não aparecem no nome: ' + absent.join(', ') + '.' : 'Todos os números de 1 a 9 estão presentes no nome.'}<br>
-      <em>Leitura simbólica:</em> indicam temas menos familiares na partida — espaços abertos para aprendizagem, amadurecimento e novas escolhas.
+      Indicam temas menos familiares na partida — espaços abertos para aprendizagem, amadurecimento e novas escolhas.
     </div>
   `;
 
@@ -2930,7 +2928,7 @@ function buildOption2ReportMarkup() {
     }).join('');
     return '<div class="mono-triad-card' + (activeList.length ? ' is-active' : '') + '">' +
       '<div class="mono-triad-title">' + escapeHtml(t.title) + (activeList.length ? ' · Ativa' : '') + '</div>' +
-      '<div class="mono-triad-nums">' + t.nums.join(' · ') + ' &nbsp;|&nbsp; ' + totalLetters + ' letra' + (totalLetters === 1 ? '' : 's') + '</div>' +
+      '<div class="mono-triad-nums">' + t.nums.join(' · ') + '</div>' +
       '<div class="mono-triad-chips">' + chips + '</div>' +
       (activeList.length ? '<p class="mono-triad-main">' + escapeHtml(activeList.join(' · ')) + '</p>' : '') +
       '<p class="mono-triad-desc">' + escapeHtml(t.qualities) + '<br><br><em>' + escapeHtml(t.tip) + '</em></p>' +
@@ -3693,3 +3691,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
+Exibindo index-v6-atualizado.html…
