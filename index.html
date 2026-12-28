@@ -1092,16 +1092,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   font-style: italic;
 }
 
-.mono-page:not(.is-comentada) .mono-prose > p:first-of-type::first-letter,
-.mono-page.is-comentada .mono-prose > p:first-of-type::first-letter {
-  font-size: 2.35em;
-  line-height: 0.92;
-  float: left;
-  padding-right: 5px;
-  padding-top: 1px;
-  color: #8f7e5b;
-  font-family: Georgia, 'Times New Roman', serif;
-}
+/* Removido ::first-letter para evitar bug de espaçamento no PDF */
 
 .mono-kpis {
   display: grid;
@@ -1413,6 +1404,173 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   line-height: 1.42;
   color: #3d4540;
   margin: 0;
+}
+
+
+/* Página 2: 5 pilares em linhas horizontais (sem cards apertados) */
+.mono-kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 7mm;
+  border: 1px solid #e4dccb;
+  background: #faf8f4;
+}
+.mono-kpi-table tr {
+  border-bottom: 1px solid #e4dccb;
+}
+.mono-kpi-table tr:last-child {
+  border-bottom: none;
+}
+.mono-kpi-table tr.is-master {
+  background: #efe9dc;
+}
+.mono-kpi-table td {
+  padding: 3.6mm 4mm;
+  vertical-align: middle;
+}
+.mono-kpi-td-num {
+  width: 18mm;
+  text-align: center;
+  font: 400 24pt/1 Georgia, 'Times New Roman', serif;
+  color: #8f7e5b;
+  border-right: 1px solid #e4dccb;
+}
+.mono-kpi-td-label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8.5pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #18201c;
+  font-weight: 700;
+}
+.mono-kpi-td-calc {
+  text-align: right;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.8pt;
+  color: #5e6661;
+  white-space: nowrap;
+}
+
+/* Tira do nome em tabela fixa (nunca desalinha na exportação) */
+.mono-letters-table {
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 1.5mm 2mm;
+  table-layout: fixed;
+}
+.mono-letters-table td {
+  width: 7mm;
+  height: 11mm;
+  border: 1px solid #dfd8c8;
+  background: #ffffff;
+  border-radius: 3px;
+  text-align: center;
+  vertical-align: middle;
+  padding: 0;
+}
+.mono-letters-table td.is-spacer {
+  width: 3.5mm;
+  border: none;
+  background: transparent;
+}
+.mono-letters-table td.is-vowel {
+  border-color: #8f7e5b;
+  background: #f5f2ec;
+}
+.mono-letters-table b {
+  display: block;
+  font: 400 9.5pt/1.1 Georgia, 'Times New Roman', serif;
+  color: #18201c;
+}
+.mono-letters-table span {
+  display: block;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 6.4pt;
+  color: #8f7e5b;
+  line-height: 1.2;
+}
+
+/* Página 8: Tabela 3x4 para os 12 Meses Pessoais (ordem garantida) */
+.mono-months-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2.5mm;
+  table-layout: fixed;
+}
+.mono-months-table td {
+  background: #f5f2ec;
+  border: 1px solid #e4dccb;
+  border-radius: 5px;
+  padding: 2.8mm 2mm;
+  text-align: center;
+  vertical-align: middle;
+}
+.mono-months-table td.is-active {
+  border-color: #8f7e5b;
+  background: #efe9dc;
+}
+.mono-months-table small {
+  display: block;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 6.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6e7570;
+}
+.mono-months-table b {
+  display: block;
+  font: 400 15pt/1.15 Georgia, 'Times New Roman', serif;
+  color: #8f7e5b;
+  margin: 1mm 0;
+}
+.mono-months-table span {
+  display: block;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 6.5pt;
+  color: #3d4540;
+  line-height: 1.25;
+}
+
+/* Página 9: Tríades empilhadas em blocos horizontais de largura total */
+.mono-triads-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+  margin: 4mm 0 5mm;
+}
+.mono-triad-row {
+  background: #f5f2ec;
+  border: 1px solid #e4dccb;
+  border-radius: 6px;
+  padding: 4mm 4.5mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.mono-triad-row.is-active {
+  border-color: #8f7e5b;
+  background: #efe9dc;
+}
+.mono-triad-row-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mono-triad-row-left {
+  width: 44mm;
+  vertical-align: top;
+  padding-right: 4mm;
+  border-right: 1px solid rgba(143, 126, 91, 0.25);
+}
+.mono-triad-row-right {
+  vertical-align: top;
+  padding-left: 4mm;
+}
+.mono-prose li,
+.mono-prose h1,
+.mono-prose h2,
+.mono-prose h3,
+.mono-prose blockquote {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 /* Impressão orgânica A4 (um único @page, sem regras conflitantes) */
@@ -3308,6 +3466,12 @@ function buildOption2ReportMarkup(comentadaText = '') {
     1
   );
 
+  const lettersTableCells = words.map((w, wi) =>
+    w.map(u =>
+      '<td class="' + (u.vowel ? 'is-vowel' : '') + '"><b>' + escapeHtml(u.ch) + '</b><span>' + escapeHtml(u.num) + '</span></td>'
+    ).join('') + (wi < words.length - 1 ? '<td class="is-spacer"></td>' : '')
+  ).join('');
+
   const page2 = wrapPage(
     '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
       '<div class="mono-chapter-top">' +
@@ -3315,19 +3479,15 @@ function buildOption2ReportMarkup(comentadaText = '') {
         '<div class="mono-diamond-rule"><span></span></div>' +
         '<p class="mono-chapter-sub">Síntese dos cinco pilares numerológicos extraídos do nome completo e da data de nascimento.</p>' +
       '</div>' +
-      '<div class="mono-kpis">' + cards.map(c =>
-        '<div class="mono-kpi' + (c.master ? ' is-master' : '') + '">' +
-          '<div class="mono-kpi-label">' + escapeHtml(c.label) + '</div>' +
-          '<div class="mono-kpi-val">' + escapeHtml(c.value) + '</div>' +
-          '<div class="mono-kpi-calc">' + escapeHtml(c.calc) + '</div>' +
-        '</div>'
-      ).join('') + '</div>' +
+      '<table class="mono-kpi-table">' + cards.map(c =>
+        '<tr class="' + (c.master ? 'is-master' : '') + '">' +
+          '<td class="mono-kpi-td-num">' + escapeHtml(c.value) + '</td>' +
+          '<td class="mono-kpi-td-label">' + escapeHtml(c.label) + (c.master ? ' · Mestre' : '') + '</td>' +
+          '<td class="mono-kpi-td-calc">' + escapeHtml(String(c.calc || '').replace(/\n+/g, ' · ')) + '</td>' +
+        '</tr>'
+      ).join('') + '</table>' +
       (words.length
-        ? '<div class="mono-letters-box">' + words.map(w =>
-            '<div class="mono-word">' + w.map(u =>
-              '<div class="mono-tile' + (u.vowel ? ' is-vowel' : '') + '"><b>' + escapeHtml(u.ch) + '</b><span>' + escapeHtml(u.num) + '</span></div>'
-            ).join('') + '</div>'
-          ).join('') + '</div>'
+        ? '<div class="mono-letters-box"><table class="mono-letters-table"><tr>' + lettersTableCells + '</tr></table></div>'
         : '') +
     '</div>',
     2
@@ -3348,6 +3508,18 @@ function buildOption2ReportMarkup(comentadaText = '') {
       3 + i
     )
   ).join('');
+
+  let monthsTableRows = '';
+  for (let r = 0; r < personalMonths.length; r += 3) {
+    const slice = personalMonths.slice(r, r + 3);
+    monthsTableRows += '<tr>' + slice.map(m =>
+      '<td class="' + (m.active ? 'is-active' : '') + '">' +
+        '<small>' + escapeHtml(m.label) + '</small>' +
+        '<b>' + escapeHtml(m.val) + '</b>' +
+        '<span>' + escapeHtml(m.kw) + '</span>' +
+      '</td>'
+    ).join('') + '</tr>';
+  }
 
   const page8 = wrapPage(
     '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
@@ -3372,13 +3544,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
             '<h3>Meses Pessoais do Ciclo</h3>' +
             '<p>Do último aniversário até o próximo</p>' +
           '</div>' +
-          '<div class="mono-months-grid">' + personalMonths.map(m =>
-            '<div class="mono-month-card' + (m.active ? ' is-active' : '') + '">' +
-              '<small>' + escapeHtml(m.label) + '</small>' +
-              '<b>' + escapeHtml(m.val) + '</b>' +
-              '<span>' + escapeHtml(m.kw) + '</span>' +
-            '</div>'
-          ).join('') + '</div>'
+          '<table class="mono-months-table">' + monthsTableRows + '</table>'
         : '') +
     '</div>',
     8
@@ -3391,19 +3557,24 @@ function buildOption2ReportMarkup(comentadaText = '') {
   };
   const pdfTriadMatches = getTriadMainMatches(pdfMainNums);
   const triadsPdfHtml = TRIADS_CONFIG.map(t => {
-    const totalLetters = t.nums.reduce((sum, n) => sum + counts[n], 0);
     const activeList = pdfTriadMatches[t.id] || [];
     const chips = t.nums.map(n => {
       const c = counts[n];
       const cls = c === 0 ? ' is-absent' : c >= 3 ? ' is-excess' : '';
       return '<span class="mono-triad-chip' + cls + '">' + n + ' · ' + (c === 0 ? 'ausente' : c + 'x') + '</span>';
     }).join('');
-    return '<div class="mono-triad-card' + (activeList.length ? ' is-active' : '') + '">' +
-      '<div class="mono-triad-title">' + escapeHtml(t.title) + (activeList.length ? ' · Ativa' : '') + '</div>' +
-      '<div class="mono-triad-nums">' + t.nums.join(' · ') + '</div>' +
-      '<div class="mono-triad-chips">' + chips + '</div>' +
-      (activeList.length ? '<p class="mono-triad-main">' + escapeHtml(activeList.join(' · ')) + '</p>' : '') +
-      '<p class="mono-triad-desc">' + escapeHtml(t.qualities) + '<br><br><em>' + escapeHtml(t.tip) + '</em></p>' +
+    return '<div class="mono-triad-row' + (activeList.length ? ' is-active' : '') + '">' +
+      '<table class="mono-triad-row-table"><tr>' +
+        '<td class="mono-triad-row-left">' +
+          '<div class="mono-triad-title">' + escapeHtml(t.title) + (activeList.length ? ' · Ativa' : '') + '</div>' +
+          '<div class="mono-triad-nums">' + t.nums.join(' · ') + '</div>' +
+          '<div class="mono-triad-chips">' + chips + '</div>' +
+        '</td>' +
+        '<td class="mono-triad-row-right">' +
+          (activeList.length ? '<p class="mono-triad-main">' + escapeHtml(activeList.join(' · ')) + '</p>' : '') +
+          '<p class="mono-triad-desc">' + escapeHtml(t.qualities) + ' <em>' + escapeHtml(t.tip) + '</em></p>' +
+        '</td>' +
+      '</tr></table>' +
     '</div>';
   }).join('');
 
@@ -3412,9 +3583,9 @@ function buildOption2ReportMarkup(comentadaText = '') {
       '<div class="mono-chapter-top">' +
         '<h2 class="mono-chapter-title">Equilíbrio do Nome &amp; Tríades</h2>' +
         '<div class="mono-diamond-rule"><span></span></div>' +
-        '<p class="mono-chapter-sub">Na numerologia pitagórica, os números de 1 a 9 se organizam em três famílias: <strong>Mente (1 · 5 · 7)</strong>, <strong>Manifestação (2 · 4 · 8)</strong> e <strong>Criação (3 · 6 · 9)</strong>. Enquanto a <strong>Mente</strong> observa, analisa e intui, a <strong>Manifestação</strong> estrutura e concretiza no plano físico, e a <strong>Criação</strong> expressa, sente e conecta. Ler o nome e os três pilares principais através dessas tríades mostra em qual dimensão a sua energia atua com mais naturalidade — e onde existe espaço para integrar os demais modos de ser.</p>' +
+        '<p class="mono-chapter-sub">Na numerologia pitagórica, os números de 1 a 9 se organizam em três famílias: <strong>Mente (1 · 5 · 7)</strong>, <strong>Manifestação (2 · 4 · 8)</strong> e <strong>Criação (3 · 6 · 9)</strong>.</p>' +
       '</div>' +
-      '<div class="mono-triads-grid">' + triadsPdfHtml + '</div>' +
+      '<div class="mono-triads-stack">' + triadsPdfHtml + '</div>' +
       '<div class="mono-grid-2">' +
         '<div class="mono-card"><small>Intensificados (3+ vezes)</small><b>' + (intensified.length ? intensified.map(x => x.split(' ')[0]).join(', ') : '—') + '</b><p>' + (intensified.length ? escapeHtml(intensified.join(', ')) : 'Nenhum número aparece 3 ou mais vezes.') + '</p></div>' +
         '<div class="mono-card"><small>Ausentes</small><b>' + (absent.length ? absent.join(', ') : '—') + '</b><p>' + (absent.length ? 'Qualidades convidadas ao cultivo consciente ao longo da vida.' : 'Todos os números de 1 a 9 estão presentes no nome.') + '</p></div>' +
@@ -3533,8 +3704,7 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-prose h1, .mono-prose h2, .mono-prose h3 { color: #8f7e5b; font-weight: 400; margin: 4.5mm 0 2mm; break-after: avoid; page-break-after: avoid; }
     .mono-prose blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 2px solid #8f7e5b; color: #4f5752; font-style: italic; break-inside: avoid; }
     .mono-page.is-comentada .mono-frame { border: none; padding: 0; }
-    .mono-page:not(.is-comentada) .mono-prose > p:first-of-type::first-letter,
-    .mono-page.is-comentada .mono-prose > p:first-of-type::first-letter { font-size: 2.2em; line-height: 0.95; float: left; padding-right: 5px; color: #8f7e5b; }
+    /* Removido ::first-letter no PDF */
     .mono-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3mm; margin-bottom: 6mm; }
     .mono-kpi { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm 2mm; text-align: center; }
     .mono-kpi-label { font-family: system-ui, sans-serif; font-size: 6.5pt; text-transform: uppercase; color: #5e6661; }
@@ -3571,6 +3741,35 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-triad-chip { font-family: system-ui, sans-serif; font-size: 6.5pt; padding: 1mm 1.8mm; border: 1px solid #d5ccb8; border-radius: 3px; background: #fff; }
     .mono-triad-main { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #8f7e5b; font-weight: 600; margin: 0 0 1.5mm; }
     .mono-triad-desc { font-family: system-ui, sans-serif; font-size: 6.8pt; line-height: 1.4; color: #3d4540; margin: 0; }
+
+    .mono-kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 6mm; border: 1px solid #e4dccb; background: #faf8f4; }
+    .mono-kpi-table tr { border-bottom: 1px solid #e4dccb; }
+    .mono-kpi-table tr:last-child { border-bottom: none; }
+    .mono-kpi-table tr.is-master { background: #efe9dc; }
+    .mono-kpi-table td { padding: 3.2mm 4mm; vertical-align: middle; }
+    .mono-kpi-td-num { width: 16mm; text-align: center; font: 400 22pt/1 Georgia, serif; color: #8f7e5b; border-right: 1px solid #e4dccb; }
+    .mono-kpi-td-label { font-family: system-ui, sans-serif; font-size: 8.2pt; letter-spacing: 0.08em; text-transform: uppercase; color: #18201c; font-weight: 700; }
+    .mono-kpi-td-calc { text-align: right; font-family: system-ui, sans-serif; font-size: 7.5pt; color: #5e6661; white-space: nowrap; }
+    .mono-letters-table { margin: 0 auto; border-collapse: separate; border-spacing: 1.4mm 1.8mm; table-layout: fixed; }
+    .mono-letters-table td { width: 6.8mm; height: 10.5mm; border: 1px solid #dfd8c8; background: #fff; border-radius: 3px; text-align: center; vertical-align: middle; padding: 0; }
+    .mono-letters-table td.is-spacer { width: 3.2mm; border: none; background: transparent; }
+    .mono-letters-table td.is-vowel { border-color: #8f7e5b; background: #f5f2ec; }
+    .mono-letters-table b { display: block; font: 400 9pt/1.1 Georgia, serif; color: #18201c; }
+    .mono-letters-table span { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #8f7e5b; }
+    .mono-months-table { width: 100%; border-collapse: separate; border-spacing: 2.2mm; table-layout: fixed; }
+    .mono-months-table td { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 4px; padding: 2.5mm 2mm; text-align: center; vertical-align: middle; break-inside: avoid; }
+    .mono-months-table td.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-months-table small { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; text-transform: uppercase; color: #6e7570; }
+    .mono-months-table b { display: block; font: 400 14pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1mm 0; }
+    .mono-months-table span { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #3d4540; }
+    .mono-triads-stack { display: flex; flex-direction: column; gap: 3mm; margin: 4mm 0 5mm; }
+    .mono-triad-row { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 3.5mm 4mm; break-inside: avoid; page-break-inside: avoid; }
+    .mono-triad-row.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-triad-row-table { width: 100%; border-collapse: collapse; }
+    .mono-triad-row-left { width: 42mm; vertical-align: top; padding-right: 3.5mm; border-right: 1px solid rgba(143,126,91,0.25); }
+    .mono-triad-row-right { vertical-align: top; padding-left: 3.5mm; }
+    .mono-prose li, .mono-prose h1, .mono-prose h2, .mono-prose h3, .mono-prose blockquote { break-inside: avoid; page-break-inside: avoid; }
+
   `;
 
   doc.open();
@@ -5086,3 +5285,4 @@ Exibindo index-v6.html…
 Exibindo index-v32.html…
 Exibindo index-v32_4-atualizado.html…
 Exibindo index_ultima_versao_3-corrigido-v5.html…
+Exibindo index-v2.html…
