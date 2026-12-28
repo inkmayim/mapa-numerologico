@@ -1471,13 +1471,27 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     overflow: visible !important;
   }
   body.printing-report .mono-page.is-comentada {
-    height: auto !important;
+    height: 297mm !important;
     min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+  }
+  body.printing-report .mono-page.is-comentada .mono-frame {
+    height: 100% !important;
   }
   body.printing-report .mono-page.is-comentada .mono-prose {
-    overflow: visible !important;
+    overflow: hidden !important;
   }
-  body.printing-report .mono-page.is-comentada p,
+  body.printing-report .mono-page.is-comentada .mono-chapter-top {
+    margin-bottom: 5mm !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  body.printing-report .mono-page.is-comentada h2,
+  body.printing-report .mono-page.is-comentada h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
   body.printing-report .mono-page.is-comentada blockquote,
   body.printing-report .mono-page.is-comentada ul,
   body.printing-report .mono-page.is-comentada ol {
@@ -3287,12 +3301,36 @@ function buildOption2ReportMarkup(comentadaText = '') {
       '</div>' +
     '</section>';
 
-  function splitMarkdownIntoChunks(markdownText, maxChars = 2200) {
-    const blocks = String(markdownText || '')
+  function splitMarkdownIntoChunks(markdownText, maxChars = 1550) {
+    const rawBlocks = String(markdownText || '')
       .replace(/\r\n?/g, '\n')
       .split(/\n\s*\n/)
       .map(b => b.trim())
       .filter(Boolean);
+
+    const blocks = [];
+    for (const block of rawBlocks) {
+      if (block.length <= maxChars) {
+        blocks.push(block);
+        continue;
+      }
+      const sentences = block.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [block];
+      let part = '';
+      for (const s of sentences) {
+        const cleanS = s.trim();
+        if (!cleanS) continue;
+        if (!part) {
+          part = cleanS;
+        } else if ((part.length + 1 + cleanS.length) <= maxChars) {
+          part += ' ' + cleanS;
+        } else {
+          blocks.push(part);
+          part = cleanS;
+        }
+      }
+      if (part) blocks.push(part);
+    }
+
     const chunks = [];
     let current = '';
     for (const block of blocks) {
@@ -3439,7 +3477,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
   let comentadaPages = '';
   const cleanComentada = String(comentadaText || '').trim();
   if (cleanComentada) {
-    const chunks = splitMarkdownIntoChunks(cleanComentada, 2200);
+    const chunks = splitMarkdownIntoChunks(cleanComentada, 1550);
     comentadaPages = chunks.map((chunk, idx) => {
       const partLabel = chunks.length > 1 ? ' · Parte ' + (idx + 1) + ' de ' + chunks.length : '';
       const headerBlock = idx === 0
@@ -4939,4 +4977,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v30-atualizado.html…
+Exibindo index-v31-atualizado.html…
