@@ -1910,6 +1910,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   <div class="sr-topbar">
     <div class="sr-brand">INKMAYIM · Relatório de Tela</div>
     <div class="sr-actions">
+      <button class="sr-btn" id="sendReportEmailBtn" type="button" hidden>Enviar PDF por e-mail</button>
       <button class="sr-btn pdf-btn" id="printReportPdf" type="button">Baixar em PDF</button>
       <button class="sr-btn primary" id="closeScreenReport" type="button">Fechar</button>
     </div>
@@ -3183,6 +3184,19 @@ privacyDialog.addEventListener('click', e => {
 const screenReportDialog = $('screenReportDialog');
 let lastScreenReportHtml = '';
 let lastScreenReportFilename = 'relatorio-inkmayim.html';
+let activeReportOrder = null;
+
+function syncReportEmailButton() {
+  const btn = $('sendReportEmailBtn');
+  if (!btn) return;
+  if (!activeReportOrder || !activeReportOrder.email) {
+    btn.hidden = true;
+    return;
+  }
+  btn.hidden = false;
+  const isSent = normalizeOrderStatus(activeReportOrder) === 'enviado';
+  btn.textContent = isSent ? 'Enviar novamente por e-mail' : 'Enviar PDF por e-mail';
+}
 
 function escapeHtml(v) {
   return String(v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -3411,6 +3425,8 @@ $('savePdf')?.addEventListener('click', () => {
   }
   if (!$('results').classList.contains('show')) return;
   const bodyMarkup = buildOption2ReportMarkup();
+  activeReportOrder = null;
+  syncReportEmailButton();
   $('screenReportBody').innerHTML = bodyMarkup;
 
   const rawName = (fullnameInput.value || 'mapa-numerologico').trim();
@@ -3425,6 +3441,12 @@ $('savePdf')?.addEventListener('click', () => {
 
 $('closeScreenReport')?.addEventListener('click', () => screenReportDialog.close());
 screenReportDialog?.addEventListener('click', e => { if (e.target === screenReportDialog) screenReportDialog.close(); });
+
+$('sendReportEmailBtn')?.addEventListener('click', () => {
+  if (!activeReportOrder) return;
+  const sku = normalizeOrderSku(activeReportOrder) || 'comentada';
+  openSendEmailDialog(activeReportOrder, sku);
+});
 
 $('printReportPdf')?.addEventListener('click', () => {
   document.body.classList.add('printing-report');
@@ -4153,7 +4175,7 @@ function renderOrders() {
       const mailBtn = document.createElement('button');
       mailBtn.type = 'button';
       mailBtn.className = 'cta secondary';
-      mailBtn.textContent = 'Enviar e-mail';
+      mailBtn.textContent = stNorm === 'enviado' ? 'Enviar novamente' : 'Enviar e-mail';
       mailBtn.addEventListener('click', () => openSendEmailDialog(order, sku));
       actions.append(mailBtn);
     }
@@ -4194,6 +4216,8 @@ async function previewComentadaPdf(order) {
     await calculate();
   }
 
+  activeReportOrder = order;
+  syncReportEmailButton();
   const bodyMarkup = buildOption2ReportMarkup(text);
   $('screenReportBody').innerHTML = bodyMarkup;
 
@@ -4312,6 +4336,10 @@ $('sendResendEmailBtn')?.addEventListener('click', async () => {
     }
 
     activeSendEmailOrder.status = 'enviado';
+    if (activeReportOrder && activeReportOrder.id === activeSendEmailOrder.id) {
+      activeReportOrder.status = 'enviado';
+    }
+    syncReportEmailButton();
     renderOrders();
     if (statusEl) {
       statusEl.classList.add('ok');
@@ -4352,6 +4380,7 @@ $('confirmEmailSentBtn')?.addEventListener('click', async () => {
   if (!activeSendEmailOrder) return;
   const statusEl = $('sendEmailStatus');
   await updateOrderStatus(activeSendEmailOrder, 'enviado');
+  syncReportEmailButton();
   if (statusEl) {
     statusEl.classList.add('ok');
     statusEl.textContent = 'Pedido marcado como e-mail enviado! ✓';
@@ -4440,6 +4469,8 @@ $('generateComentadaPdfBtn')?.addEventListener('click', async () => {
 
   $('comentadaEditorDialog')?.close();
 
+  activeReportOrder = activeComentadaOrder;
+  syncReportEmailButton();
   const bodyMarkup = buildOption2ReportMarkup(text);
   $('screenReportBody').innerHTML = bodyMarkup;
 
@@ -4746,4 +4777,4 @@ ensureDescriptionSlots();
 </body>
 </html>
 Exibindo index-v6.html…
-Exibindo index-v23-atualizado.html…
+Exibindo index-v24-atualizado.html…
