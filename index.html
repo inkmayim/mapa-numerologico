@@ -2152,7 +2152,6 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="cta secondary" id="saveComentadaTextBtn" type="button">Salvar rascunho</button>
       <button class="cta" id="generateComentadaPdfBtn" type="button">Salvar e gerar PDF Comentado ✧</button>
-      <button class="cta secondary" id="generateServerPdfBtn" type="button">Gerar PDF no servidor (A4 exato)</button>
     </div>
     <button class="cta secondary" id="closeComentadaEditorBtn" type="button">Fechar</button>
   </div>
@@ -3570,28 +3569,79 @@ function buildOption2ReportMarkup(comentadaText = '') {
   let comentadaPages = '';
   const cleanComentada = String(comentadaText || '').trim();
   if (cleanComentada) {
-    comentadaPages =
-      '<section class="mono-page is-comentada">' +
+    // Divide a Leitura Comentada em blocos/parágrafos e distribui em folhas A4 individuais
+    // para que o rodapé fique ancorado exatamente no fundo de TODAS as páginas (inclusive a última).
+    const rawBlocks = cleanComentada
+      .replace(/\r\n/g, '\n')
+      .split(/\n{2,}/)
+      .map(b => b.trim())
+      .filter(Boolean);
+
+    const estimateBlockScore = (block) => {
+      const lines = block.split('\n');
+      let score = 0;
+      for (const ln of lines) {
+        const len = ln.trim().length;
+        const wrappedLines = Math.max(1, Math.ceil(len / 82));
+        score += wrappedLines + (ln.trim().startsWith('#') ? 1.5 : 0.35);
+      }
+      return score + 1.1; // espaço após parágrafo
+    };
+
+    const chunks = [];
+    let current = [];
+    let currentScore = 0;
+    const FIRST_PAGE_MAX = 25; // espaço para título + meta "Para ..."
+    const NEXT_PAGE_MAX = 32;
+
+    for (const blk of rawBlocks) {
+      const limit = chunks.length === 0 ? FIRST_PAGE_MAX : NEXT_PAGE_MAX;
+      const sc = estimateBlockScore(blk);
+      if (current.length > 0 && currentScore + sc > limit) {
+        chunks.push(current.join('\n\n'));
+        current = [blk];
+        currentScore = sc;
+      } else {
+        current.push(blk);
+        currentScore += sc;
+      }
+    }
+    if (current.length > 0) chunks.push(current.join('\n\n'));
+
+    comentadaPages = chunks.map((chunkMd, idx) => {
+      const isFirst = idx === 0;
+      const isLast = idx === chunks.length - 1;
+      const pageLabel = chunks.length > 1
+        ? 'Leitura Comentada · ' + (idx + 1) + '/' + chunks.length
+        : 'Leitura Comentada';
+      const headBlock = isFirst
+        ? '<div class="mono-chapter-top">' +
+            '<p class="mono-kicker">Síntese Pessoal</p>' +
+            '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
+            '<div class="mono-diamond-rule"><span></span></div>' +
+          '</div>' +
+          '<div class="mono-letter-meta">' +
+            '<span>Para ' + escapeHtml(displayName) + '</span>' +
+            '<span>Texto autoral</span>' +
+          '</div>'
+        : '';
+      const signBlock = isLast
+        ? '<div class="mono-letter-sign">Com cuidado,<span>INKMAYIM · Arte Ancestral</span></div>'
+        : '';
+      return '<section class="mono-page is-comentada">' +
         '<table class="mono-print-sheet">' +
           '<thead><tr><td class="mono-sheet-head"><div class="mono-header"><span>INKMAYIM</span><span>Leitura Comentada</span></div></td></tr></thead>' +
           '<tbody><tr><td class="mono-sheet-body"><div class="mono-frame">' +
             '<div class="mono-flow">' +
-              '<div class="mono-chapter-top">' +
-                '<p class="mono-kicker">Síntese Pessoal</p>' +
-                '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
-                '<div class="mono-diamond-rule"><span></span></div>' +
-              '</div>' +
-              '<div class="mono-letter-meta">' +
-                '<span>Para ' + escapeHtml(displayName) + '</span>' +
-                '<span>Texto autoral</span>' +
-              '</div>' +
-              '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
-              '<div class="mono-letter-sign">Com cuidado,<span>INKMAYIM · Arte Ancestral</span></div>' +
+              headBlock +
+              '<div class="mono-prose">' + renderMarkdown(chunkMd) + '</div>' +
+              signBlock +
             '</div>' +
           '</div></td></tr></tbody>' +
-          '<tfoot><tr><td class="mono-sheet-foot"><div class="mono-footer"><span>inkmayim.com.br</span><span>Leitura Comentada</span></div></td></tr></tfoot>' +
+          '<tfoot><tr><td class="mono-sheet-foot"><div class="mono-footer"><span>inkmayim.com.br</span><span>' + escapeHtml(pageLabel) + '</span></div></td></tr></tfoot>' +
         '</table>' +
       '</section>';
+    }).join('');
   }
 
   return '<div class="mono-report">' + page1 + page2 + chapterPages + page8 + page9 + comentadaPages + '</div>';
@@ -4603,12 +4653,34 @@ function renderOrders() {
       cancelBtn.textContent = 'Cancelar pedido';
       cancelBtn.addEventListener('click', () => updateOrderStatus(order, 'cancelado'));
       actions.append(cancelBtn);
+    } else {
+      const refundBtn = document.createElement('button');
+      refundBtn.type = 'button';
+      refundBtn.className = 'cta secondary';
+      refundBtn.textContent = 'Solicitar estorno';
+      refundBtn.addEventListener('click', () => {
+        const payId = String(order.provider_payment_id || '').trim();
+        const statusEl = $('ordersStatus');
+        if (payId && navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(payId).catch(() => {});
+        }
+        if (statusEl) {
+          statusEl.textContent = payId
+            ? 'Abrindo o Mercado Pago para estorno. ID do pagamento copiado: ' + payId
+            : 'Abrindo o painel de Atividades do Mercado Pago para solicitar o estorno.';
+        }
+        window.open('https://www.mercadopago.com.br/activities', '_blank', 'noopener,noreferrer');
+      });
+      actions.append(refundBtn);
     }
 
     const hint = document.createElement('div');
     hint.className = 'order-sent-hint';
     if (stNorm === 'cancelado') {
-      hint.textContent = 'Pedido cancelado.';
+      const payIdHint = String(order.provider_payment_id || '').trim();
+      hint.textContent = payIdHint
+        ? 'Pedido cancelado. Use "Solicitar estorno" para abrir o Mercado Pago (ID: ' + payIdHint + ').'
+        : 'Pedido cancelado. Use "Solicitar estorno" para abrir o painel do Mercado Pago.';
     } else if (stNorm === 'concluido') {
       hint.textContent = 'Entrega concluída.';
     } else if (hasOrderEmailSent(order)) {
@@ -4858,71 +4930,6 @@ $('comentadaEditorDialog')?.addEventListener('click', e => {
 $('saveComentadaTextBtn')?.addEventListener('click', async () => {
   if (!activeComentadaOrder) return;
   await saveComentadaDraft(activeComentadaOrder, $('comentadaEditorText')?.value || '');
-});
-
-$('generateServerPdfBtn')?.addEventListener('click', async () => {
-  if (!activeComentadaOrder) return;
-  const btn = $('generateServerPdfBtn');
-  const statusEl = $('comentadaEditorStatus');
-  const text = ($('comentadaEditorText')?.value || '').trim();
-
-  if (!text) {
-    if (statusEl) {
-      statusEl.classList.remove('ok');
-      statusEl.textContent = 'Escreva o texto da Leitura Comentada antes de gerar o PDF no servidor.';
-    }
-    return;
-  }
-
-  btn.disabled = true;
-  if (statusEl) {
-    statusEl.classList.add('ok');
-    statusEl.textContent = 'Salvando rascunho e gerando PDF A4 no servidor…';
-  }
-
-  try {
-    await saveComentadaDraft(activeComentadaOrder, text);
-
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session?.access_token) {
-      throw new Error('Sessão expirada. Faça login novamente no painel.');
-    }
-
-    const res = await fetch(SUPABASE_URL + '/functions/v1/generate-report-pdf', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + session.access_token,
-        'apikey': SUPABASE_PUBLISHABLE_KEY
-      },
-      body: JSON.stringify({
-        orderId: activeComentadaOrder.id,
-        nome: activeComentadaOrder.nome_completo || 'Cliente',
-        dataNascimento: activeComentadaOrder.data_nascimento || '',
-        mapaHtml: '',
-        leituraComentadaHtml: renderMarkdown(text)
-      })
-    });
-
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok || !data.downloadUrl) {
-      throw new Error(data.error || 'Falha ao gerar PDF no servidor.');
-    }
-
-    if (statusEl) {
-      statusEl.classList.add('ok');
-      statusEl.innerHTML = 'PDF A4 gerado com sucesso! <a href="' + escapeHtml(data.downloadUrl) + '" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Abrir / Baixar PDF</a>';
-    }
-    window.open(data.downloadUrl, '_blank', 'noopener,noreferrer');
-  } catch (err) {
-    console.error('Erro ao gerar PDF no servidor:', err);
-    if (statusEl) {
-      statusEl.classList.remove('ok');
-      statusEl.textContent = err.message || 'Erro ao gerar PDF no servidor.';
-    }
-  } finally {
-    btn.disabled = false;
-  }
 });
 
 $('generateComentadaPdfBtn')?.addEventListener('click', async () => {
