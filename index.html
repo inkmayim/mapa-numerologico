@@ -793,6 +793,25 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   overflow: visible;
 }
 
+.mono-print-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: transparent;
+}
+.mono-sheet-head,
+.mono-sheet-body,
+.mono-sheet-foot {
+  padding: 0;
+  vertical-align: top;
+}
+.mono-sheet-head .mono-header {
+  margin-bottom: 10mm;
+}
+.mono-sheet-foot .mono-footer {
+  margin-top: 10mm;
+}
+
 .mono-flow {
   display: block;
   width: 100%;
@@ -1410,20 +1429,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 @media print {
   @page {
     size: A4 portrait;
-    margin: 18mm 18mm 18mm 18mm;
+    margin: 0;
     background: #faf7f2;
-    @top-left { content: "INKMAYIM"; font-family: system-ui, sans-serif; font-size: 7pt; letter-spacing: 0.24em; color: #9a7038; }
-    @top-right { content: "Mapa Numerológico"; font-family: system-ui, sans-serif; font-size: 7pt; letter-spacing: 0.14em; color: #738079; text-transform: uppercase; }
-    @bottom-left { content: "inkmayim.com.br"; font-family: system-ui, sans-serif; font-size: 7.2pt; letter-spacing: 0.08em; color: #738079; }
-    @bottom-right { content: counter(page) " / " counter(pages); font-family: system-ui, sans-serif; font-size: 7.2pt; letter-spacing: 0.12em; color: #738079; }
-  }
-  @page :first {
-    margin: 22mm;
-    background: #faf7f2;
-    @top-left { content: none; }
-    @top-right { content: none; }
-    @bottom-left { content: none; }
-    @bottom-right { content: none; }
   }
   *, *::before, *::after {
     box-sizing: border-box !important;
@@ -1495,9 +1502,19 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     padding: 0 !important;
     display: block !important;
   }
+  body.printing-report .mono-page.is-cover {
+    padding: 38mm 22mm 22mm !important;
+    min-height: 296mm !important;
+  }
+  body.printing-report .mono-print-sheet thead { display: table-header-group !important; }
+  body.printing-report .mono-print-sheet tfoot { display: table-footer-group !important; }
+  body.printing-report .mono-sheet-head { padding: 14mm 18mm 8mm !important; }
+  body.printing-report .mono-sheet-body { padding: 0 18mm !important; }
+  body.printing-report .mono-sheet-foot { padding: 8mm 18mm 12mm !important; }
   body.printing-report .mono-header,
   body.printing-report .mono-footer {
-    display: none !important;
+    display: flex !important;
+    margin: 0 !important;
   }
   body.printing-report .mono-page.is-comentada {
     break-before: page !important;
@@ -3379,14 +3396,21 @@ function buildOption2ReportMarkup(comentadaText = '') {
 
   const emblemSvg = '<svg class="mono-cover-emblem" viewBox="0 0 200 200" fill="none" stroke="#9a7038" stroke-width="0.9"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="64" stroke-dasharray="2 4"/><polygon points="100,18 171,141 29,141"/><polygon points="100,182 171,59 29,59"/><circle cx="100" cy="100" r="4" fill="#9a7038"/></svg>';
 
-  const wrapPage = (inner, pageNum, extraClass = '') =>
-    '<section class="mono-page' + (extraClass ? ' ' + extraClass : '') + '">' +
-      '<div class="mono-frame">' +
-        '<div class="mono-header"><span>INKMAYIM</span><span>Mapa Numerológico</span></div>' +
-        inner +
-        '<div class="mono-footer"><span>inkmayim.com.br</span><span>' + pageNum + '</span></div>' +
-      '</div>' +
+  const wrapPage = (inner, pageNum, extraClass = '') => {
+    const isCover = String(extraClass).includes('is-cover');
+    if (isCover) {
+      return '<section class="mono-page is-cover">' +
+        '<div class="mono-frame">' + inner + '</div>' +
+      '</section>';
+    }
+    return '<section class="mono-page' + (extraClass ? ' ' + extraClass : '') + '">' +
+      '<table class="mono-print-sheet">' +
+        '<thead><tr><td class="mono-sheet-head"><div class="mono-header"><span>INKMAYIM</span><span>Mapa Numerológico</span></div></td></tr></thead>' +
+        '<tbody><tr><td class="mono-sheet-body"><div class="mono-frame">' + inner + '</div></td></tr></tbody>' +
+        '<tfoot><tr><td class="mono-sheet-foot"><div class="mono-footer"><span>inkmayim.com.br</span><span>' + pageNum + '</span></div></td></tr></tfoot>' +
+      '</table>' +
     '</section>';
+  };
 
   const page1 = wrapPage(
     '<div class="mono-cover-body">' +
@@ -3545,23 +3569,25 @@ function buildOption2ReportMarkup(comentadaText = '') {
   if (cleanComentada) {
     comentadaPages =
       '<section class="mono-page is-comentada">' +
-        '<div class="mono-frame">' +
-          '<div class="mono-header"><span>INKMAYIM</span><span>Leitura Comentada</span></div>' +
-          '<div class="mono-flow">' +
-            '<div class="mono-chapter-top">' +
-              '<p class="mono-kicker">Síntese Pessoal</p>' +
-              '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
-              '<div class="mono-diamond-rule"><span></span></div>' +
+        '<table class="mono-print-sheet">' +
+          '<thead><tr><td class="mono-sheet-head"><div class="mono-header"><span>INKMAYIM</span><span>Leitura Comentada</span></div></td></tr></thead>' +
+          '<tbody><tr><td class="mono-sheet-body"><div class="mono-frame">' +
+            '<div class="mono-flow">' +
+              '<div class="mono-chapter-top">' +
+                '<p class="mono-kicker">Síntese Pessoal</p>' +
+                '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
+                '<div class="mono-diamond-rule"><span></span></div>' +
+              '</div>' +
+              '<div class="mono-letter-meta">' +
+                '<span>Para ' + escapeHtml(displayName) + '</span>' +
+                '<span>Texto autoral</span>' +
+              '</div>' +
+              '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
+              '<div class="mono-letter-sign">Com cuidado,<span>INKMAYIM · Arte Ancestral</span></div>' +
             '</div>' +
-            '<div class="mono-letter-meta">' +
-              '<span>Para ' + escapeHtml(displayName) + '</span>' +
-              '<span>Texto autoral</span>' +
-            '</div>' +
-            '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
-            '<div class="mono-letter-sign">Com cuidado,<span>INKMAYIM · Arte Ancestral</span></div>' +
-          '</div>' +
-          '<div class="mono-footer"><span>inkmayim.com.br</span><span>Leitura Comentada</span></div>' +
-        '</div>' +
+          '</div></td></tr></tbody>' +
+          '<tfoot><tr><td class="mono-sheet-foot"><div class="mono-footer"><span>inkmayim.com.br</span><span>Leitura Comentada</span></div></td></tr></tfoot>' +
+        '</table>' +
       '</section>';
   }
 
@@ -3628,30 +3654,26 @@ $('printReportPdf')?.addEventListener('click', () => {
   const printStyles = `
     @page {
       size: A4 portrait;
-      margin: 18mm 18mm 18mm 18mm;
+      margin: 0;
       background: #faf7f2;
-      @top-left { content: "INKMAYIM"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.24em; color: #9a7038; }
-      @top-right { content: "Mapa Numerológico"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.14em; color: #738079; text-transform: uppercase; }
-      @bottom-left { content: "inkmayim.com.br"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.2pt; letter-spacing: 0.08em; color: #738079; }
-      @bottom-right { content: counter(page) " / " counter(pages); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.2pt; letter-spacing: 0.12em; color: #738079; }
-    }
-    @page :first {
-      margin: 22mm;
-      background: #faf7f2;
-      @top-left { content: none; }
-      @top-right { content: none; }
-      @bottom-left { content: none; }
-      @bottom-right { content: none; }
     }
     *, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow: visible; background: #faf7f2; color: #25362f; font-family: Georgia, 'Times New Roman', serif; font-size: 10.6pt; line-height: 1.65; }
     .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #faf7f2; color: #25362f; }
     .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; background: transparent; }
     .mono-page:last-child { break-after: auto; page-break-after: auto; }
-    .mono-page.is-cover { min-height: 252mm; padding-top: 34mm; display: block; text-align: center; }
+    .mono-page.is-cover { width: 100%; min-height: 296mm; padding: 38mm 22mm 22mm; display: block; text-align: center; background: #faf7f2; }
+    .mono-print-sheet { width: 100%; border-collapse: collapse; table-layout: fixed; background: #faf7f2; }
+    .mono-print-sheet thead { display: table-header-group; }
+    .mono-print-sheet tfoot { display: table-footer-group; }
+    .mono-sheet-head { padding: 14mm 18mm 8mm; vertical-align: bottom; }
+    .mono-sheet-body { padding: 0 18mm; vertical-align: top; }
+    .mono-sheet-foot { padding: 8mm 18mm 12mm; vertical-align: top; }
     .mono-frame { width: 100%; max-width: 100%; border: none; outline: none; padding: 0; display: block; background: transparent; overflow: visible; }
     .mono-flow { display: block; width: 100%; max-width: 100%; overflow: visible; }
-    .mono-header, .mono-footer { display: none; }
+    .mono-header { display: flex; justify-content: space-between; align-items: center; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.22em; text-transform: uppercase; color: #9a7038; margin: 0; padding: 0; }
+    .mono-header span:last-child { color: #738079; letter-spacing: 0.14em; }
+    .mono-footer { display: flex; justify-content: space-between; align-items: center; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.2pt; letter-spacing: 0.1em; color: #738079; margin: 0; padding: 0; }
     .mono-cover-body { text-align: center; padding: 10mm 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .mono-cover-top { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; letter-spacing: 0.3em; text-transform: uppercase; color: #9a7038; margin-bottom: 14mm; }
     .mono-cover-emblem { width: 44mm; height: 44mm; margin: 0 auto 14mm; display: block; }
