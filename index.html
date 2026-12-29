@@ -2238,6 +2238,39 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
         </div>
         <div class="editor-status" id="editorStatus"></div>
         <div class="editor-help">Exemplo: selecione 7 + “Significado geral do número” para cadastrar o sentido geral do 7, ou escolha uma posição específica. Depois clique em “Salvar descrição”.</div>
+
+        <div id="compatBankSection">
+        <hr class="compat-divider">
+
+        <h4>Compatibilidade · Banco dos 45 pares (Supabase)</h4>
+        <p id="compatPairsSummary">Carregando combinações salvas…</p>
+        <div class="compat-pairs-grid" id="compatPairsGrid" aria-label="Selecionar par de Lição de Vida"></div>
+
+        <div class="editor-fields">
+          <div class="editor-field">
+            <label for="compatEditA">Lição de Vida A (1–9)</label>
+            <select id="compatEditA"></select>
+          </div>
+          <div class="editor-field">
+            <label for="compatEditB">Lição de Vida B (1–9)</label>
+            <select id="compatEditB"></select>
+          </div>
+          <div class="editor-field full">
+            <label for="compatEditTitle">Título da combinação</label>
+            <input id="compatEditTitle" type="text" placeholder="Ex.: A Faísca e a Raiz">
+          </div>
+          <div class="editor-field full">
+            <label for="compatEditText">Análise da combinação (suporta Markdown básico)</label>
+            <textarea id="compatEditText" placeholder="Escreva aqui a análise desse par (pontos fortes, desafios, equilíbrio)..."></textarea>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button class="cta" id="saveCompatPairBtn" type="button">Salvar par no Supabase</button>
+          <button class="cta secondary" id="clearCompatPairBtn" type="button">Limpar campos</button>
+          <button class="cta secondary" id="refreshCompatPairsBtn" type="button">Recarregar banco</button>
+        </div>
+        <div class="editor-status" id="compatEditorStatus" role="status" aria-live="polite"></div>
+        </div>
       </section>
 
       <section class="saved-maps" id="savedMaps" hidden>
@@ -2284,7 +2317,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
             </div>
             <div class="editor-field">
               <label for="compatName1">Nome completo</label>
-              <input id="compatName1" type="text" placeholder="Ex.: Ana Silva">
+              <input id="compatName1" type="text" placeholder="EX.: ANA SILVA" style="text-transform:uppercase">
             </div>
             <div class="editor-field">
               <label for="compatDate1">Data de nascimento</label>
@@ -2300,7 +2333,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
             </div>
             <div class="editor-field">
               <label for="compatName2">Nome completo</label>
-              <input id="compatName2" type="text" placeholder="Ex.: João Costa">
+              <input id="compatName2" type="text" placeholder="EX.: JOÃO COSTA" style="text-transform:uppercase">
             </div>
             <div class="editor-field">
               <label for="compatDate2">Data de nascimento</label>
@@ -2311,41 +2344,11 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
         <div class="editor-actions">
           <button class="cta" id="calcCompatBtn" type="button">Calcular compatibilidade</button>
+          <button class="cta secondary" id="clearCompatInputsBtn" type="button">Limpar campos</button>
           <button class="cta secondary" id="openCompatReportBtn" type="button" hidden>Abrir relatório / PDF</button>
         </div>
         <div class="editor-status" id="compatCalcStatus" role="status" aria-live="polite"></div>
         <div class="compat-result" id="compatResultBox" hidden></div>
-
-        <hr class="compat-divider">
-
-        <h4>Banco dos 45 pares (Supabase)</h4>
-        <p id="compatPairsSummary">Carregando combinações salvas…</p>
-        <div class="compat-pairs-grid" id="compatPairsGrid" aria-label="Selecionar par de Lição de Vida"></div>
-
-        <div class="editor-fields">
-          <div class="editor-field">
-            <label for="compatEditA">Lição de Vida A (1–9)</label>
-            <select id="compatEditA"></select>
-          </div>
-          <div class="editor-field">
-            <label for="compatEditB">Lição de Vida B (1–9)</label>
-            <select id="compatEditB"></select>
-          </div>
-          <div class="editor-field full">
-            <label for="compatEditTitle">Título da combinação</label>
-            <input id="compatEditTitle" type="text" placeholder="Ex.: A Faísca e a Raiz">
-          </div>
-          <div class="editor-field full">
-            <label for="compatEditText">Análise da combinação (suporta Markdown básico)</label>
-            <textarea id="compatEditText" placeholder="Escreva aqui a análise desse par (pontos fortes, desafios, equilíbrio)..."></textarea>
-          </div>
-        </div>
-        <div class="editor-actions">
-          <button class="cta" id="saveCompatPairBtn" type="button">Salvar par no Supabase</button>
-          <button class="cta secondary" id="clearCompatPairBtn" type="button">Limpar campos</button>
-          <button class="cta secondary" id="refreshCompatPairsBtn" type="button">Recarregar banco</button>
-        </div>
-        <div class="editor-status" id="compatEditorStatus" role="status" aria-live="polite"></div>
       </section>
     </div>
 
@@ -5558,15 +5561,46 @@ $('compatPick1')?.addEventListener('change', e => {
   const val = e.target.value;
   if (!val) return;
   const [nm, dt] = val.split('||');
-  if ($('compatName1')) $('compatName1').value = nm || '';
+  if ($('compatName1')) $('compatName1').value = (nm || '').toLocaleUpperCase('pt-BR');
   if ($('compatDate1')) $('compatDate1').value = dt || '';
 });
 $('compatPick2')?.addEventListener('change', e => {
   const val = e.target.value;
   if (!val) return;
   const [nm, dt] = val.split('||');
-  if ($('compatName2')) $('compatName2').value = nm || '';
+  if ($('compatName2')) $('compatName2').value = (nm || '').toLocaleUpperCase('pt-BR');
   if ($('compatDate2')) $('compatDate2').value = dt || '';
+});
+
+['compatName1', 'compatName2'].forEach(id => {
+  $(id)?.addEventListener('input', e => {
+    const el = e.target;
+    const upper = el.value.toLocaleUpperCase('pt-BR');
+    if (el.value !== upper) {
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = upper;
+      if (start !== null && end !== null) {
+        try { el.setSelectionRange(start, end); } catch (_) {}
+      }
+    }
+  });
+});
+
+$('clearCompatInputsBtn')?.addEventListener('click', () => {
+  if ($('compatPick1')) $('compatPick1').value = '';
+  if ($('compatName1')) $('compatName1').value = '';
+  if ($('compatDate1')) $('compatDate1').value = '';
+  if ($('compatPick2')) $('compatPick2').value = '';
+  if ($('compatName2')) $('compatName2').value = '';
+  if ($('compatDate2')) $('compatDate2').value = '';
+  if ($('compatResultBox')) {
+    $('compatResultBox').hidden = true;
+    $('compatResultBox').innerHTML = '';
+  }
+  if ($('openCompatReportBtn')) $('openCompatReportBtn').hidden = true;
+  if ($('compatCalcStatus')) $('compatCalcStatus').textContent = 'Campos limpos.';
+  lastCompatData = null;
 });
 
 function buildCompatibilityReportMarkup(data) {
@@ -5679,8 +5713,9 @@ $('calcCompatBtn')?.addEventListener('click', async () => {
       '</div>';
     box.hidden = false;
     $('editMatchedCompatPairBtn')?.addEventListener('click', () => {
+      showAdminSection('descriptions');
       selectCompatPair(na, nb);
-      $('compatEditTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => $('compatEditTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
     });
   }
   if (pdfBtn) pdfBtn.hidden = false;
@@ -5776,6 +5811,10 @@ function showAdminSection(section) {
   }
 
   try { localStorage.setItem('inkmayim_admin_tab', section); } catch (_) {}
+  if (showDescriptions) {
+    ensureCompatSelects();
+    loadCompatPairs(false);
+  }
   if (showMaps) loadSavedMaps(true);
   if (showOrders) loadOrders();
   if (showCompat) initCompatibilityPanel();
