@@ -767,8 +767,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 /* ===== MONOGRAFIA SOFISTICADA (RELATÓRIO & PDF A4) ===== */
 .mono-report {
-  background: #ffffff;
-  color: #18201c;
+  background: #faf7f2;
+  color: #14251e;
   font-family: Georgia, 'Times New Roman', serif;
   width: 100%;
   max-width: 100%;
@@ -779,38 +779,36 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   max-width: 100%;
   min-height: 297mm;
   margin: 0 auto 24px;
-  padding: 14mm;
-  background: #ffffff;
+  padding: 20mm 22mm;
+  background: #faf7f2;
+  color: #25362f;
   box-sizing: border-box;
-  box-shadow: 0 12px 34px rgba(14, 20, 18, 0.08);
+  box-shadow: 0 10px 30px rgba(20, 37, 30, 0.08);
   display: flex;
   flex-direction: column;
 }
 
 .mono-page.is-comentada {
-  min-height: auto;
+  min-height: 297mm;
   overflow: visible;
 }
 
 .mono-frame {
   flex: 1;
-  border: 1px solid #8f7e5b;
-  outline: 1px solid #8f7e5b;
-  outline-offset: -4px;
-  padding: 14mm 16mm 12mm;
+  border: none;
+  outline: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #ffffff;
+  background: transparent;
   box-sizing: border-box;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .mono-page.is-comentada .mono-frame {
   border: none;
   outline: none;
-  padding: 14mm 16mm;
+  padding: 0;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -818,31 +816,41 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   word-break: normal;
 }
 
-.mono-page.is-comentada .mono-header {
-  padding-bottom: 3mm;
-  border-bottom: 1px solid rgba(143, 126, 91, 0.35);
-}
-
 .mono-header {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8pt;
-  letter-spacing: 0.24em;
+  font-size: 7pt;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8f7e5b;
-  margin-bottom: 10mm;
+  color: #9a7038;
+  margin-bottom: 12mm;
+}
+.mono-header span:last-child {
+  color: #738079;
+  letter-spacing: 0.14em;
+}
+.mono-page.is-cover .mono-header,
+.mono-page.is-cover .mono-footer {
+  visibility: hidden;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
 }
 
 .mono-footer {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 7.5pt;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #8f7e5b;
-  margin-top: 10mm;
-  padding-top: 4mm;
-  border-top: 1px solid rgba(143, 126, 91, 0.22);
+  font-size: 7.2pt;
+  letter-spacing: 0.1em;
+  color: #738079;
+  margin-top: 12mm;
+  padding-top: 3mm;
+  border-top: none;
 }
 
 .mono-cover-body {
@@ -852,27 +860,39 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   align-items: center;
   justify-content: center;
   text-align: center;
+  position: relative;
+}
+
+.mono-cover-top {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #9a7038;
+  margin-bottom: 16mm;
 }
 
 .mono-cover-emblem {
-  width: 58mm;
-  height: 58mm;
-  margin-bottom: 10mm;
+  width: 44mm;
+  height: 44mm;
+  margin: 0 auto 14mm;
+  display: block;
 }
 
 .mono-cover-kicker {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8.5pt;
-  letter-spacing: 0.28em;
+  font-size: 8pt;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #8f7e5b;
-  margin-bottom: 4mm;
+  color: #738079;
+  margin-bottom: 5mm;
 }
 
 .mono-cover-name {
-  font: 400 24pt/1.25 Georgia, 'Times New Roman', serif;
-  color: #18201c;
-  margin: 0 0 3mm;
+  font: 400 30pt/1.18 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.015em;
+  color: #14251e;
+  margin: 0 0 4.5mm;
   max-width: 145mm;
   overflow-wrap: break-word;
 }
@@ -880,94 +900,102 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .mono-cover-birth {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 10.5pt;
-  color: #5e6661;
+  color: #4e5d56;
   letter-spacing: 0.08em;
   margin: 0;
 }
 
 .mono-cover-rule {
-  width: 34mm;
-  height: 1px;
-  background: #8f7e5b;
-  margin: 9mm auto;
+  width: 22mm;
+  height: 0.8pt;
+  background: #9a7038;
+  margin: 12mm auto;
 }
 
 .mono-cover-note {
-  font: italic 10.5pt/1.55 Georgia, 'Times New Roman', serif;
-  color: #5e6661;
-  max-width: 120mm;
+  font: italic 11pt/1.68 Georgia, 'Times New Roman', serif;
+  color: #4e5d56;
+  max-width: 118mm;
   margin: 0;
+}
+.mono-cover-attr {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.8pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9a7038;
+  margin-top: 3.5mm;
 }
 
 .mono-chapter-top {
-  text-align: center;
-  margin-bottom: 8mm;
+  text-align: left;
+  margin: 2mm 0 8mm;
+}
+
+.mono-kicker {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a7038;
+  margin: 0 0 2.5mm;
 }
 
 .mono-big-num {
-  font: 400 56pt/1 Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
+  font: 400 50pt/0.92 Georgia, 'Times New Roman', serif;
+  color: #9a7038;
   margin: 0 0 3mm;
 }
 
 .mono-chapter-title {
-  font: 400 20pt/1.2 Georgia, 'Times New Roman', serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #18201c;
-  margin: 0 0 4mm;
+  font: 400 22pt/1.2 Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #14251e;
+  margin: 0 0 2.5mm;
 }
 
 .mono-diamond-rule {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0 auto 5mm;
-  width: 60mm;
+  display: block;
+  width: 16mm;
+  height: 0.8pt;
+  background: #9a7038;
+  margin: 4.5mm 0 0;
 }
 .mono-diamond-rule::before,
-.mono-diamond-rule::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(143, 126, 91, 0.55);
-}
+.mono-diamond-rule::after,
 .mono-diamond-rule span {
-  width: 6px;
-  height: 6px;
-  border: 1px solid #8f7e5b;
-  transform: rotate(45deg);
+  display: none;
 }
 
 .mono-chapter-sub {
-  font: italic 11.5pt/1.5 Georgia, 'Times New Roman', serif;
-  color: #3d4540;
-  max-width: 135mm;
-  margin: 0 auto 4mm;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.55;
+  color: #4e5d56;
+  max-width: 142mm;
+  margin: 0;
 }
 
 .mono-calc-box {
-  display: inline-block;
-  max-width: 100%;
-  padding: 2mm 4.5mm;
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 6px;
+  display: block;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8.5pt;
-  color: #5e6661;
-  margin-top: 2mm;
+  font-size: 8.8pt;
+  color: #738079;
+  margin-top: 3mm;
+  padding: 0;
+  background: none;
+  border: none;
   overflow-wrap: break-word;
 }
 
 .mono-prose {
   flex: 1;
   width: 100%;
-  max-width: 100%;
+  max-width: 152mm;
   box-sizing: border-box;
-  font: 400 10pt/1.68 Georgia, 'Times New Roman', serif;
-  color: #262e29;
+  font: 400 10.6pt/1.72 Georgia, 'Times New Roman', serif;
+  color: #25362f;
   text-align: left;
   overflow-wrap: break-word;
   word-break: normal;
@@ -981,319 +1009,380 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 }
 
 .mono-prose p {
-  margin: 0 0 3.8mm;
+  margin: 0 0 4.5mm;
 }
 
 .mono-prose h1, .mono-prose h2, .mono-prose h3 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  color: #8f7e5b;
-  margin: 4mm 0 2mm;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9a7038;
+  margin: 7mm 0 3mm;
 }
 
 .mono-prose ul, .mono-prose ol {
   padding-left: 5mm;
-  margin: 0 0 3.8mm;
+  margin: 0 0 4.5mm;
 }
 
 .mono-prose li {
-  margin-bottom: 1.4mm;
+  margin-bottom: 2.2mm;
 }
 
 .mono-prose blockquote {
-  margin: 3.5mm 0;
-  padding-left: 4mm;
-  border-left: 2px solid #8f7e5b;
-  color: #4f5752;
+  margin: 6mm 0;
+  padding: 0 0 0 5.5mm;
+  border-left: 1.2pt solid #9a7038;
+  color: #14251e;
   font-style: italic;
+  font-size: 11.4pt;
+  line-height: 1.6;
+}
+
+.mono-letter-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #738079;
+  padding-bottom: 3.5mm;
+  border-bottom: 0.5pt solid #ddd4c5;
+  margin: 0 0 8mm;
+}
+.mono-letter-sign {
+  margin-top: 12mm;
+  font: italic 11pt/1.5 Georgia, 'Times New Roman', serif;
+  color: #14251e;
+}
+.mono-letter-sign span {
+  display: block;
+  margin-top: 1.5mm;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-style: normal;
+  font-size: 7.4pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a7038;
+}
+
+.mono-sub-label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a7038;
+  margin: 0 0 5mm;
 }
 
 .mono-letters-box {
-  padding: 5mm;
-  background: #faf8f4;
-  border: 1px solid #e4dccb;
-  border-radius: 6px;
+  padding: 2mm 0 3mm;
+  background: transparent;
+  border: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
-  gap: 3mm 5mm;
+  gap: 6mm 10mm;
   max-width: 100%;
 }
 
 .mono-word {
   display: inline-flex;
   flex-wrap: nowrap;
-  gap: 1.4mm;
+  gap: 2.6mm;
   max-width: 100%;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .mono-tile {
-  width: 7mm;
-  min-height: 10.5mm;
-  border: 1px solid #dfd8c8;
-  background: #ffffff;
-  border-radius: 3px;
+  width: 6mm;
+  min-height: 11mm;
+  border: none;
+  border-bottom: 0.9pt solid transparent;
+  background: transparent;
+  padding-bottom: 1.6mm;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-shrink: 0;
 }
 
 .mono-tile.is-vowel {
-  border-color: #8f7e5b;
-  background: #f5f2ec;
+  border-bottom-color: #9a7038;
+  background: transparent;
 }
 
 .mono-tile b {
-  font: 400 9.2pt/1.1 Georgia, 'Times New Roman', serif;
-  color: #18201c;
+  font: 400 11.5pt/1.2 Georgia, 'Times New Roman', serif;
+  color: #14251e;
 }
 
 .mono-tile span {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.3pt;
-  color: #8f7e5b;
+  font-size: 8pt;
+  color: #9a7038;
+  margin-top: 1mm;
+}
+
+.mono-letters-legend {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 8.5pt;
+  color: #738079;
+  margin: 4mm 0 0;
 }
 
 .mono-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5mm;
-  margin-bottom: 6mm;
+  gap: 10mm;
+  margin-bottom: 7mm;
 }
 
 .mono-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4mm;
+  gap: 7mm;
+  margin-bottom: 7.5mm;
 }
 
 .mono-months-head {
-  text-align: center;
-  margin: 6mm 0 3.5mm;
+  text-align: left;
+  margin: 5mm 0 3mm;
 }
 .mono-months-head h3 {
-  font: 400 11pt/1.2 Georgia, 'Times New Roman', serif;
-  letter-spacing: 0.12em;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #18201c;
-  margin: 0 0 1.5mm;
+  color: #9a7038;
+  margin: 0 0 1mm;
 }
 .mono-months-head p {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 7.5pt;
-  color: #6e7570;
+  font-size: 8.2pt;
+  color: #738079;
   margin: 0;
 }
 
 .mono-card {
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 6px;
-  padding: 5mm;
+  background: transparent;
+  border: none;
+  border-top: 0.6pt solid #ddd4c5;
+  border-radius: 0;
+  padding: 2.8mm 0 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .mono-card.is-active {
-  border-color: #8f7e5b;
-  background: #efe9dc;
+  border-top: 1.6pt solid #9a7038;
+  background: transparent;
 }
 
 .mono-card small {
   display: block;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 7pt;
-  letter-spacing: 0.08em;
+  font-size: 7.4pt;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6e7570;
+  color: #738079;
+}
+.mono-card.is-active small {
+  color: #9a7038;
 }
 
 .mono-card b {
   display: block;
-  font: 400 24pt/1.2 Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
-  margin: 2mm 0;
+  font: 400 22pt/1.12 Georgia, 'Times New Roman', serif;
+  color: #14251e;
+  margin: 1.8mm 0 1.4mm;
+}
+.mono-card.is-active b {
+  color: #9a7038;
 }
 
 .mono-card p {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8pt;
-  line-height: 1.45;
-  color: #3d4540;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  color: #4e5d56;
   margin: 0;
   overflow-wrap: break-word;
 }
 
 .mono-triad-title {
-  font: 400 10.5pt/1.2 Georgia, 'Times New Roman', serif;
-  color: #18201c;
+  font: 400 15pt/1.2 Georgia, 'Times New Roman', serif;
+  color: #14251e;
   margin: 0 0 1mm;
 }
 .mono-triad-nums {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 7pt;
-  letter-spacing: 0.14em;
+  font-size: 7.8pt;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8f7e5b;
-  font-weight: 700;
-  margin-bottom: 2.5mm;
+  color: #9a7038;
+  font-weight: 600;
+  margin-bottom: 2.2mm;
 }
 .mono-triad-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5mm;
-  margin-bottom: 2.5mm;
+  gap: 1.2mm 2.8mm;
+  margin-bottom: 0;
 }
 .mono-triad-chip {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.8pt;
-  padding: 1mm 2mm;
-  border: 1px solid #d5ccb8;
-  border-radius: 4px;
-  background: #ffffff;
-  color: #3d4540;
+  font-size: 8.4pt;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #4e5d56;
 }
 .mono-triad-chip.is-absent {
-  border-style: dashed;
-  opacity: 0.55;
+  border: none;
+  opacity: 0.65;
 }
 .mono-triad-chip.is-excess {
-  border-color: #8f7e5b;
-  background: #f5f2ec;
-  color: #18201c;
-  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #14251e;
+  font-weight: 700;
 }
 .mono-triad-main {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.6pt;
-  color: #8f7e5b;
+  font-size: 8.6pt;
+  color: #9a7038;
   font-weight: 600;
-  margin: 0 0 2mm;
+  margin: 0 0 1.8mm;
 }
 .mono-triad-desc {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.9pt;
-  line-height: 1.42;
-  color: #3d4540;
+  font: 400 10pt/1.62 Georgia, 'Times New Roman', serif;
+  color: #25362f;
   margin: 0;
 }
 
-/* Página 2: 5 pilares em linhas horizontais */
+/* Página 2: 5 pilares em linhas limpas sem caixa */
 .mono-kpi-table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 7mm;
-  border: 1px solid #e4dccb;
-  background: #faf8f4;
+  margin: 3mm 0 11mm;
+  border: none;
+  border-top: 0.5pt solid #ddd4c5;
+  background: transparent;
   table-layout: fixed;
 }
 .mono-kpi-table tr {
-  border-bottom: 1px solid #e4dccb;
+  border-bottom: 0.5pt solid #ddd4c5;
   break-inside: avoid;
   page-break-inside: avoid;
 }
-.mono-kpi-table tr:last-child {
-  border-bottom: none;
-}
 .mono-kpi-table tr.is-master {
-  background: #efe9dc;
+  background: #f0ebe1;
 }
 .mono-kpi-table td {
-  padding: 3.6mm 4mm;
-  vertical-align: middle;
+  padding: 4.8mm 2mm;
+  vertical-align: baseline;
 }
 .mono-kpi-td-num {
   width: 18mm;
-  text-align: center;
+  text-align: left;
   font: 400 24pt/1 Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
-  border-right: 1px solid #e4dccb;
+  color: #9a7038;
+  border-right: none;
 }
 .mono-kpi-td-label {
-  width: 48mm;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 8.5pt;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #18201c;
-  font-weight: 700;
+  width: 60mm;
+  font: 400 12pt/1.3 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #14251e;
 }
 .mono-kpi-td-calc {
   text-align: right;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 7.6pt;
+  font-size: 8.8pt;
   line-height: 1.4;
-  color: #5e6661;
+  color: #4e5d56;
   overflow-wrap: break-word;
   word-break: normal;
 }
 
-/* Página 8: Tabela 3x4 para os 12 Meses Pessoais (ordem garantida) */
+/* Tabela 3x4 para os 12 Meses Pessoais (grade aberta com fios superiores) */
 .mono-months-table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 2.5mm;
+  border-collapse: collapse;
+  margin-top: 2mm;
   table-layout: fixed;
 }
 .mono-months-table td {
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 5px;
-  padding: 2.8mm 2mm;
-  text-align: center;
-  vertical-align: middle;
+  background: transparent;
+  border: none;
+  border-top: 0.5pt solid #ddd4c5;
+  padding: 3.1mm 3mm;
+  text-align: left;
+  vertical-align: top;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 .mono-months-table td.is-active {
-  border-color: #8f7e5b;
-  background: #efe9dc;
+  border-top: 1.6pt solid #9a7038;
+  background: #f0ebe1;
 }
 .mono-months-table small {
   display: block;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.5pt;
-  letter-spacing: 0.06em;
+  font-size: 7.4pt;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #6e7570;
+  color: #738079;
+}
+.mono-months-table td.is-active small {
+  color: #9a7038;
 }
 .mono-months-table b {
   display: block;
-  font: 400 15pt/1.15 Georgia, 'Times New Roman', serif;
-  color: #8f7e5b;
+  font: 400 15.5pt/1.15 Georgia, 'Times New Roman', serif;
+  color: #14251e;
   margin: 1mm 0;
+}
+.mono-months-table td.is-active b {
+  color: #9a7038;
 }
 .mono-months-table span {
   display: block;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 6.5pt;
-  color: #3d4540;
+  font-size: 8.4pt;
+  color: #4e5d56;
   line-height: 1.25;
 }
 
-/* Página 9: Tríades empilhadas em blocos horizontais de largura total */
+/* Tríades em linhas limpas sem bordas */
 .mono-triads-stack {
   display: flex;
   flex-direction: column;
-  gap: 3.5mm;
-  margin: 4mm 0 5mm;
+  gap: 0;
+  margin: 2mm 0 8mm;
+  border-top: 0.5pt solid #ddd4c5;
 }
 .mono-triad-row {
-  background: #f5f2ec;
-  border: 1px solid #e4dccb;
-  border-radius: 6px;
-  padding: 4mm 4.5mm;
+  background: transparent;
+  border: none;
+  border-bottom: 0.5pt solid #ddd4c5;
+  border-radius: 0;
+  padding: 6mm 0;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 .mono-triad-row.is-active {
-  border-color: #8f7e5b;
-  background: #efe9dc;
+  background: transparent;
 }
 .mono-triad-row-table {
   width: 100%;
@@ -1301,21 +1390,34 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   table-layout: fixed;
 }
 .mono-triad-row-left {
-  width: 44mm;
+  width: 48mm;
   vertical-align: top;
-  padding-right: 4mm;
-  border-right: 1px solid rgba(143, 126, 91, 0.25);
+  padding-right: 6mm;
+  border-right: none;
 }
 .mono-triad-row-right {
   vertical-align: top;
-  padding-left: 4mm;
+  padding-left: 0;
 }
 
 /* Impressão / Exportação PDF A4 consolidada (sem blocos conflitantes) */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm;
+    margin: 22mm 22mm 22mm 22mm;
+    background: #faf7f2;
+    @top-left { content: "INKMAYIM"; font-family: system-ui, sans-serif; font-size: 7pt; letter-spacing: 0.24em; color: #9a7038; }
+    @top-right { content: "Mapa Numerológico"; font-family: system-ui, sans-serif; font-size: 7pt; letter-spacing: 0.14em; color: #738079; text-transform: uppercase; }
+    @bottom-left { content: "inkmayim.com.br"; font-family: system-ui, sans-serif; font-size: 7.2pt; letter-spacing: 0.08em; color: #738079; }
+    @bottom-right { content: counter(page) " / " counter(pages); font-family: system-ui, sans-serif; font-size: 7.2pt; letter-spacing: 0.12em; color: #738079; }
+  }
+  @page :first {
+    margin: 22mm;
+    background: #faf7f2;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
   }
   *, *::before, *::after {
     box-sizing: border-box !important;
@@ -1328,10 +1430,10 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     width: 100% !important;
     max-width: 100% !important;
     overflow: visible !important;
-    background: #ffffff !important;
-    color: #18201c !important;
-    font-size: 10pt !important;
-    line-height: 1.58 !important;
+    background: #faf7f2 !important;
+    color: #25362f !important;
+    font-size: 10.6pt !important;
+    line-height: 1.65 !important;
   }
   body::before {
     display: none !important;
@@ -1359,7 +1461,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   }
   body.printing-report .sr-body {
     padding: 0 !important;
-    background: #ffffff !important;
+    background: #faf7f2 !important;
   }
   body.printing-report .mono-page {
     width: 100% !important;
@@ -1378,10 +1480,14 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     page-break-after: auto !important;
   }
   body.printing-report .mono-frame {
-    border: 1px solid #8f7e5b !important;
+    border: none !important;
     outline: none !important;
-    padding: 8mm 10mm !important;
+    padding: 0 !important;
     display: block !important;
+  }
+  body.printing-report .mono-header,
+  body.printing-report .mono-footer {
+    display: none !important;
   }
   body.printing-report .mono-page.is-comentada {
     break-before: page !important;
@@ -3261,27 +3367,30 @@ function buildOption2ReportMarkup(comentadaText = '') {
     if (counts[n] === 0) absent.push(n);
   }
 
-  const emblemSvg = '<svg class="mono-cover-emblem" viewBox="0 0 200 200" fill="none" stroke="#8f7e5b" stroke-width="0.9"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70" stroke-dasharray="2 3"/><circle cx="100" cy="100" r="48"/><polygon points="100,14 174,143 26,143"/><polygon points="100,186 174,57 26,57"/><circle cx="100" cy="100" r="8" fill="#8f7e5b" fill-opacity="0.16"/></svg>';
+  const emblemSvg = '<svg class="mono-cover-emblem" viewBox="0 0 200 200" fill="none" stroke="#9a7038" stroke-width="0.9"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="64" stroke-dasharray="2 4"/><polygon points="100,18 171,141 29,141"/><polygon points="100,182 171,59 29,59"/><circle cx="100" cy="100" r="4" fill="#9a7038"/></svg>';
 
   const wrapPage = (inner, pageNum, extraClass = '') =>
     '<section class="mono-page' + (extraClass ? ' ' + extraClass : '') + '">' +
       '<div class="mono-frame">' +
-        '<div class="mono-header">INKMAYIM · LEITURA NUMEROLÓGICA</div>' +
+        '<div class="mono-header"><span>INKMAYIM</span><span>Mapa Numerológico</span></div>' +
         inner +
-        '<div class="mono-footer">INKMAYIM.COM.BR · PÁGINA ' + pageNum + '</div>' +
+        '<div class="mono-footer"><span>inkmayim.com.br</span><span>' + pageNum + '</span></div>' +
       '</div>' +
     '</section>';
 
   const page1 = wrapPage(
     '<div class="mono-cover-body">' +
+      '<div class="mono-cover-top">INKMAYIM</div>' +
       emblemSvg +
-      '<div class="mono-cover-kicker">MAPA NUMEROLÓGICO PITAGÓRICO</div>' +
+      '<div class="mono-cover-kicker">Mapa Numerológico Pitagórico</div>' +
       '<h1 class="mono-cover-name">' + escapeHtml(displayName) + '</h1>' +
       (displayBirth ? '<p class="mono-cover-birth">' + escapeHtml(displayBirth) + '</p>' : '') +
       '<div class="mono-cover-rule"></div>' +
       '<p class="mono-cover-note">“A evolução é a lei da vida; o Número é a lei do universo; a Unidade é a lei de Deus.”</p>' +
+      '<p class="mono-cover-attr">Atribuída a Pitágoras</p>' +
     '</div>',
-    1
+    1,
+    'is-cover'
   );
 
   // Palavras agrupadas em flex-wrap para nunca ultrapassar a largura A4 em nomes longos
@@ -3294,11 +3403,12 @@ function buildOption2ReportMarkup(comentadaText = '') {
   ).join('');
 
   const page2 = wrapPage(
-    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+    '<div style="flex:1;display:flex;flex-direction:column;">' +
       '<div class="mono-chapter-top">' +
+        '<p class="mono-kicker">Síntese</p>' +
         '<h2 class="mono-chapter-title">O Mapa em Números</h2>' +
+        '<p class="mono-chapter-sub">Os cinco pilares extraídos do nome completo de registro e da data de nascimento.</p>' +
         '<div class="mono-diamond-rule"><span></span></div>' +
-        '<p class="mono-chapter-sub">Síntese dos cinco pilares numerológicos extraídos do nome completo e da data de nascimento.</p>' +
       '</div>' +
       '<table class="mono-kpi-table">' + cards.map(c =>
         '<tr class="' + (c.master ? 'is-master' : '') + '">' +
@@ -3308,7 +3418,9 @@ function buildOption2ReportMarkup(comentadaText = '') {
         '</tr>'
       ).join('') + '</table>' +
       (words.length
-        ? '<div class="mono-letters-box">' + lettersWordsHtml + '</div>'
+        ? '<p class="mono-sub-label">Correspondência pitagórica das letras</p>' +
+          '<div class="mono-letters-box">' + lettersWordsHtml + '</div>' +
+          '<p class="mono-letters-legend">Vogais sublinhadas em bronze (Número da Alma). Consoantes sem sublinhado (Personalidade Exterior).</p>'
         : '') +
     '</div>',
     2
@@ -3318,11 +3430,12 @@ function buildOption2ReportMarkup(comentadaText = '') {
     wrapPage(
       '<div style="flex:1;display:flex;flex-direction:column;">' +
         '<div class="mono-chapter-top">' +
+          '<p class="mono-kicker">Leitura</p>' +
           '<div class="mono-big-num">' + escapeHtml(r.number) + '</div>' +
           '<h2 class="mono-chapter-title">' + escapeHtml(r.title) + '</h2>' +
-          '<div class="mono-diamond-rule"><span></span></div>' +
           '<p class="mono-chapter-sub">' + escapeHtml(r.sub) + '</p>' +
           (r.calc ? '<div class="mono-calc-box">' + escapeHtml(r.calc) + '</div>' : '') +
+          '<div class="mono-diamond-rule"><span></span></div>' +
         '</div>' +
         '<div class="mono-prose">' + r.bodyHtml + '</div>' +
       '</div>',
@@ -3343,21 +3456,22 @@ function buildOption2ReportMarkup(comentadaText = '') {
   }
 
   const page8 = wrapPage(
-    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+    '<div style="flex:1;display:flex;flex-direction:column;">' +
       '<div class="mono-chapter-top">' +
+        '<p class="mono-kicker">Momento Atual</p>' +
         '<h2 class="mono-chapter-title">Ciclos Pessoais</h2>' +
-        '<div class="mono-diamond-rule"><span></span></div>' +
         '<p class="mono-chapter-sub">' + escapeHtml($('cycleDates').textContent || '') + '</p>' +
+        '<div class="mono-diamond-rule"><span></span></div>' +
       '</div>' +
-      '<div class="mono-grid-2">' + cycles.map(c =>
-        '<div class="mono-card"><small>' + escapeHtml(c.label) + '</small><b>' + escapeHtml(c.val) + '</b><p>' + escapeHtml(c.desc) + '</p></div>'
+      '<div class="mono-grid-2">' + cycles.map((c, idx) =>
+        '<div class="mono-card' + (idx === 0 ? ' is-active' : '') + '"><small>' + escapeHtml(c.label) + '</small><b>' + escapeHtml(c.val) + '</b><p>' + escapeHtml(c.desc) + '</p></div>'
       ).join('') + '</div>' +
       '<div class="mono-grid-3">' + periods.map(p =>
         '<div class="mono-card' + (p.active ? ' is-active' : '') + '">' +
-          '<small>' + escapeHtml(p.title) + (p.active ? ' · ATUAL' : '') + '</small>' +
+          '<small>' + escapeHtml(p.title) + (p.active ? ' · Atual' : '') + '</small>' +
           '<b>' + escapeHtml(p.val) + '</b>' +
-          '<p style="margin-bottom:2mm;">' + escapeHtml(p.dates) + '</p>' +
-          '<p style="color:#8f7e5b;">' + escapeHtml(p.kw) + '</p>' +
+          '<p style="margin-bottom:1.5mm;">' + escapeHtml(p.dates) + '</p>' +
+          '<p>' + escapeHtml(p.kw) + '</p>' +
         '</div>'
       ).join('') + '</div>' +
       (personalMonths.length
@@ -3382,17 +3496,17 @@ function buildOption2ReportMarkup(comentadaText = '') {
     const chips = t.nums.map(n => {
       const c = counts[n];
       const cls = c === 0 ? ' is-absent' : c >= 3 ? ' is-excess' : '';
-      return '<span class="mono-triad-chip' + cls + '">' + n + ' · ' + (c === 0 ? 'ausente' : c + 'x') + '</span>';
+      return '<span class="mono-triad-chip' + cls + '">' + n + ' (' + (c === 0 ? 'ausente' : c + '×') + ')</span>';
     }).join('');
     return '<div class="mono-triad-row' + (activeList.length ? ' is-active' : '') + '">' +
       '<table class="mono-triad-row-table"><tr>' +
         '<td class="mono-triad-row-left">' +
-          '<div class="mono-triad-title">' + escapeHtml(t.title) + (activeList.length ? ' · Ativa' : '') + '</div>' +
+          '<div class="mono-triad-title">' + escapeHtml(t.title) + '</div>' +
           '<div class="mono-triad-nums">' + t.nums.join(' · ') + '</div>' +
           '<div class="mono-triad-chips">' + chips + '</div>' +
         '</td>' +
         '<td class="mono-triad-row-right">' +
-          (activeList.length ? '<p class="mono-triad-main">' + escapeHtml(activeList.join(' · ')) + '</p>' : '') +
+          (activeList.length ? '<p class="mono-triad-main">Ativa em: ' + escapeHtml(activeList.join(' · ')) + '</p>' : '') +
           '<p class="mono-triad-desc">' + escapeHtml(t.qualities) + ' <em>' + escapeHtml(t.tip) + '</em></p>' +
         '</td>' +
       '</tr></table>' +
@@ -3400,16 +3514,17 @@ function buildOption2ReportMarkup(comentadaText = '') {
   }).join('');
 
   const page9 = wrapPage(
-    '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+    '<div style="flex:1;display:flex;flex-direction:column;">' +
       '<div class="mono-chapter-top">' +
+        '<p class="mono-kicker">Frequência</p>' +
         '<h2 class="mono-chapter-title">Equilíbrio do Nome &amp; Tríades</h2>' +
+        '<p class="mono-chapter-sub">Distribuição entre Mente (1 · 5 · 7), Manifestação (2 · 4 · 8) e Criação (3 · 6 · 9).</p>' +
         '<div class="mono-diamond-rule"><span></span></div>' +
-        '<p class="mono-chapter-sub">Na numerologia pitagórica, os números de 1 a 9 se organizam em três famílias: <strong>Mente (1 · 5 · 7)</strong>, <strong>Manifestação (2 · 4 · 8)</strong> e <strong>Criação (3 · 6 · 9)</strong>.</p>' +
       '</div>' +
       '<div class="mono-triads-stack">' + triadsPdfHtml + '</div>' +
-      '<div class="mono-grid-2">' +
+      '<div class="mono-grid-2" style="margin-top:6mm;">' +
         '<div class="mono-card"><small>Intensificados (3+ vezes)</small><b>' + (intensified.length ? intensified.map(x => x.split(' ')[0]).join(', ') : '—') + '</b><p>' + (intensified.length ? escapeHtml(intensified.join(', ')) : 'Nenhum número aparece 3 ou mais vezes.') + '</p></div>' +
-        '<div class="mono-card"><small>Ausentes</small><b>' + (absent.length ? absent.join(', ') : '—') + '</b><p>' + (absent.length ? 'Qualidades convidadas ao cultivo consciente ao longo da vida.' : 'Todos os números de 1 a 9 estão presentes no nome.') + '</p></div>' +
+        '<div class="mono-card"><small>Ausentes (lições)</small><b>' + (absent.length ? absent.join(', ') : '—') + '</b><p>' + (absent.length ? 'Qualidades convidadas ao cultivo consciente ao longo da jornada.' : 'Todos os números de 1 a 9 estão presentes no nome.') + '</p></div>' +
       '</div>' +
     '</div>',
     9
@@ -3421,14 +3536,21 @@ function buildOption2ReportMarkup(comentadaText = '') {
     comentadaPages =
       '<section class="mono-page is-comentada">' +
         '<div class="mono-frame">' +
-          '<div class="mono-header">INKMAYIM · LEITURA COMENTADA</div>' +
-          '<div class="mono-chapter-top">' +
-            '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
-            '<div class="mono-diamond-rule"><span></span></div>' +
-            '<p class="mono-chapter-sub">Estudo autoral cruzando seus números, tríades e ciclos atuais.</p>' +
+          '<div class="mono-header"><span>INKMAYIM</span><span>Leitura Comentada</span></div>' +
+          '<div style="flex:1;display:flex;flex-direction:column;">' +
+            '<div class="mono-chapter-top">' +
+              '<p class="mono-kicker">Síntese Pessoal</p>' +
+              '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
+              '<div class="mono-diamond-rule"><span></span></div>' +
+            '</div>' +
+            '<div class="mono-letter-meta">' +
+              '<span>Para ' + escapeHtml(displayName) + '</span>' +
+              '<span>Texto autoral</span>' +
+            '</div>' +
+            '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
+            '<div class="mono-letter-sign">Com cuidado,<span>INKMAYIM · Arte Ancestral</span></div>' +
           '</div>' +
-          '<div class="mono-prose">' + renderMarkdown(cleanComentada) + '</div>' +
-          '<div class="mono-footer">INKMAYIM.COM.BR · LEITURA COMENTADA</div>' +
+          '<div class="mono-footer"><span>inkmayim.com.br</span><span>Leitura Comentada</span></div>' +
         '</div>' +
       '</section>';
   }
@@ -3493,84 +3615,107 @@ $('printReportPdf')?.addEventListener('click', () => {
   }
 
   const printStyles = `
-    @page { size: A4 portrait; margin: 12mm; }
+    @page {
+      size: A4 portrait;
+      margin: 22mm 22mm 22mm 22mm;
+      background: #faf7f2;
+      @top-left { content: "INKMAYIM"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.24em; color: #9a7038; }
+      @top-right { content: "Mapa Numerológico"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.14em; color: #738079; text-transform: uppercase; }
+      @bottom-left { content: "inkmayim.com.br"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.2pt; letter-spacing: 0.08em; color: #738079; }
+      @bottom-right { content: counter(page) " / " counter(pages); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.2pt; letter-spacing: 0.12em; color: #738079; }
+    }
+    @page :first {
+      margin: 22mm;
+      background: #faf7f2;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
     *, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow: visible; background: #ffffff; color: #18201c; font-family: Georgia, 'Times New Roman', serif; }
-    .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #ffffff; color: #18201c; }
-    .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow: visible; background: #faf7f2; color: #25362f; font-family: Georgia, 'Times New Roman', serif; font-size: 10.6pt; line-height: 1.65; }
+    .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #faf7f2; color: #25362f; }
+    .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; background: transparent; }
     .mono-page:last-child { break-after: auto; page-break-after: auto; }
-    .mono-frame { width: 100%; max-width: 100%; border: 1px solid #8f7e5b; padding: 8mm 10mm; display: block; background: #ffffff; overflow: visible; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    .mono-header { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase; color: #8f7e5b; margin-bottom: 7mm; }
-    .mono-footer { text-align: center; font-family: system-ui, -apple-system, sans-serif; font-size: 7.5pt; letter-spacing: 0.18em; text-transform: uppercase; color: #8f7e5b; margin-top: 8mm; padding-top: 3mm; border-top: 1px solid rgba(143,126,91,0.25); }
-    .mono-cover-body { text-align: center; padding: 26mm 0 18mm; }
-    .mono-cover-emblem { width: 52mm; height: 52mm; margin: 0 auto 8mm; display: block; }
-    .mono-cover-kicker { font-family: system-ui, sans-serif; font-size: 8.5pt; letter-spacing: 0.25em; text-transform: uppercase; color: #8f7e5b; margin-bottom: 3mm; }
-    .mono-cover-name { font: 400 22pt/1.25 Georgia, serif; margin: 0 auto 2mm; max-width: 150mm; overflow-wrap: break-word; }
-    .mono-cover-birth { font-family: system-ui, sans-serif; font-size: 10pt; color: #5e6661; margin: 0; }
-    .mono-cover-rule { width: 32mm; height: 1px; background: #8f7e5b; margin: 7mm auto; }
-    .mono-cover-note { font: italic 10pt/1.55 Georgia, serif; color: #5e6661; max-width: 120mm; margin: 0 auto; }
-    .mono-chapter-top { text-align: center; margin-bottom: 6mm; break-after: avoid; page-break-after: avoid; }
-    .mono-big-num { font: 400 46pt/1 Georgia, serif; color: #8f7e5b; margin: 0 0 2mm; }
-    .mono-chapter-title { font: 400 17pt/1.2 Georgia, serif; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 3mm; }
-    .mono-diamond-rule { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 4mm; width: 56mm; }
-    .mono-diamond-rule::before, .mono-diamond-rule::after { content: ""; flex: 1; height: 1px; background: rgba(143,126,91,0.55); }
-    .mono-diamond-rule span { width: 6px; height: 6px; border: 1px solid #8f7e5b; transform: rotate(45deg); }
-    .mono-chapter-sub { font: italic 10.5pt/1.5 Georgia, serif; color: #3d4540; max-width: 145mm; margin: 0 auto 3mm; }
-    .mono-calc-box { display: inline-block; max-width: 100%; padding: 2mm 4mm; background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; font-family: system-ui, sans-serif; font-size: 8pt; color: #5e6661; overflow-wrap: break-word; }
-    .mono-prose { width: 100%; max-width: 100%; font: 400 9.6pt/1.62 Georgia, serif; color: #262e29; text-align: left; hyphens: none; overflow-wrap: break-word; word-break: normal; }
-    .mono-prose p { margin: 0 0 3mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
-    .mono-prose ul, .mono-prose ol { margin: 0 0 3mm; padding-left: 5.5mm; max-width: 100%; }
-    .mono-prose li { margin-bottom: 1.5mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; overflow-wrap: break-word; }
+    .mono-page.is-cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+    .mono-frame { width: 100%; max-width: 100%; border: none; outline: none; padding: 0; display: block; background: transparent; overflow: visible; }
+    .mono-header, .mono-footer { display: none; }
+    .mono-cover-body { text-align: center; padding: 10mm 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mono-cover-top { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; letter-spacing: 0.3em; text-transform: uppercase; color: #9a7038; margin-bottom: 14mm; }
+    .mono-cover-emblem { width: 44mm; height: 44mm; margin: 0 auto 14mm; display: block; }
+    .mono-cover-kicker { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8pt; letter-spacing: 0.24em; text-transform: uppercase; color: #738079; margin-bottom: 5mm; }
+    .mono-cover-name { font: 400 32pt/1.18 Georgia, serif; letter-spacing: -0.015em; color: #14251e; margin: 0 auto 4.5mm; max-width: 142mm; overflow-wrap: break-word; }
+    .mono-cover-birth { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10.5pt; letter-spacing: 0.08em; color: #4e5d56; margin: 0; }
+    .mono-cover-rule { width: 22mm; height: 0.8pt; background: #9a7038; margin: 13mm auto; }
+    .mono-cover-note { font: italic 11pt/1.68 Georgia, serif; color: #4e5d56; max-width: 116mm; margin: 0 auto; }
+    .mono-cover-attr { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.8pt; letter-spacing: 0.16em; text-transform: uppercase; color: #9a7038; margin-top: 3.5mm; }
+    .mono-chapter-top { text-align: left; margin: 2mm 0 8mm; break-after: avoid; page-break-after: avoid; }
+    .mono-kicker { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: #9a7038; margin: 0 0 2.5mm; }
+    .mono-big-num { font: 400 52pt/0.92 Georgia, serif; color: #9a7038; margin: 0 0 3mm; }
+    .mono-chapter-title { font: 400 23pt/1.2 Georgia, serif; letter-spacing: -0.01em; text-transform: none; color: #14251e; margin: 0 0 2.5mm; }
+    .mono-diamond-rule { display: block; width: 16mm; height: 0.8pt; background: #9a7038; margin: 4.5mm 0 0; }
+    .mono-diamond-rule::before, .mono-diamond-rule::after, .mono-diamond-rule span { display: none; }
+    .mono-chapter-sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 9.8pt; line-height: 1.55; color: #4e5d56; max-width: 140mm; margin: 0; }
+    .mono-calc-box { display: block; padding: 0; background: none; border: none; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.8pt; color: #738079; margin-top: 3mm; overflow-wrap: break-word; }
+    .mono-prose { width: 100%; max-width: 152mm; font: 400 10.6pt/1.72 Georgia, serif; color: #25362f; text-align: left; hyphens: none; overflow-wrap: break-word; word-break: normal; }
+    .mono-prose p { margin: 0 0 4.5mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
+    .mono-prose ul, .mono-prose ol { margin: 0 0 4.5mm; padding-left: 5mm; max-width: 100%; }
+    .mono-prose li { margin-bottom: 2.2mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; overflow-wrap: break-word; }
     .mono-prose pre, .mono-prose code, .mono-prose table { max-width: 100%; white-space: pre-wrap; overflow-wrap: break-word; }
-    .mono-prose h1, .mono-prose h2, .mono-prose h3 { color: #8f7e5b; font-weight: 400; margin: 4.5mm 0 2mm; break-after: avoid; page-break-after: avoid; max-width: 100%; }
-    .mono-prose blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 2px solid #8f7e5b; color: #4f5752; font-style: italic; break-inside: avoid; page-break-inside: avoid; max-width: 100%; }
+    .mono-prose h1, .mono-prose h2, .mono-prose h3 { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.2pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #9a7038; margin: 7mm 0 3mm; break-after: avoid; page-break-after: avoid; max-width: 100%; }
+    .mono-prose blockquote { margin: 6mm 0; padding: 0 0 0 5.5mm; border-left: 1.2pt solid #9a7038; color: #14251e; font-style: italic; font-size: 11.4pt; line-height: 1.6; break-inside: avoid; page-break-inside: avoid; max-width: 100%; }
     .mono-page.is-comentada { width: 100%; max-width: 100%; padding: 0; margin: 0; break-before: page; page-break-before: always; }
-    .mono-page.is-comentada .mono-frame { border: none; padding: 4mm 6mm; width: 100%; max-width: 100%; }
-    .mono-page.is-comentada .mono-header { padding-bottom: 3mm; border-bottom: 1px solid rgba(143,126,91,0.35); }
-    .mono-kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 6mm; border: 1px solid #e4dccb; background: #faf8f4; table-layout: fixed; }
-    .mono-kpi-table tr { border-bottom: 1px solid #e4dccb; break-inside: avoid; page-break-inside: avoid; }
-    .mono-kpi-table tr:last-child { border-bottom: none; }
-    .mono-kpi-table tr.is-master { background: #efe9dc; }
-    .mono-kpi-table td { padding: 3.2mm 4mm; vertical-align: middle; }
-    .mono-kpi-td-num { width: 16mm; text-align: center; font: 400 22pt/1 Georgia, serif; color: #8f7e5b; border-right: 1px solid #e4dccb; }
-    .mono-kpi-td-label { width: 46mm; font-family: system-ui, sans-serif; font-size: 8.2pt; letter-spacing: 0.08em; text-transform: uppercase; color: #18201c; font-weight: 700; }
-    .mono-kpi-td-calc { text-align: right; font-family: system-ui, sans-serif; font-size: 7.5pt; line-height: 1.4; color: #5e6661; overflow-wrap: break-word; word-break: normal; }
-    .mono-letters-box { padding: 4mm; background: #faf8f4; border: 1px solid #e4dccb; border-radius: 5px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5mm 4.5mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
-    .mono-word { display: inline-flex; flex-wrap: nowrap; gap: 1.2mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
-    .mono-tile { width: 6.8mm; min-height: 10mm; border: 1px solid #dfd8c8; background: #ffffff; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
-    .mono-tile.is-vowel { border-color: #8f7e5b; background: #f5f2ec; }
-    .mono-tile b { font: 400 9pt/1.1 Georgia, serif; color: #18201c; }
-    .mono-tile span { font-family: system-ui, sans-serif; font-size: 6.2pt; color: #8f7e5b; }
-    .mono-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; }
-    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
-    .mono-card { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 4mm; break-inside: avoid; page-break-inside: avoid; }
-    .mono-card.is-active { border-color: #8f7e5b; background: #efe9dc; }
-    .mono-card small { display: block; font-family: system-ui, sans-serif; font-size: 6.8pt; text-transform: uppercase; color: #6e7570; }
-    .mono-card b { display: block; font: 400 20pt/1.2 Georgia, serif; color: #8f7e5b; margin: 1.5mm 0; }
-    .mono-card p { font-family: system-ui, sans-serif; font-size: 7.8pt; line-height: 1.45; color: #3d4540; margin: 0; overflow-wrap: break-word; }
-    .mono-months-head { text-align: center; margin: 5mm 0 3mm; break-after: avoid; page-break-after: avoid; }
-    .mono-months-head h3 { font: 400 10.5pt Georgia, serif; text-transform: uppercase; margin: 0 0 1mm; }
-    .mono-months-head p { font-family: system-ui, sans-serif; font-size: 7.5pt; color: #6e7570; margin: 0; }
-    .mono-months-table { width: 100%; border-collapse: separate; border-spacing: 2.2mm; table-layout: fixed; }
-    .mono-months-table td { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 4px; padding: 2.5mm 2mm; text-align: center; vertical-align: middle; break-inside: avoid; page-break-inside: avoid; }
-    .mono-months-table td.is-active { border-color: #8f7e5b; background: #efe9dc; }
-    .mono-months-table small { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; text-transform: uppercase; color: #6e7570; }
-    .mono-months-table b { display: block; font: 400 14pt/1.15 Georgia, serif; color: #8f7e5b; margin: 1mm 0; }
-    .mono-months-table span { display: block; font-family: system-ui, sans-serif; font-size: 6.2pt; color: #3d4540; }
-    .mono-triads-stack { display: flex; flex-direction: column; gap: 3mm; margin: 4mm 0 5mm; }
-    .mono-triad-row { background: #f5f2ec; border: 1px solid #e4dccb; border-radius: 5px; padding: 3.5mm 4mm; break-inside: avoid; page-break-inside: avoid; }
-    .mono-triad-row.is-active { border-color: #8f7e5b; background: #efe9dc; }
+    .mono-letter-meta { display: flex; justify-content: space-between; align-items: baseline; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: #738079; padding-bottom: 3.5mm; border-bottom: 0.5pt solid #ddd4c5; margin: 0 0 8mm; }
+    .mono-letter-sign { margin-top: 12mm; font: italic 11pt/1.5 Georgia, serif; color: #14251e; break-inside: avoid; page-break-inside: avoid; }
+    .mono-letter-sign span { display: block; margin-top: 1.5mm; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; font-size: 7.4pt; letter-spacing: 0.22em; text-transform: uppercase; color: #9a7038; }
+    .mono-sub-label { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; letter-spacing: 0.2em; text-transform: uppercase; color: #9a7038; margin: 0 0 4.5mm; }
+    .mono-kpi-table { width: 100%; border-collapse: collapse; margin: 3mm 0 11mm; border: none; border-top: 0.5pt solid #ddd4c5; background: transparent; table-layout: fixed; }
+    .mono-kpi-table tr { border-bottom: 0.5pt solid #ddd4c5; break-inside: avoid; page-break-inside: avoid; }
+    .mono-kpi-table tr.is-master { background: #f0ebe1; }
+    .mono-kpi-table td { padding: 4.8mm 2mm; vertical-align: baseline; }
+    .mono-kpi-td-num { width: 18mm; text-align: left; font: 400 24pt/1 Georgia, serif; color: #9a7038; border-right: none; }
+    .mono-kpi-td-label { width: 60mm; font: 400 12pt/1.3 Georgia, serif; color: #14251e; }
+    .mono-kpi-td-calc { text-align: right; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.8pt; line-height: 1.4; color: #4e5d56; overflow-wrap: break-word; word-break: normal; }
+    .mono-letters-box { padding: 2mm 0 3mm; background: transparent; border: none; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-start; gap: 6mm 10mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
+    .mono-word { display: inline-flex; flex-wrap: nowrap; gap: 2.6mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; }
+    .mono-tile { width: 6mm; min-height: 11mm; border: none; border-bottom: 0.9pt solid transparent; background: transparent; padding-bottom: 1.6mm; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; flex-shrink: 0; }
+    .mono-tile.is-vowel { border-bottom-color: #9a7038; background: transparent; }
+    .mono-tile b { font: 400 11.5pt/1.2 Georgia, serif; color: #14251e; }
+    .mono-tile span { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8pt; color: #9a7038; margin-top: 1mm; }
+    .mono-letters-legend { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.5pt; color: #738079; margin: 4mm 0 0; }
+    .mono-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-bottom: 7mm; }
+    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-bottom: 7.5mm; }
+    .mono-card { background: transparent; border: none; border-top: 0.6pt solid #ddd4c5; padding: 2.8mm 0 0; break-inside: avoid; page-break-inside: avoid; }
+    .mono-card.is-active { border-top: 1.6pt solid #9a7038; }
+    .mono-card small { display: block; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.4pt; letter-spacing: 0.14em; text-transform: uppercase; color: #738079; }
+    .mono-card.is-active small { color: #9a7038; }
+    .mono-card b { display: block; font: 400 22pt/1.12 Georgia, serif; color: #14251e; margin: 1.8mm 0 1.4mm; }
+    .mono-card.is-active b { color: #9a7038; }
+    .mono-card p { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.8pt; line-height: 1.48; color: #4e5d56; margin: 0; overflow-wrap: break-word; }
+    .mono-months-head { text-align: left; margin: 5mm 0 3mm; break-after: avoid; page-break-after: avoid; }
+    .mono-months-head h3 { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #9a7038; margin: 0 0 1mm; }
+    .mono-months-head p { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.2pt; color: #738079; margin: 0; }
+    .mono-months-table { width: 100%; border-collapse: collapse; margin-top: 2mm; table-layout: fixed; }
+    .mono-months-table td { background: transparent; border: none; border-top: 0.5pt solid #ddd4c5; padding: 3.1mm 3mm; text-align: left; vertical-align: top; break-inside: avoid; page-break-inside: avoid; }
+    .mono-months-table td.is-active { border-top: 1.6pt solid #9a7038; background: #f0ebe1; }
+    .mono-months-table small { display: block; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.4pt; letter-spacing: 0.12em; text-transform: uppercase; color: #738079; }
+    .mono-months-table td.is-active small { color: #9a7038; }
+    .mono-months-table b { display: block; font: 400 15.5pt/1.15 Georgia, serif; color: #14251e; margin: 1mm 0; }
+    .mono-months-table td.is-active b { color: #9a7038; }
+    .mono-months-table span { display: block; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.4pt; color: #4e5d56; }
+    .mono-triads-stack { display: flex; flex-direction: column; gap: 0; margin: 2mm 0 8mm; border-top: 0.5pt solid #ddd4c5; }
+    .mono-triad-row { background: transparent; border: none; border-bottom: 0.5pt solid #ddd4c5; padding: 6mm 0; break-inside: avoid; page-break-inside: avoid; }
     .mono-triad-row-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    .mono-triad-row-left { width: 42mm; vertical-align: top; padding-right: 3.5mm; border-right: 1px solid rgba(143,126,91,0.25); }
-    .mono-triad-row-right { vertical-align: top; padding-left: 3.5mm; }
-    .mono-triad-title { font: 400 10pt/1.2 Georgia, serif; margin: 0 0 1mm; color: #18201c; }
-    .mono-triad-nums { font-family: system-ui, sans-serif; font-size: 6.8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #8f7e5b; font-weight: 700; margin-bottom: 2mm; }
-    .mono-triad-chips { display: flex; flex-wrap: wrap; gap: 1.5mm; margin-bottom: 2mm; }
-    .mono-triad-chip { font-family: system-ui, sans-serif; font-size: 6.5pt; padding: 1mm 1.8mm; border: 1px solid #d5ccb8; border-radius: 3px; background: #ffffff; color: #3d4540; }
-    .mono-triad-chip.is-absent { border-style: dashed; opacity: 0.55; }
-    .mono-triad-chip.is-excess { border-color: #8f7e5b; background: #f5f2ec; color: #18201c; font-weight: 600; }
-    .mono-triad-main { font-family: system-ui, sans-serif; font-size: 6.5pt; color: #8f7e5b; font-weight: 600; margin: 0 0 1.5mm; }
-    .mono-triad-desc { font-family: system-ui, sans-serif; font-size: 6.8pt; line-height: 1.42; color: #3d4540; margin: 0; overflow-wrap: break-word; }
+    .mono-triad-row-left { width: 48mm; vertical-align: top; padding-right: 6mm; }
+    .mono-triad-row-right { vertical-align: top; }
+    .mono-triad-title { font: 400 15pt/1.2 Georgia, serif; margin: 0 0 1mm; color: #14251e; }
+    .mono-triad-nums { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.8pt; letter-spacing: 0.18em; text-transform: uppercase; color: #9a7038; font-weight: 600; margin-bottom: 2.2mm; }
+    .mono-triad-chips { display: flex; flex-wrap: wrap; gap: 1.2mm 2.8mm; }
+    .mono-triad-chip { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.4pt; padding: 0; border: none; background: transparent; color: #4e5d56; }
+    .mono-triad-chip.is-absent { opacity: 0.65; }
+    .mono-triad-chip.is-excess { color: #14251e; font-weight: 700; }
+    .mono-triad-main { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.6pt; color: #9a7038; font-weight: 600; margin: 0 0 1.8mm; }
+    .mono-triad-desc { font: 400 10pt/1.62 Georgia, serif; color: #25362f; margin: 0; overflow-wrap: break-word; }
   `;
 
   doc.open();
