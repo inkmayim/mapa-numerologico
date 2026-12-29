@@ -129,79 +129,33 @@ dialog.screen-report-dialog{
   width:min(1040px,calc(100% - 28px));
   max-height:92vh;
   padding:0;
-  border:1px solid #dfd8c8;
+  border:1px solid #ddd4c5;
   border-radius:20px;
-  background:#ffffff;
-  color:#18201c;
-  box-shadow:0 28px 90px rgba(14,20,18,.28);
+  background:#faf7f2;
+  color:#14251e;
+  box-shadow:0 28px 90px rgba(20,37,30,.28);
   overflow:auto;
 }
-dialog.screen-report-dialog::backdrop{background:rgba(14,20,18,.72);backdrop-filter:blur(5px)}
+dialog.screen-report-dialog::backdrop{background:rgba(20,37,30,.72);backdrop-filter:blur(5px)}
 .sr-topbar{
   position:sticky;top:0;z-index:5;
   display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
   padding:14px 24px;
-  background:rgba(255,255,255,.94);
+  background:rgba(250,247,242,.96);
   backdrop-filter:blur(8px);
-  border-bottom:1px solid #e7e1d4;
+  border-bottom:1px solid #ddd4c5;
 }
-.sr-brand{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8c754b;font-weight:700}
+.sr-brand{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9a7038;font-weight:700}
 .sr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sr-btn{
-  border:1px solid #d5ccb8;background:#ffffff;color:#18201c;
+  border:1px solid #ddd4c5;background:#faf7f2;color:#14251e;
   border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:600;
   transition:.2s;
 }
-.sr-btn:hover{border-color:#9a8254;color:#7a6338}
-.sr-btn.primary{background:#18201c;border-color:#18201c;color:#f5f2ec}
-.sr-btn.primary:hover{background:#8c754b;border-color:#8c754b;color:#ffffff}
-.sr-body{padding:40px clamp(20px,5vw,56px) 56px;background:#ffffff}
-.sr-hero{text-align:center;max-width:680px;margin:0 auto 38px}
-.sr-emblem{width:112px;height:112px;margin:0 auto 18px;display:block}
-.sr-kicker{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:#9a8254;font-weight:700}
-.sr-title{font:400 clamp(2rem,4vw,3rem)/1.12 Georgia,'Times New Roman',serif;color:#18201c;margin:8px 0 8px}
-.sr-subtitle{color:#5e6661;font-size:.95rem;margin:0}
-.sr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:34px}
-.sr-kpi{
-  background:#f5f2ec;border:1px solid #e6dfd1;border-radius:14px;
-  padding:18px 12px;text-align:center;
-}
-.sr-kpi.is-master{border-color:#9a8254;background:#f3eee3}
-.sr-kpi-label{font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:#5e6661}
-.sr-kpi-val{font:400 2.3rem/1.15 Georgia,'Times New Roman',serif;color:#8c754b;margin:8px 0 4px}
-.sr-kpi-calc{font-size:.7rem;color:#6e7570}
-.sr-section-head{margin:34px 0 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sr-section-head h3{font:400 1.45rem Georgia,'Times New Roman',serif;color:#18201c;margin:0}
-.sr-section-head span{font-size:.78rem;color:#6e7570}
-.sr-letters{display:flex;flex-wrap:wrap;gap:10px 14px;padding:18px;border:1px solid #e8e2d5;border-radius:14px;background:#faf8f4}
-.sr-word{display:flex;gap:4px;flex-wrap:wrap}
-.sr-tile{width:34px;min-height:48px;border:1px solid #dfd8c8;border-radius:8px;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.sr-tile.is-vowel{border-color:#9a8254;background:#f5f2ec}
-.sr-tile b{font:1rem/1.2 Georgia,'Times New Roman',serif;color:#18201c}
-.sr-tile span{font-size:.65rem;color:#8c754b}
-.sr-drawers{display:flex;flex-direction:column;gap:10px}
-.sr-drawer{
-  border:1px solid #ece6da;border-left:3px solid #9a8254;border-radius:12px;
-  background:#f5f2ec;overflow:hidden;
-}
-.sr-drawer-summary{
-  list-style:none;cursor:pointer;padding:16px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-}
-.sr-drawer-summary::-webkit-details-marker{display:none}
-.sr-drawer-title{font:400 1.18rem Georgia,'Times New Roman',serif;color:#18201c}
-.sr-drawer-sub{font-size:.82rem;color:#5e6661;margin-top:2px}
-.sr-drawer-badge{font-size:.72rem;color:#8c754b;font-weight:600;white-space:nowrap}
-.sr-drawer-content{padding:0 20px 18px;color:#2c3530;font-size:.92rem;line-height:1.72;border-top:1px solid rgba(154,130,84,.18)}
-.sr-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
-.sr-pill{
-  padding:14px 16px;border-radius:14px;background:#f5f2ec;border:1px solid #e6dfd1;
-}
-.sr-pill.is-active{border-color:#9a8254;background:#efe9dc}
-.sr-pill small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#6e7570}
-.sr-pill b{display:block;font:400 1.7rem/1.2 Georgia,'Times New Roman',serif;color:#8c754b;margin:4px 0}
-.sr-pill span{display:block;font-size:.76rem;color:#3d4540;line-height:1.45}
-@media(max-width:820px){.sr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sr-btn:hover{border-color:#9a7038;color:#9a7038}
+.sr-btn.primary{background:#14251e;border-color:#14251e;color:#faf7f2}
+.sr-btn.primary:hover{background:#25362f;border-color:#25362f;color:#faf7f2}
+.sr-body{padding:32px clamp(16px,4vw,44px) 48px;background:#f0ebe1}
 
 dialog.privacy-dialog,dialog.confirm-dialog,dialog.meaning-modal,dialog.description-preview-dialog{
   border:1px solid var(--gold-soft);
@@ -379,8 +333,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .admin-nosave-toggle input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
 .is-locked-section{display:none!important}
 .is-sample-mode #savePdf{display:none!important}
-.sr-btn.pdf-btn{background:#8c754b;border-color:#8c754b;color:#ffffff}
-.sr-btn.pdf-btn:hover{background:#735f3a;border-color:#735f3a}
+.sr-btn.pdf-btn{background:#9a7038;border-color:#9a7038;color:#faf7f2}
+.sr-btn.pdf-btn:hover{background:#7f5b2c;border-color:#7f5b2c;color:#faf7f2}
 
 .access-dialog{
   width:min(460px,calc(100% - 32px));
@@ -644,6 +598,33 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .auth-user-row .auth-user{margin:0;text-align:right;white-space:nowrap;font-size:.82rem;color:var(--gold)}
 .auth-user-row #loginButton{margin:0;padding:9px 18px;min-height:42px;flex:0 0 auto}
 
+/* Compatibilidade entre Lições de Vida (Admin) */
+.compat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.compat-person-card{border:1px solid rgba(203,183,141,.22);border-radius:14px;padding:16px;background:rgba(14,20,18,.42)}
+.compat-person-card h5{margin:0 0 12px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.compat-person-card .editor-field{margin-bottom:10px}
+.compat-person-card .editor-field:last-child{margin-bottom:0}
+.compat-result{margin-top:16px;border:1px solid rgba(203,183,141,.36);border-radius:14px;padding:18px;background:rgba(203,183,141,.07)}
+.compat-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.compat-pair-badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.compat-badge{border:1px solid rgba(203,183,141,.42);border-radius:12px;padding:8px 14px;background:rgba(14,20,18,.55);text-align:center;min-width:96px}
+.compat-badge small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.compat-badge b{display:block;font:400 1.45rem/1.15 Georgia,'Times New Roman',serif;color:var(--gold);margin-top:2px}
+.compat-plus{font:400 1.3rem Georgia,'Times New Roman',serif;color:var(--gold)}
+.compat-preview-body{margin-top:10px;padding-top:12px;border-top:1px solid rgba(203,183,141,.18);color:var(--pale);font-size:.9rem;line-height:1.65}
+.compat-preview-body h5{margin:0 0 6px;font:400 1.12rem Georgia,'Times New Roman',serif;color:var(--gold)}
+.compat-preview-body p{margin:0 0 10px}
+.compat-divider{border:0;border-top:1px solid rgba(203,183,141,.16);margin:24px 0}
+.compat-pairs-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:14px 0 18px}
+.compat-pair-chip{min-height:38px;border:1px solid rgba(203,183,141,.22);border-radius:10px;background:rgba(14,20,18,.45);color:var(--muted);font-size:.76rem;font-weight:600;padding:6px 4px;transition:.16s;cursor:pointer}
+.compat-pair-chip:hover{border-color:var(--gold);color:var(--pale)}
+.compat-pair-chip.is-filled{border-color:rgba(203,183,141,.55);color:var(--gold);background:rgba(203,183,141,.12)}
+.compat-pair-chip.active{background:var(--gold);border-color:var(--gold);color:#121a17}
+@media(max-width:760px){
+  .compat-grid{grid-template-columns:1fr}
+  .compat-pairs-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
 /* Editor de Descrições */
 .description-editor{margin:0 auto 24px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--deep);text-align:left}
 .number-tabs-wrap{margin:0 0 24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
@@ -767,7 +748,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
 /* ===== MONOGRAFIA SOFISTICADA (RELATÓRIO & PDF A4) ===== */
 .mono-report {
-  background: #faf7f2;
+  background: transparent;
   color: #14251e;
   font-family: Georgia, 'Times New Roman', serif;
   width: 100%;
@@ -1348,12 +1329,26 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   word-break: normal;
 }
 
-/* Tabela 3x4 para os 12 Meses Pessoais (grade aberta com fios superiores) */
+/* Tabela 4x3 (3 quadrimestres de 4 meses) para os 12 Meses Pessoais */
 .mono-months-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 2mm;
   table-layout: fixed;
+}
+.mono-months-table tr.mono-quad-row td {
+  border-top: none;
+  padding: 3.4mm 3mm 1.2mm;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9a7038;
+  background: transparent;
+}
+.mono-months-table tr.mono-quad-row:first-child td {
+  padding-top: 0.5mm;
 }
 .mono-months-table td {
   background: transparent;
@@ -1431,6 +1426,245 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .mono-triad-row-right {
   vertical-align: top;
   padding-left: 0;
+}
+
+/* Relatório na tela — Responsividade mobile (não afeta o PDF A4) */
+@media screen and (max-width: 820px) {
+  dialog.screen-report-dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .sr-topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .sr-brand {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    flex: 1 1 100%;
+  }
+  .sr-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .sr-btn {
+    flex: 1 1 auto;
+    padding: 9px 12px;
+    font-size: 0.74rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .sr-body {
+    padding: 0;
+    background: #faf7f2;
+  }
+  .mono-report {
+    background: #faf7f2;
+  }
+  .mono-page,
+  .mono-page.is-comentada {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 22px 18px 26px;
+    box-shadow: none;
+    border-bottom: 1px solid #ddd4c5;
+    display: block;
+    overflow: visible;
+  }
+  .mono-page:last-child {
+    border-bottom: none;
+  }
+  .mono-page.is-cover {
+    padding: 40px 20px 36px;
+  }
+  .mono-print-sheet,
+  .mono-print-sheet thead,
+  .mono-print-sheet tbody,
+  .mono-print-sheet tfoot,
+  .mono-print-sheet tr,
+  .mono-sheet-head,
+  .mono-sheet-body,
+  .mono-sheet-foot {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+  }
+  .mono-sheet-head .mono-header {
+    margin-bottom: 18px;
+  }
+  .mono-sheet-foot .mono-footer {
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(221, 212, 197, 0.7);
+  }
+  .mono-header,
+  .mono-footer,
+  .mono-letter-meta {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .mono-cover-emblem {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 24px;
+  }
+  .mono-cover-top {
+    margin-bottom: 28px;
+  }
+  .mono-cover-name {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    max-width: 100%;
+  }
+  .mono-cover-note {
+    max-width: 100%;
+    font-size: 0.96rem;
+  }
+  .mono-cover-rule {
+    margin: 24px auto;
+  }
+  .mono-chapter-top {
+    margin: 0 0 18px;
+  }
+  .mono-big-num {
+    font-size: 3rem;
+  }
+  .mono-chapter-title {
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+  }
+  .mono-chapter-sub {
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+  .mono-prose {
+    max-width: 100%;
+    font-size: 0.98rem;
+    line-height: 1.68;
+  }
+  .mono-prose h1,
+  .mono-prose h2,
+  .mono-prose h3 {
+    margin: 20px 0 8px;
+  }
+  .mono-prose hr {
+    margin: 18px 0;
+  }
+  .mono-word {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mono-letters-box {
+    gap: 14px 18px;
+  }
+  .mono-tile {
+    width: 24px;
+    min-height: 40px;
+  }
+  .mono-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .mono-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .mono-kpi-table,
+  .mono-kpi-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .mono-kpi-table tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 12px 6px;
+  }
+  .mono-kpi-table td {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+  .mono-kpi-td-num {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    width: auto;
+    font-size: 1.9rem;
+    align-self: center;
+  }
+  .mono-kpi-td-label {
+    grid-column: 2;
+    width: auto;
+    font-size: 1rem;
+  }
+  .mono-kpi-td-calc {
+    grid-column: 2;
+    text-align: left;
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+  .mono-months-table,
+  .mono-months-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .mono-months-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .mono-months-table tr.mono-quad-row {
+    display: block;
+    margin-top: 12px;
+  }
+  .mono-months-table tr.mono-quad-row:first-child {
+    margin-top: 0;
+  }
+  .mono-months-table tr.mono-quad-row td {
+    padding: 4px 4px 6px;
+    font-size: 0.68rem;
+  }
+  .mono-months-table td {
+    display: block;
+    padding: 10px 4px;
+  }
+  .mono-months-table b {
+    font-size: 1.25rem;
+  }
+  .mono-triad-row {
+    padding: 18px 0;
+  }
+  .mono-triad-row-table,
+  .mono-triad-row-table tbody,
+  .mono-triad-row-table tr,
+  .mono-triad-row-left,
+  .mono-triad-row-right {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .mono-triad-row-left {
+    margin-bottom: 10px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .mono-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .sr-btn {
+    font-size: 0.72rem;
+    padding: 8px 10px;
+  }
 }
 
 /* Impressão / Exportação PDF A4 consolidada (sem blocos conflitantes) */
@@ -1960,6 +2194,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
         <button class="admin-section-button active" id="showDescriptions" type="button" aria-controls="descriptionEditor" aria-pressed="true">Descrições</button>
         <button class="admin-section-button" id="showSavedMaps" type="button" aria-controls="savedMaps" aria-pressed="false">Mapas calculados</button>
         <button class="admin-section-button" id="showOrders" type="button" aria-controls="ordersPanel" aria-pressed="false">Pedidos</button>
+        <button class="admin-section-button" id="showCompatibility" type="button" aria-controls="compatibilityPanel" aria-pressed="false">Compatibilidade</button>
         <div class="auth-user-row" id="authUserRow">
           <div class="auth-user" id="authUser"></div>
         </div>
@@ -2034,6 +2269,83 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
         </div>
         <div class="maps-status" id="ordersStatus" role="status" aria-live="polite"></div>
         <div id="ordersList"></div>
+      </section>
+
+      <section class="saved-maps" id="compatibilityPanel" hidden>
+        <h4>Compatibilidade · Lição de Vida</h4>
+        <p>Ferramenta interna para gerar análises de compatibilidade entre duas pessoas a partir do número de <strong>Lição de Vida</strong>. Números mestres (11, 22 e 33) são reduzidos automaticamente para 2, 4 e 6 na combinação (45 pares únicos).</p>
+
+        <div class="compat-grid">
+          <div class="compat-person-card">
+            <h5>Pessoa 1</h5>
+            <div class="editor-field">
+              <label for="compatPick1">Puxar de mapa salvo (opcional)</label>
+              <select id="compatPick1"><option value="">— Selecionar mapa salvo —</option></select>
+            </div>
+            <div class="editor-field">
+              <label for="compatName1">Nome completo</label>
+              <input id="compatName1" type="text" placeholder="Ex.: Ana Silva">
+            </div>
+            <div class="editor-field">
+              <label for="compatDate1">Data de nascimento</label>
+              <input id="compatDate1" type="date">
+            </div>
+          </div>
+
+          <div class="compat-person-card">
+            <h5>Pessoa 2</h5>
+            <div class="editor-field">
+              <label for="compatPick2">Puxar de mapa salvo (opcional)</label>
+              <select id="compatPick2"><option value="">— Selecionar mapa salvo —</option></select>
+            </div>
+            <div class="editor-field">
+              <label for="compatName2">Nome completo</label>
+              <input id="compatName2" type="text" placeholder="Ex.: João Costa">
+            </div>
+            <div class="editor-field">
+              <label for="compatDate2">Data de nascimento</label>
+              <input id="compatDate2" type="date">
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-actions">
+          <button class="cta" id="calcCompatBtn" type="button">Calcular compatibilidade</button>
+          <button class="cta secondary" id="openCompatReportBtn" type="button" hidden>Abrir relatório / PDF</button>
+        </div>
+        <div class="editor-status" id="compatCalcStatus" role="status" aria-live="polite"></div>
+        <div class="compat-result" id="compatResultBox" hidden></div>
+
+        <hr class="compat-divider">
+
+        <h4>Banco dos 45 pares (Supabase)</h4>
+        <p id="compatPairsSummary">Carregando combinações salvas…</p>
+        <div class="compat-pairs-grid" id="compatPairsGrid" aria-label="Selecionar par de Lição de Vida"></div>
+
+        <div class="editor-fields">
+          <div class="editor-field">
+            <label for="compatEditA">Lição de Vida A (1–9)</label>
+            <select id="compatEditA"></select>
+          </div>
+          <div class="editor-field">
+            <label for="compatEditB">Lição de Vida B (1–9)</label>
+            <select id="compatEditB"></select>
+          </div>
+          <div class="editor-field full">
+            <label for="compatEditTitle">Título da combinação</label>
+            <input id="compatEditTitle" type="text" placeholder="Ex.: A Faísca e a Raiz">
+          </div>
+          <div class="editor-field full">
+            <label for="compatEditText">Análise da combinação (suporta Markdown básico)</label>
+            <textarea id="compatEditText" placeholder="Escreva aqui a análise desse par (pontos fortes, desafios, equilíbrio)..."></textarea>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button class="cta" id="saveCompatPairBtn" type="button">Salvar par no Supabase</button>
+          <button class="cta secondary" id="clearCompatPairBtn" type="button">Limpar campos</button>
+          <button class="cta secondary" id="refreshCompatPairsBtn" type="button">Recarregar banco</button>
+        </div>
+        <div class="editor-status" id="compatEditorStatus" role="status" aria-live="polite"></div>
       </section>
     </div>
 
@@ -3497,8 +3809,10 @@ function buildOption2ReportMarkup(comentadaText = '') {
   ).join('');
 
   let monthsTableRows = '';
-  for (let r = 0; r < personalMonths.length; r += 3) {
-    const slice = personalMonths.slice(r, r + 3);
+  for (let r = 0; r < personalMonths.length; r += 4) {
+    const quadIndex = Math.floor(r / 4) + 1;
+    const slice = personalMonths.slice(r, r + 4);
+    monthsTableRows += '<tr class="mono-quad-row"><td colspan="4">' + quadIndex + 'º Quadrimestre</td></tr>';
     monthsTableRows += '<tr>' + slice.map(m =>
       '<td class="' + (m.active ? 'is-active' : '') + '">' +
         '<small>' + escapeHtml(m.label) + '</small>' +
@@ -3868,7 +4182,9 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-months-head h3 { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #9a7038; margin: 0 0 1mm; }
     .mono-months-head p { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.2pt; color: #738079; margin: 0; }
     .mono-months-table { width: 100%; border-collapse: collapse; margin-top: 2mm; table-layout: fixed; }
-    .mono-months-table td { background: transparent; border: none; border-top: 0.5pt solid #ddd4c5; padding: 3.1mm 3mm; text-align: left; vertical-align: top; break-inside: avoid; page-break-inside: avoid; }
+    .mono-months-table tr.mono-quad-row td { border-top: none; padding: 3.2mm 2.5mm 1mm; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 6.8pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #9a7038; }
+    .mono-months-table tr.mono-quad-row:first-child td { padding-top: 0; }
+    .mono-months-table td { background: transparent; border: none; border-top: 0.5pt solid #ddd4c5; padding: 2.8mm 2.5mm; text-align: left; vertical-align: top; break-inside: avoid; page-break-inside: avoid; }
     .mono-months-table td.is-active { border-top: 1.6pt solid #9a7038; background: #f0ebe1; }
     .mono-months-table small { display: block; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.4pt; letter-spacing: 0.12em; text-transform: uppercase; color: #738079; }
     .mono-months-table td.is-active small { color: #9a7038; }
@@ -5088,15 +5404,363 @@ document.querySelectorAll('.order-filter-btn').forEach(btn => {
   });
 });
 
+// ===== Compatibilidade · Lição de Vida (Admin, mestres reduzidos -> 45 pares no Supabase) =====
+const COMPAT_TABLE = 'compatibilidades_licao_vida';
+let compatPairsCache = {};
+let compatPairsLoaded = false;
+let compatSelectedKey = '1-1';
+let lastCompatData = null;
+
+function compatPairKey(a, b) {
+  const n1 = Math.max(1, Math.min(9, reduceCycle(a)));
+  const n2 = Math.max(1, Math.min(9, reduceCycle(b)));
+  return Math.min(n1, n2) + '-' + Math.max(n1, n2);
+}
+
+function calcLifePathForCompat(isoDate) {
+  if (!isValidDateISO(isoDate)) return null;
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const yearSum = sumDigits(y);
+  const total = d + m + yearSum;
+  const rawMaster = reduce(total); // preserva 11, 22, 33
+  const base = reduceCycle(rawMaster); // reduz mestres para 2, 4, 6
+  const isMaster = rawMaster !== base;
+  return {
+    isoDate,
+    formatted: formatBirthDate(isoDate),
+    formula: `${d} + ${m} + ${yearSum} = ${total}`,
+    raw: rawMaster,
+    base,
+    isMaster,
+    display: isMaster ? `${rawMaster}/${base}` : String(base)
+  };
+}
+
+function populateCompatSavedPicks() {
+  const pick1 = $('compatPick1');
+  const pick2 = $('compatPick2');
+  if (!pick1 || !pick2) return;
+  const seen = new Set();
+  const unique = [];
+  for (const m of (savedMapsCache || [])) {
+    const nm = String(m.nome_completo || '').trim();
+    const dt = String(m.data_nascimento || '').trim();
+    if (!nm || !dt) continue;
+    const k = nm.toLowerCase() + '|' + dt;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    unique.push({ nome: nm, data: dt });
+  }
+  const optsHtml = '<option value="">— Selecionar mapa salvo —</option>' + unique.map(item =>
+    `<option value="${escapeHtml(item.nome)}||${escapeHtml(item.data)}">${escapeHtml(item.nome)} (${escapeHtml(formatBirthDate(item.data))})</option>`
+  ).join('');
+  pick1.innerHTML = optsHtml;
+  pick2.innerHTML = optsHtml;
+}
+
+function ensureCompatSelects() {
+  const selA = $('compatEditA');
+  const selB = $('compatEditB');
+  if (!selA || !selB || selA.options.length > 0) return;
+  const opts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<option value="${n}">${n}</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  selA.addEventListener('change', () => selectCompatPair(selA.value, selB.value));
+  selB.addEventListener('change', () => selectCompatPair(selA.value, selB.value));
+}
+
+function renderCompatPairsGrid() {
+  const grid = $('compatPairsGrid');
+  const summary = $('compatPairsSummary');
+  if (!grid) return;
+  const items = [];
+  let filled = 0;
+  for (let a = 1; a <= 9; a++) {
+    for (let b = a; b <= 9; b++) {
+      const key = `${a}-${b}`;
+      const row = compatPairsCache[key];
+      const isFilled = Boolean(row && String(row.descricao || '').trim());
+      if (isFilled) filled++;
+      const cls = 'compat-pair-chip' + (isFilled ? ' is-filled' : '') + (key === compatSelectedKey ? ' active' : '');
+      items.push(`<button type="button" class="${cls}" data-compat-pair="${key}" title="Par ${a} + ${b}">${a}+${b}</button>`);
+    }
+  }
+  grid.innerHTML = items.join('');
+  grid.querySelectorAll('[data-compat-pair]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a, b] = btn.getAttribute('data-compat-pair').split('-');
+      selectCompatPair(a, b);
+    });
+  });
+  if (summary) summary.textContent = `${filled} de 45 pares preenchidos no Supabase. Toque em um par para criar ou editar o texto.`;
+}
+
+function selectCompatPair(a, b) {
+  const key = compatPairKey(a, b);
+  compatSelectedKey = key;
+  const [na, nb] = key.split('-');
+  if ($('compatEditA')) $('compatEditA').value = na;
+  if ($('compatEditB')) $('compatEditB').value = nb;
+  const row = compatPairsCache[key];
+  if ($('compatEditTitle')) $('compatEditTitle').value = row?.titulo || '';
+  if ($('compatEditText')) $('compatEditText').value = row?.descricao || '';
+  if ($('compatEditorStatus')) $('compatEditorStatus').textContent = `Par ${na} + ${nb} selecionado.`;
+  renderCompatPairsGrid();
+}
+
+async function loadCompatPairs(force = false) {
+  const status = $('compatEditorStatus');
+  if (!supabaseClient) {
+    if (status) status.textContent = 'Supabase indisponível neste ambiente.';
+    return;
+  }
+  if (compatPairsLoaded && !force) {
+    renderCompatPairsGrid();
+    return;
+  }
+  if (status) status.textContent = 'Carregando pares salvos…';
+  try {
+    const { data, error } = await supabaseClient
+      .from(COMPAT_TABLE)
+      .select('id,num_a,num_b,titulo,descricao,updated_at')
+      .order('num_a', { ascending: true })
+      .order('num_b', { ascending: true });
+    if (error) {
+      if (status) status.textContent = 'Não foi possível ler a tabela ' + COMPAT_TABLE + ' (' + error.message + '). Verifique se ela foi criada no Supabase.';
+      renderCompatPairsGrid();
+      return;
+    }
+    const next = {};
+    for (const row of (data || [])) {
+      next[compatPairKey(row.num_a, row.num_b)] = row;
+    }
+    compatPairsCache = next;
+    compatPairsLoaded = true;
+    renderCompatPairsGrid();
+    selectCompatPair(...compatSelectedKey.split('-'));
+    if (status) status.textContent = `${Object.keys(next).length} registro(s) carregado(s).`;
+  } catch (err) {
+    if (status) status.textContent = 'Erro ao carregar pares: ' + (err?.message || err);
+  }
+}
+
+async function initCompatibilityPanel() {
+  ensureCompatSelects();
+  renderCompatPairsGrid();
+  if (adminExplicitlyAuthenticated && savedMapsCache.length === 0) {
+    try { await loadSavedMaps(true); } catch (_) {}
+  }
+  populateCompatSavedPicks();
+  await loadCompatPairs(false);
+}
+
+$('compatPick1')?.addEventListener('change', e => {
+  const val = e.target.value;
+  if (!val) return;
+  const [nm, dt] = val.split('||');
+  if ($('compatName1')) $('compatName1').value = nm || '';
+  if ($('compatDate1')) $('compatDate1').value = dt || '';
+});
+$('compatPick2')?.addEventListener('change', e => {
+  const val = e.target.value;
+  if (!val) return;
+  const [nm, dt] = val.split('||');
+  if ($('compatName2')) $('compatName2').value = nm || '';
+  if ($('compatDate2')) $('compatDate2').value = dt || '';
+});
+
+function buildCompatibilityReportMarkup(data) {
+  const { p1, p2, key, pairRow } = data;
+  const [na, nb] = key.split('-');
+  const title = (pairRow?.titulo || '').trim() || `Encontro entre ${na} e ${nb}`;
+  const desc = (pairRow?.descricao || '').trim();
+  const bodyHtml = desc
+    ? renderMarkdown(desc)
+    : `<p>Ainda não há texto cadastrado para o par <strong>${na} + ${nb}</strong> no Supabase. Cadastre a análise na aba Compatibilidade do painel administrativo.</p>`;
+
+  const wrapCompatPage = (inner, footerRight, isCover = false) =>
+    '<section class="mono-page' + (isCover ? ' is-cover' : '') + '">' +
+      '<table class="mono-print-sheet">' +
+        '<thead><tr><td class="mono-sheet-head"><div class="mono-header"><span>INKMAYIM</span><span>Compatibilidade</span></div></td></tr></thead>' +
+        '<tbody><tr><td class="mono-sheet-body"><div class="mono-frame">' + inner + '</div></td></tr></tbody>' +
+        '<tfoot><tr><td class="mono-sheet-foot"><div class="mono-footer"><span>inkmayim.com.br</span><span>' + escapeHtml(footerRight) + '</span></div></td></tr></tfoot>' +
+      '</table>' +
+    '</section>';
+
+  const coverInner =
+    '<div class="mono-cover-body">' +
+      '<p class="mono-cover-top">Estudo de Compatibilidade · Lição de Vida</p>' +
+      '<svg class="mono-cover-emblem" viewBox="0 0 180 180" aria-hidden="true">' +
+        '<circle cx="90" cy="90" r="82" fill="none" stroke="#9a7038" stroke-width="0.9"/>' +
+        '<circle cx="68" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
+        '<circle cx="112" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
+        '<text x="68" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#9a7038">' + escapeHtml(p1.display) + '</text>' +
+        '<text x="112" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#9a7038">' + escapeHtml(p2.display) + '</text>' +
+      '</svg>' +
+      '<p class="mono-cover-kicker">Análise para</p>' +
+      '<h1 class="mono-cover-name">' + escapeHtml(p1.name) + ' &amp; ' + escapeHtml(p2.name) + '</h1>' +
+      '<p class="mono-cover-birth">' + escapeHtml(p1.lp.formatted) + ' · ' + escapeHtml(p2.lp.formatted) + '</p>' +
+      '<div class="mono-cover-rule"></div>' +
+      '<p class="mono-cover-note">Combinação das Lições de Vida ' + escapeHtml(p1.display) + ' e ' + escapeHtml(p2.display) + ' — lidas na base ' + escapeHtml(na) + ' + ' + escapeHtml(nb) + '.</p>' +
+      '<p class="mono-cover-attr">INKMAYIM · Arte Ancestral</p>' +
+    '</div>';
+
+  const analysisInner =
+    '<div class="mono-flow">' +
+      '<div class="mono-chapter-top">' +
+        '<p class="mono-kicker">Combinação ' + escapeHtml(na) + ' + ' + escapeHtml(nb) + '</p>' +
+        '<h2 class="mono-chapter-title">' + escapeHtml(title) + '</h2>' +
+        '<div class="mono-diamond-rule"><span></span></div>' +
+      '</div>' +
+      '<div class="mono-grid-2">' +
+        '<div class="mono-card is-active"><small>' + escapeHtml(p1.name) + '</small><b>' + escapeHtml(p1.display) + '</b><p>' + escapeHtml(p1.lp.formatted) + ' · ' + escapeHtml(p1.lp.formula) + (p1.lp.isMaster ? ' (reduzido para ' + p1.lp.base + ')' : '') + '</p></div>' +
+        '<div class="mono-card is-active"><small>' + escapeHtml(p2.name) + '</small><b>' + escapeHtml(p2.display) + '</b><p>' + escapeHtml(p2.lp.formatted) + ' · ' + escapeHtml(p2.lp.formula) + (p2.lp.isMaster ? ' (reduzido para ' + p2.lp.base + ')' : '') + '</p></div>' +
+      '</div>' +
+      '<div class="mono-prose">' + bodyHtml + '</div>' +
+    '</div>';
+
+  return '<div class="mono-report">' +
+    wrapCompatPage(coverInner, 'Capa', true) +
+    wrapCompatPage(analysisInner, 'Compatibilidade ' + na + ' + ' + nb, false) +
+  '</div>';
+}
+
+$('calcCompatBtn')?.addEventListener('click', async () => {
+  const name1 = ($('compatName1')?.value || '').trim();
+  const date1 = ($('compatDate1')?.value || '').trim();
+  const name2 = ($('compatName2')?.value || '').trim();
+  const date2 = ($('compatDate2')?.value || '').trim();
+  const status = $('compatCalcStatus');
+  const box = $('compatResultBox');
+  const pdfBtn = $('openCompatReportBtn');
+
+  if (!name1 || !date1 || !name2 || !date2) {
+    if (status) status.textContent = 'Preencha nome e data de nascimento das duas pessoas.';
+    if (box) box.hidden = true;
+    if (pdfBtn) pdfBtn.hidden = true;
+    return;
+  }
+  const lp1 = calcLifePathForCompat(date1);
+  const lp2 = calcLifePathForCompat(date2);
+  if (!lp1 || !lp2) {
+    if (status) status.textContent = 'Verifique se ambas as datas de nascimento são válidas.';
+    return;
+  }
+  if (!compatPairsLoaded) await loadCompatPairs(false);
+  const key = compatPairKey(lp1.base, lp2.base);
+  const [na, nb] = key.split('-');
+  const pairRow = compatPairsCache[key] || null;
+
+  lastCompatData = {
+    p1: { name: name1, lp: lp1, display: lp1.display },
+    p2: { name: name2, lp: lp2, display: lp2.display },
+    key,
+    pairRow
+  };
+
+  if (box) {
+    const masterNote = (lp1.isMaster || lp2.isMaster)
+      ? '<p style="margin:6px 0 0;font-size:.78rem;color:var(--muted);">Número mestre reduzido automaticamente para a leitura do par ' + na + ' + ' + nb + '.</p>'
+      : '';
+    box.innerHTML =
+      '<div class="compat-result-head">' +
+        '<div class="compat-pair-badges">' +
+          '<div class="compat-badge"><small>' + escapeHtml(name1) + '</small><b>' + escapeHtml(lp1.display) + '</b></div>' +
+          '<span class="compat-plus">+</span>' +
+          '<div class="compat-badge"><small>' + escapeHtml(name2) + '</small><b>' + escapeHtml(lp2.display) + '</b></div>' +
+        '</div>' +
+        '<button type="button" class="cta secondary" id="editMatchedCompatPairBtn">Editar par ' + na + '+' + nb + '</button>' +
+      '</div>' +
+      masterNote +
+      '<div class="compat-preview-body">' +
+        (pairRow && String(pairRow.descricao || '').trim()
+          ? '<h5>' + escapeHtml(pairRow.titulo || ('Par ' + na + ' + ' + nb)) + '</h5>' + renderMarkdown(pairRow.descricao)
+          : '<p>Ainda não há texto salvo para o par <strong>' + na + ' + ' + nb + '</strong>. Use o botão “Editar par ' + na + '+' + nb + '” para cadastrar no Supabase.</p>') +
+      '</div>';
+    box.hidden = false;
+    $('editMatchedCompatPairBtn')?.addEventListener('click', () => {
+      selectCompatPair(na, nb);
+      $('compatEditTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  if (pdfBtn) pdfBtn.hidden = false;
+  if (status) status.textContent = `Compatibilidade calculada: ${lp1.display} e ${lp2.display} (par ${na} + ${nb}).`;
+});
+
+$('openCompatReportBtn')?.addEventListener('click', () => {
+  if (!lastCompatData) return;
+  const bodyMarkup = buildCompatibilityReportMarkup(lastCompatData);
+  activeReportOrder = null;
+  syncReportEmailButton();
+  $('screenReportBody').innerHTML = bodyMarkup;
+  const safe1 = lastCompatData.p1.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'pessoa-1';
+  const safe2 = lastCompatData.p2.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'pessoa-2';
+  lastScreenReportFilename = `INKMAYIM-compatibilidade-${safe1}-${safe2}.html`;
+  lastReportTitle = `INKMAYIM · Compatibilidade · ${lastCompatData.p1.name} & ${lastCompatData.p2.name}`;
+  const styles = document.querySelector('style')?.textContent || '';
+  lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(lastReportTitle) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
+  screenReportDialog.showModal();
+});
+
+$('saveCompatPairBtn')?.addEventListener('click', async () => {
+  const status = $('compatEditorStatus');
+  if (!adminExplicitlyAuthenticated || !supabaseClient) {
+    if (status) status.textContent = 'Entre como administradora para salvar pares.';
+    return;
+  }
+  const key = compatPairKey($('compatEditA')?.value || 1, $('compatEditB')?.value || 1);
+  const [na, nb] = key.split('-').map(Number);
+  const titulo = ($('compatEditTitle')?.value || '').trim();
+  const descricao = ($('compatEditText')?.value || '').trim();
+  const btn = $('saveCompatPairBtn');
+  btn.disabled = true;
+  if (status) status.textContent = `Salvando par ${na} + ${nb}…`;
+  try {
+    const { data, error } = await supabaseClient
+      .from(COMPAT_TABLE)
+      .upsert({ num_a: na, num_b: nb, titulo, descricao, updated_at: new Date().toISOString() }, { onConflict: 'num_a,num_b' })
+      .select('id,num_a,num_b,titulo,descricao,updated_at')
+      .single();
+    if (error) {
+      if (status) status.textContent = 'Erro ao salvar: ' + error.message;
+      btn.disabled = false;
+      return;
+    }
+    compatPairsCache[key] = data;
+    compatPairsLoaded = true;
+    compatSelectedKey = key;
+    renderCompatPairsGrid();
+    if (lastCompatData && lastCompatData.key === key) {
+      lastCompatData.pairRow = data;
+      $('calcCompatBtn')?.click();
+    }
+    if (status) status.textContent = `Par ${na} + ${nb} salvo no Supabase com sucesso!`;
+  } catch (err) {
+    if (status) status.textContent = 'Erro ao salvar: ' + (err?.message || err);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('clearCompatPairBtn')?.addEventListener('click', () => {
+  if ($('compatEditTitle')) $('compatEditTitle').value = '';
+  if ($('compatEditText')) $('compatEditText').value = '';
+  if ($('compatEditorStatus')) $('compatEditorStatus').textContent = 'Campos limpos (clique em “Salvar par no Supabase” para gravar).';
+});
+
+$('refreshCompatPairsBtn')?.addEventListener('click', () => loadCompatPairs(true));
+
 // Autenticação Administrativa
 function showAdminSection(section) {
   const showDescriptions = section === 'descriptions';
   const showMaps = section === 'maps';
   const showOrders = section === 'orders';
+  const showCompat = section === 'compatibility';
 
   descriptionEditor.hidden = !showDescriptions;
   $('savedMaps').hidden = !showMaps;
   if ($('ordersPanel')) $('ordersPanel').hidden = !showOrders;
+  if ($('compatibilityPanel')) $('compatibilityPanel').hidden = !showCompat;
 
   $('showDescriptions').classList.toggle('active', showDescriptions);
   $('showDescriptions').setAttribute('aria-pressed', String(showDescriptions));
@@ -5106,14 +5770,20 @@ function showAdminSection(section) {
     $('showOrders').classList.toggle('active', showOrders);
     $('showOrders').setAttribute('aria-pressed', String(showOrders));
   }
+  if ($('showCompatibility')) {
+    $('showCompatibility').classList.toggle('active', showCompat);
+    $('showCompatibility').setAttribute('aria-pressed', String(showCompat));
+  }
 
   try { localStorage.setItem('inkmayim_admin_tab', section); } catch (_) {}
   if (showMaps) loadSavedMaps(true);
   if (showOrders) loadOrders();
+  if (showCompat) initCompatibilityPanel();
 }
 $('showDescriptions').addEventListener('click', () => showAdminSection('descriptions'));
 $('showSavedMaps').addEventListener('click', () => showAdminSection('maps'));
 $('showOrders')?.addEventListener('click', () => showAdminSection('orders'));
+$('showCompatibility')?.addEventListener('click', () => showAdminSection('compatibility'));
 
 function setAdminUI(user) {
   const loginActions = authPanel.querySelector('.auth-actions');
@@ -5130,7 +5800,7 @@ function setAdminUI(user) {
     if ($('sampleLockBox')) $('sampleLockBox').hidden = true;
     loadEditorField();
     const savedTab = (() => { try { return localStorage.getItem('inkmayim_admin_tab') || 'descriptions'; } catch (_) { return 'descriptions'; } })();
-    showAdminSection(['descriptions', 'maps', 'orders'].includes(savedTab) ? savedTab : 'descriptions');
+    showAdminSection(['descriptions', 'maps', 'orders', 'compatibility'].includes(savedTab) ? savedTab : 'descriptions');
     resetAdminInactivityTimer();
   } else {
     stopAdminInactivityTimer();
@@ -5143,6 +5813,7 @@ function setAdminUI(user) {
     descriptionEditor.hidden = true;
     $('savedMaps').hidden = true;
     if ($('ordersPanel')) $('ordersPanel').hidden = true;
+    if ($('compatibilityPanel')) $('compatibilityPanel').hidden = true;
     if (!user) {
       adminExplicitlyAuthenticated = false;
       savedMapsCache = [];
