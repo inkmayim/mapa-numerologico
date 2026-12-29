@@ -1058,6 +1058,12 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   margin-bottom: 2.2mm;
 }
 
+.mono-prose hr {
+  border: none;
+  border-top: 0.6pt solid #ddd4c5;
+  margin: 5mm 0;
+}
+
 .mono-prose blockquote {
   margin: 6mm 0;
   padding: 0 0 0 5.5mm;
@@ -3581,18 +3587,23 @@ function buildOption2ReportMarkup(comentadaText = '') {
       const lines = block.split('\n');
       let score = 0;
       for (const ln of lines) {
-        const len = ln.trim().length;
-        const wrappedLines = Math.max(1, Math.ceil(len / 82));
-        score += wrappedLines + (ln.trim().startsWith('#') ? 1.5 : 0.35);
+        const t = ln.trim();
+        if (!t) { score += 0.8; continue; }
+        if (/^([-*_]{3,})$/.test(t)) { score += 1.6; continue; }
+        if (t.startsWith('#')) { score += Math.max(1, Math.ceil(t.length / 55)) + 1.8; continue; }
+        const wrappedLines = Math.max(1, Math.ceil(t.length / 72));
+        score += wrappedLines * 1.15;
       }
-      return score + 1.1; // espaço após parágrafo
+      return score + 1.4; // espaço após parágrafo
     };
 
     const chunks = [];
     let current = [];
     let currentScore = 0;
-    const FIRST_PAGE_MAX = 25; // espaço para título + meta "Para ..."
-    const NEXT_PAGE_MAX = 32;
+    // Margens conservadoras para garantir que CADA bloco caiba em 1 única folha A4
+    // (assim o tfoot fica sempre cravado a 12mm do fundo em TODAS as páginas).
+    const FIRST_PAGE_MAX = 19; // espaço para título + meta "Para ..."
+    const NEXT_PAGE_MAX = 26;
 
     for (const blk of rawBlocks) {
       const limit = chunks.length === 0 ? FIRST_PAGE_MAX : NEXT_PAGE_MAX;
@@ -3750,6 +3761,7 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-prose li { margin-bottom: 2.2mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; overflow-wrap: break-word; }
     .mono-prose pre, .mono-prose code, .mono-prose table { max-width: 100%; white-space: pre-wrap; overflow-wrap: break-word; }
     .mono-prose h1, .mono-prose h2, .mono-prose h3 { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.2pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #9a7038; margin: 7mm 0 3mm; break-after: avoid; page-break-after: avoid; max-width: 100%; }
+    .mono-prose hr { border: none; border-top: 0.6pt solid #ddd4c5; margin: 5mm 0; }
     .mono-prose blockquote { margin: 6mm 0; padding: 0 0 0 5.5mm; border-left: 1.2pt solid #9a7038; color: #14251e; font-style: italic; font-size: 11.4pt; line-height: 1.6; break-inside: avoid; page-break-inside: avoid; max-width: 100%; }
     .mono-page.is-comentada { width: 100%; max-width: 100%; padding: 0; margin: 0; break-before: page; page-break-before: always; }
     .mono-letter-meta { display: flex; justify-content: space-between; align-items: baseline; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: #738079; padding-bottom: 3.5mm; border-bottom: 0.5pt solid #ddd4c5; margin: 0 0 8mm; }
