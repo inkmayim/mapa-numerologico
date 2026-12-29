@@ -572,7 +572,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .auth-status{font-size:.78rem;color:var(--muted);margin-top:10px;min-height:1.3em}
 
-.admin-section-switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:12px;margin:18px 0 24px}
+.admin-section-switcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:12px;margin:18px 0 24px}
 .order-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .order-filter-btn{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.76rem;transition:.18s}
 .order-filter-btn:hover{border-color:var(--gold);color:var(--gold)}
@@ -594,8 +594,8 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .admin-section-button{min-height:48px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--gold);transition:background .18s ease,border-color .18s ease,color .18s ease}
 .admin-section-button:hover{border-color:var(--gold);background:rgba(203,183,141,.08)}
 .admin-section-button.active{background:var(--gold);border-color:var(--gold);color:#121a17;font-weight:600}
-.auth-user-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:nowrap;margin:0;min-width:0}
-.auth-user-row .auth-user{margin:0;text-align:right;white-space:nowrap;font-size:.82rem;color:var(--gold)}
+.auth-user-row{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:4px 0 0;min-width:0}
+.auth-user-row .auth-user{margin:0;text-align:center;white-space:nowrap;font-size:.82rem;color:var(--gold)}
 .auth-user-row #loginButton{margin:0;padding:9px 18px;min-height:42px;flex:0 0 auto}
 
 /* Compatibilidade entre Lições de Vida (Admin) */
@@ -604,16 +604,17 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .compat-person-card h5{margin:0 0 12px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .compat-person-card .editor-field{margin-bottom:10px}
 .compat-person-card .editor-field:last-child{margin-bottom:0}
-.compat-result{margin-top:16px;border:1px solid rgba(203,183,141,.36);border-radius:14px;padding:18px;background:rgba(203,183,141,.07)}
-.compat-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.compat-pair-badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.compat-badge{border:1px solid rgba(203,183,141,.42);border-radius:12px;padding:8px 14px;background:rgba(14,20,18,.55);text-align:center;min-width:96px}
-.compat-badge small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.compat-badge b{display:block;font:400 1.45rem/1.15 Georgia,'Times New Roman',serif;color:var(--gold);margin-top:2px}
-.compat-plus{font:400 1.3rem Georgia,'Times New Roman',serif;color:var(--gold)}
-.compat-preview-body{margin-top:10px;padding-top:12px;border-top:1px solid rgba(203,183,141,.18);color:var(--pale);font-size:.9rem;line-height:1.65}
-.compat-preview-body h5{margin:0 0 6px;font:400 1.12rem Georgia,'Times New Roman',serif;color:var(--gold)}
+.compat-result{margin-top:18px;border:1px solid rgba(203,183,141,.34);border-radius:16px;padding:24px 22px;background:rgba(203,183,141,.06);text-align:center}
+.compat-result-head{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.compat-pair-badges{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.compat-badge{border:1px solid rgba(203,183,141,.38);border-radius:14px;padding:12px 20px;background:rgba(14,20,18,.58);text-align:center;min-width:190px;flex:1 1 200px;max-width:290px}
+.compat-badge small{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.compat-badge b{display:block;font:400 1.9rem/1.12 Georgia,'Times New Roman',serif;color:var(--gold);margin-top:4px}
+.compat-plus{font:italic 400 1.45rem Georgia,'Times New Roman',serif;color:var(--gold);flex:0 0 auto}
+.compat-preview-body{max-width:640px;margin:14px auto 0;padding-top:14px;border-top:1px solid rgba(203,183,141,.18);color:var(--pale);font-size:.92rem;line-height:1.68;text-align:center}
+.compat-preview-body h5{margin:0 0 8px;font:400 1.18rem Georgia,'Times New Roman',serif;color:var(--gold)}
 .compat-preview-body p{margin:0 0 10px}
+.compat-preview-body p:last-child{margin-bottom:0}
 .compat-divider{border:0;border-top:1px solid rgba(203,183,141,.16);margin:24px 0}
 .compat-pairs-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:14px 0 18px}
 .compat-pair-chip{min-height:38px;border:1px solid rgba(203,183,141,.22);border-radius:10px;background:rgba(14,20,18,.45);color:var(--muted);font-size:.76rem;font-weight:600;padding:6px 4px;transition:.16s;cursor:pointer}
@@ -691,7 +692,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   .result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  .admin-section-switcher{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .admin-section-switcher{grid-template-columns:repeat(2,minmax(0,1fr))}
   .auth-user-row{grid-column:1/-1;justify-content:center;flex-wrap:wrap;margin-top:2px}
   .auth-user-row .auth-user{text-align:center;white-space:normal}
   .saved-map-results{grid-template-columns:repeat(3,minmax(0,1fr))}
