@@ -4213,7 +4213,10 @@ $('printReportPdf')?.addEventListener('click', () => {
   doc.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapeHtml(lastReportTitle)}</title><style>${printStyles}</style></head><body>${reportContent}</body></html>`);
   doc.close();
 
+  const previousDocTitle = document.title;
+  const restoreDocTitle = () => { document.title = previousDocTitle; };
   const cleanup = () => {
+    restoreDocTitle();
     setTimeout(() => {
       if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
     }, 1000);
@@ -4223,6 +4226,7 @@ $('printReportPdf')?.addEventListener('click', () => {
   const triggerPrint = () => {
     if (printed) return;
     printed = true;
+    document.title = lastReportTitle;
     iframe.contentWindow.addEventListener('afterprint', cleanup, { once: true });
     iframe.contentWindow.focus();
     iframe.contentWindow.print();
@@ -5610,10 +5614,10 @@ function buildCompatibilityReportMarkup(data) {
   const desc = (pairRow?.descricao || '').trim();
   const bodyHtml = desc
     ? renderMarkdown(desc)
-    : `<p>Ainda não há texto cadastrado para o par <strong>${na} + ${nb}</strong> no Supabase. Cadastre a análise na aba Compatibilidade do painel administrativo.</p>`;
+    : `<p>Ainda não há texto cadastrado para o par <strong>${na} + ${nb}</strong> no Supabase. Cadastre a análise na aba Descrições do painel administrativo.</p>`;
 
-  const wrapCompatPage = (inner, footerRight, isCover = false) =>
-    '<section class="mono-page' + (isCover ? ' is-cover' : '') + '">' +
+  const wrapCompatPage = (inner, footerRight) =>
+    '<section class="mono-page">' +
       '<table class="mono-print-sheet">' +
         '<thead><tr><td class="mono-sheet-head"><div class="mono-header"><span>INKMAYIM</span><span>Compatibilidade</span></div></td></tr></thead>' +
         '<tbody><tr><td class="mono-sheet-body"><div class="mono-frame">' + inner + '</div></td></tr></tbody>' +
@@ -5622,22 +5626,28 @@ function buildCompatibilityReportMarkup(data) {
     '</section>';
 
   const coverInner =
-    '<div class="mono-cover-body">' +
-      '<p class="mono-cover-top">Estudo de Compatibilidade · Lição de Vida</p>' +
-      '<svg class="mono-cover-emblem" viewBox="0 0 180 180" aria-hidden="true">' +
-        '<circle cx="90" cy="90" r="82" fill="none" stroke="#9a7038" stroke-width="0.9"/>' +
-        '<circle cx="68" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
-        '<circle cx="112" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
-        '<text x="68" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#9a7038">' + escapeHtml(p1.display) + '</text>' +
-        '<text x="112" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#9a7038">' + escapeHtml(p2.display) + '</text>' +
-      '</svg>' +
-      '<p class="mono-cover-kicker">Análise para</p>' +
-      '<h1 class="mono-cover-name">' + escapeHtml(p1.name) + ' &amp; ' + escapeHtml(p2.name) + '</h1>' +
-      '<p class="mono-cover-birth">' + escapeHtml(p1.lp.formatted) + ' · ' + escapeHtml(p2.lp.formatted) + '</p>' +
-      '<div class="mono-cover-rule"></div>' +
-      '<p class="mono-cover-note">Combinação das Lições de Vida ' + escapeHtml(p1.display) + ' e ' + escapeHtml(p2.display) + ' — lidas na base ' + escapeHtml(na) + ' + ' + escapeHtml(nb) + '.</p>' +
-      '<p class="mono-cover-attr">INKMAYIM · Arte Ancestral</p>' +
-    '</div>';
+    '<section class="mono-page is-cover">' +
+      '<div class="mono-cover-body" style="min-height:220mm;">' +
+        '<p class="mono-cover-top">Estudo de Compatibilidade · Lição de Vida</p>' +
+        '<svg class="mono-cover-emblem" viewBox="0 0 180 180" aria-hidden="true">' +
+          '<circle cx="90" cy="90" r="82" fill="none" stroke="#9a7038" stroke-width="0.9"/>' +
+          '<circle cx="68" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
+          '<circle cx="112" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
+          '<text x="68" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#9a7038">' + escapeHtml(p1.display) + '</text>' +
+          '<text x="112" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#9a7038">' + escapeHtml(p2.display) + '</text>' +
+        '</svg>' +
+        '<p class="mono-cover-kicker">Análise para</p>' +
+        '<h1 class="mono-cover-name" style="font-size:18pt;line-height:1.35;max-width:166mm;">' +
+          '<span style="display:block;">' + escapeHtml(p1.name) + '</span>' +
+          '<span style="display:block;font-size:15pt;color:#9a7038;margin:2mm 0;font-style:italic;">&amp;</span>' +
+          '<span style="display:block;">' + escapeHtml(p2.name) + '</span>' +
+        '</h1>' +
+        '<p class="mono-cover-birth">' + escapeHtml(p1.lp.formatted) + ' · ' + escapeHtml(p2.lp.formatted) + '</p>' +
+        '<div class="mono-cover-rule"></div>' +
+        '<p class="mono-cover-note">Combinação das Lições de Vida ' + escapeHtml(p1.display) + ' e ' + escapeHtml(p2.display) + ' — lidas na base ' + escapeHtml(na) + ' + ' + escapeHtml(nb) + '.</p>' +
+        '<p class="mono-cover-attr">INKMAYIM · Arte Ancestral</p>' +
+      '</div>' +
+    '</section>';
 
   const analysisInner =
     '<div class="mono-flow">' +
@@ -5654,8 +5664,8 @@ function buildCompatibilityReportMarkup(data) {
     '</div>';
 
   return '<div class="mono-report">' +
-    wrapCompatPage(coverInner, 'Capa', true) +
-    wrapCompatPage(analysisInner, 'Compatibilidade ' + na + ' + ' + nb, false) +
+    coverInner +
+    wrapCompatPage(analysisInner, 'Compatibilidade ' + na + ' + ' + nb) +
   '</div>';
 }
 
@@ -5728,10 +5738,8 @@ $('openCompatReportBtn')?.addEventListener('click', () => {
   activeReportOrder = null;
   syncReportEmailButton();
   $('screenReportBody').innerHTML = bodyMarkup;
-  const safe1 = lastCompatData.p1.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'pessoa-1';
-  const safe2 = lastCompatData.p2.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'pessoa-2';
-  lastScreenReportFilename = `INKMAYIM-compatibilidade-${safe1}-${safe2}.html`;
-  lastReportTitle = `INKMAYIM · Compatibilidade · ${lastCompatData.p1.name} & ${lastCompatData.p2.name}`;
+  lastScreenReportFilename = 'INKMAYIM _ Analise compatibilidade numerologica.html';
+  lastReportTitle = 'INKMAYIM _ Analise compatibilidade numerologica';
   const styles = document.querySelector('style')?.textContent || '';
   lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(lastReportTitle) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
   screenReportDialog.showModal();
