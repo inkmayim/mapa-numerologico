@@ -1485,14 +1485,16 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     background: #faf7f2 !important;
   }
   body.printing-report .mono-page {
-    width: 100% !important;
-    min-height: auto !important;
-    height: auto !important;
+    position: relative !important;
+    width: 210mm !important;
+    min-height: 296mm !important;
+    height: 296mm !important;
     margin: 0 !important;
     padding: 0 !important;
     box-shadow: none !important;
     display: block !important;
-    overflow: visible !important;
+    overflow: hidden !important;
+    background: #faf7f2 !important;
     break-after: page !important;
     page-break-after: always !important;
   }
@@ -1514,9 +1516,18 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
     padding: 38mm 22mm 22mm !important;
     min-height: 296mm !important;
   }
-  body.printing-report .mono-print-sheet { height: 296mm !important; }
-  body.printing-report .mono-print-sheet thead { display: table-header-group !important; height: 26mm !important; }
-  body.printing-report .mono-print-sheet tfoot { display: table-footer-group !important; height: 20mm !important; }
+  body.printing-report .mono-print-sheet,
+  body.printing-report .mono-print-sheet tbody,
+  body.printing-report .mono-print-sheet tr,
+  body.printing-report .mono-print-sheet td.mono-sheet-body { display: block !important; width: 100% !important; height: auto !important; padding: 26mm 18mm 20mm !important; }
+  body.printing-report .mono-print-sheet thead,
+  body.printing-report .mono-print-sheet tfoot { display: block !important; }
+  body.printing-report .mono-print-sheet thead tr,
+  body.printing-report .mono-print-sheet tfoot tr,
+  body.printing-report .mono-sheet-head,
+  body.printing-report .mono-sheet-foot { display: block !important; padding: 0 !important; }
+  body.printing-report .mono-page:not(.is-cover) .mono-header { position: absolute !important; top: 14mm !important; left: 18mm !important; right: 18mm !important; }
+  body.printing-report .mono-page:not(.is-cover) .mono-footer { position: absolute !important; bottom: 12mm !important; left: 18mm !important; right: 18mm !important; }
   body.printing-report .mono-sheet-head { padding: 14mm 18mm 6mm !important; vertical-align: bottom !important; }
   body.printing-report .mono-sheet-body { padding: 2mm 18mm 4mm !important; vertical-align: top !important; }
   body.printing-report .mono-sheet-foot { padding: 4mm 18mm 12mm !important; vertical-align: bottom !important; }
@@ -3575,49 +3586,113 @@ function buildOption2ReportMarkup(comentadaText = '') {
   let comentadaPages = '';
   const cleanComentada = String(comentadaText || '').trim();
   if (cleanComentada) {
-    // Divide a Leitura Comentada em blocos/parágrafos e distribui em folhas A4 individuais
-    // para que o rodapé fique ancorado exatamente no fundo de TODAS as páginas (inclusive a última).
-    const rawBlocks = cleanComentada
-      .replace(/\r\n/g, '\n')
-      .split(/\n{2,}/)
-      .map(b => b.trim())
-      .filter(Boolean);
+    // Divide a Leitura Comentada em unidades atômicas (mesmo quando o texto usa apenas
+    // quebras de linha simples ou separadores --- sem linhas em branco), para garantir
+    // que cada folha A4 caiba em 1 única tabela e mantenha o rodapé cravado na base.
+    const normalizedComentada = cleanComentada.replace(/\r\n?/g, '\n');
+    const isRuleLine = (t) => /^(-{3,}|\*{3,}|_{3,})$/.test(t);
+    const isSectionBreakLine = (t) => (
+      /^#{1,3}\s+/.test(t) ||
+      /^\d+[.)]\s+/.test(t) ||
+      /^[➔→•▶]\s*/.test(t)
+    );
 
-    const estimateBlockScore = (block) => {
-      const lines = block.split('\n');
-      let score = 0;
-      for (const ln of lines) {
-        const t = ln.trim();
-        if (!t) { score += 0.8; continue; }
-        if (/^([-*_]{3,})$/.test(t)) { score += 1.6; continue; }
-        if (t.startsWith('#')) { score += Math.max(1, Math.ceil(t.length / 55)) + 1.8; continue; }
-        const wrappedLines = Math.max(1, Math.ceil(t.length / 72));
-        score += wrappedLines * 1.15;
+    const atomicBlocks = [];
+    let buf = [];
+    const flushBuf = () => {
+      if (buf.length) {
+        atomicBlocks.push(buf.join('\n'));
+        buf = [];
       }
-      return score + 1.4; // espaço após parágrafo
     };
+    for (const rawLine of normalizedComentada.split('\n')) {
+      const t = rawLine.trim();
+      if (!t) { flushBuf(); continue; }
+      if (isRuleLine(t)) {
+        flushBuf();
+        atomicBlocks.push(t);
+        continue;
+      }
+      if (isSectionBreakLine(t)) {
+        flushBuf();
+        buf.push(t);
+        continue;
+      }
+      buf.push(t);
+    }
+    flushBuf();
+
+    const estimateLineMm = (ln) => {
+      const t = ln.trim();
+      if (!t) return 4.5;
+      if (isRuleLine(t)) return 10.6;
+      if (/^#{1,3}\s+/.test(t)) return Math.max(1, Math.ceil(t.length / 66)) * 4.8 + 10;
+      if (t.startsWith('>')) return Math.max(1, Math.ceil(t.length / 64)) * 6.8 + 6;
+      return Math.max(1, Math.ceil(t.length / 72)) * 6.5;
+    };
+
+    const estimateBlockMm = (blk) => {
+      const lines = blk.split('\n');
+      let mm = 0;
+      for (const ln of lines) mm += estimateLineMm(ln);
+      return mm + 4.5; // margin-bottom do parágrafo
+    };
+
+    // Altura útil do tbody A4: 296 - 26(head) - 20(foot) - 6(pad) = 244mm.
+    // Margem conservadora garante ZERO transbordamento de tabela entre páginas.
+    const FIRST_MAX_MM = 165; // desconta título + meta "Para ..."
+    const NEXT_MAX_MM = 205;
+    const SIGN_RESERVE_MM = 22;
+
+    // Caso algum bloco individual ultrapasse o limite de 1 página, fatia linha a linha.
+    const sizedUnits = [];
+    for (const blk of atomicBlocks) {
+      if (estimateBlockMm(blk) <= NEXT_MAX_MM - 10) {
+        sizedUnits.push(blk);
+      } else {
+        for (const ln of blk.split('\n')) {
+          const t = ln.trim();
+          if (t) sizedUnits.push(t);
+        }
+      }
+    }
 
     const chunks = [];
     let current = [];
-    let currentScore = 0;
-    // Margens conservadoras para garantir que CADA bloco caiba em 1 única folha A4
-    // (assim o tfoot fica sempre cravado a 12mm do fundo em TODAS as páginas).
-    const FIRST_PAGE_MAX = 19; // espaço para título + meta "Para ..."
-    const NEXT_PAGE_MAX = 26;
-
-    for (const blk of rawBlocks) {
-      const limit = chunks.length === 0 ? FIRST_PAGE_MAX : NEXT_PAGE_MAX;
-      const sc = estimateBlockScore(blk);
-      if (current.length > 0 && currentScore + sc > limit) {
+    let currentMm = 0;
+    for (let i = 0; i < sizedUnits.length; i++) {
+      const blk = sizedUnits[i];
+      const limit = chunks.length === 0 ? FIRST_MAX_MM : NEXT_MAX_MM;
+      const mm = estimateBlockMm(blk);
+      const isRule = isRuleLine(blk.trim());
+      // Evita deixar um separador <hr> solto no pé da página.
+      if (current.length > 0 && currentMm + mm > limit) {
         chunks.push(current.join('\n\n'));
-        current = [blk];
-        currentScore = sc;
+        current = isRule ? [] : [blk];
+        currentMm = isRule ? 0 : mm;
+      } else if (isRule && current.length > 0 && i + 1 < sizedUnits.length && currentMm + mm + Math.min(28, estimateBlockMm(sizedUnits[i + 1])) > limit) {
+        chunks.push(current.join('\n\n'));
+        current = [];
+        currentMm = 0;
       } else {
         current.push(blk);
-        currentScore += sc;
+        currentMm += mm;
       }
     }
     if (current.length > 0) chunks.push(current.join('\n\n'));
+
+    // Garante espaço para a assinatura "Com cuidado, INKMAYIM" na última página
+    // sem empurrar o rodapé para uma página extra meio vazia.
+    if (chunks.length > 0) {
+      const lastLimit = chunks.length === 1 ? FIRST_MAX_MM : NEXT_MAX_MM;
+      const lastBlocks = chunks[chunks.length - 1].split('\n\n').filter(Boolean);
+      const lastMm = lastBlocks.reduce((acc, b) => acc + estimateBlockMm(b), 0);
+      if (lastMm + SIGN_RESERVE_MM > lastLimit && lastBlocks.length > 1) {
+        const overflow = lastBlocks.pop();
+        chunks[chunks.length - 1] = lastBlocks.join('\n\n');
+        chunks.push(overflow);
+      }
+    }
 
     comentadaPages = chunks.map((chunkMd, idx) => {
       const isFirst = idx === 0;
@@ -3724,15 +3799,13 @@ $('printReportPdf')?.addEventListener('click', () => {
     *, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow: visible; background: #faf7f2; color: #25362f; font-family: Georgia, 'Times New Roman', serif; font-size: 10.6pt; line-height: 1.65; }
     .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #faf7f2; color: #25362f; }
-    .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; background: transparent; }
+    .mono-page { position: relative; width: 210mm; max-width: 100%; height: 296mm; min-height: 296mm; margin: 0; padding: 0; box-shadow: none; display: block; overflow: hidden; break-after: page; page-break-after: always; background: #faf7f2; }
     .mono-page:last-child { break-after: auto; page-break-after: auto; }
-    .mono-page.is-cover { width: 100%; min-height: 296mm; padding: 38mm 22mm 22mm; display: block; text-align: center; background: #faf7f2; }
-    .mono-print-sheet { width: 100%; height: 296mm; border-collapse: collapse; table-layout: fixed; background: #faf7f2; }
-    .mono-print-sheet thead { display: table-header-group; height: 26mm; }
-    .mono-print-sheet tfoot { display: table-footer-group; height: 20mm; }
-    .mono-sheet-head { padding: 14mm 18mm 6mm; vertical-align: bottom; }
-    .mono-sheet-body { padding: 2mm 18mm 4mm; vertical-align: top; }
-    .mono-sheet-foot { padding: 4mm 18mm 12mm; vertical-align: bottom; }
+    .mono-page.is-cover { width: 210mm; height: 296mm; min-height: 296mm; padding: 38mm 22mm 22mm; display: block; text-align: center; background: #faf7f2; }
+    .mono-print-sheet, .mono-print-sheet tbody, .mono-print-sheet thead, .mono-print-sheet tfoot, .mono-print-sheet tr, .mono-sheet-head, .mono-sheet-foot { display: block; width: 100%; height: auto; padding: 0; margin: 0; border: none; background: transparent; }
+    .mono-sheet-body { display: block; width: 100%; height: auto; padding: 26mm 18mm 20mm; margin: 0; border: none; background: transparent; box-sizing: border-box; }
+    .mono-page:not(.is-cover) .mono-header { position: absolute; top: 14mm; left: 18mm; right: 18mm; }
+    .mono-page:not(.is-cover) .mono-footer { position: absolute; bottom: 12mm; left: 18mm; right: 18mm; }
     .mono-frame { width: 100%; max-width: 100%; border: none; outline: none; padding: 0; display: block; background: transparent; overflow: visible; }
     .mono-flow { display: block; width: 100%; max-width: 100%; overflow: visible; }
     .mono-header { display: flex; justify-content: space-between; align-items: center; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.22em; text-transform: uppercase; color: #9a7038; margin: 0; padding: 0; }
