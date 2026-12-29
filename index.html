@@ -793,6 +793,12 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   overflow: visible;
 }
 
+.mono-flow {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
 .mono-frame {
   flex: 1;
   border: none;
@@ -1404,7 +1410,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 @media print {
   @page {
     size: A4 portrait;
-    margin: 22mm 22mm 22mm 22mm;
+    margin: 18mm 18mm 18mm 18mm;
     background: #faf7f2;
     @top-left { content: "INKMAYIM"; font-family: system-ui, sans-serif; font-size: 7pt; letter-spacing: 0.24em; color: #9a7038; }
     @top-right { content: "Mapa Numerológico"; font-family: system-ui, sans-serif; font-size: 7pt; letter-spacing: 0.14em; color: #738079; text-transform: uppercase; }
@@ -1478,6 +1484,10 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   body.printing-report .mono-page:last-child {
     break-after: auto !important;
     page-break-after: auto !important;
+  }
+  body.printing-report .mono-flow {
+    display: block !important;
+    width: 100% !important;
   }
   body.printing-report .mono-frame {
     border: none !important;
@@ -3403,7 +3413,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
   ).join('');
 
   const page2 = wrapPage(
-    '<div style="flex:1;display:flex;flex-direction:column;">' +
+    '<div class="mono-flow">' +
       '<div class="mono-chapter-top">' +
         '<p class="mono-kicker">Síntese</p>' +
         '<h2 class="mono-chapter-title">O Mapa em Números</h2>' +
@@ -3428,7 +3438,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
 
   const chapterPages = readings.map((r, i) =>
     wrapPage(
-      '<div style="flex:1;display:flex;flex-direction:column;">' +
+      '<div class="mono-flow">' +
         '<div class="mono-chapter-top">' +
           '<p class="mono-kicker">Leitura</p>' +
           '<div class="mono-big-num">' + escapeHtml(r.number) + '</div>' +
@@ -3456,7 +3466,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
   }
 
   const page8 = wrapPage(
-    '<div style="flex:1;display:flex;flex-direction:column;">' +
+    '<div class="mono-flow">' +
       '<div class="mono-chapter-top">' +
         '<p class="mono-kicker">Momento Atual</p>' +
         '<h2 class="mono-chapter-title">Ciclos Pessoais</h2>' +
@@ -3514,7 +3524,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
   }).join('');
 
   const page9 = wrapPage(
-    '<div style="flex:1;display:flex;flex-direction:column;">' +
+    '<div class="mono-flow">' +
       '<div class="mono-chapter-top">' +
         '<p class="mono-kicker">Frequência</p>' +
         '<h2 class="mono-chapter-title">Equilíbrio do Nome &amp; Tríades</h2>' +
@@ -3537,7 +3547,7 @@ function buildOption2ReportMarkup(comentadaText = '') {
       '<section class="mono-page is-comentada">' +
         '<div class="mono-frame">' +
           '<div class="mono-header"><span>INKMAYIM</span><span>Leitura Comentada</span></div>' +
-          '<div style="flex:1;display:flex;flex-direction:column;">' +
+          '<div class="mono-flow">' +
             '<div class="mono-chapter-top">' +
               '<p class="mono-kicker">Síntese Pessoal</p>' +
               '<h2 class="mono-chapter-title">Leitura Comentada</h2>' +
@@ -3597,12 +3607,13 @@ $('printReportPdf')?.addEventListener('click', () => {
   const iframe = document.createElement('iframe');
   iframe.setAttribute('aria-hidden', 'true');
   iframe.style.position = 'fixed';
-  iframe.style.right = '0';
-  iframe.style.bottom = '0';
-  iframe.style.width = '0';
-  iframe.style.height = '0';
+  iframe.style.left = '-12000px';
+  iframe.style.top = '0';
+  iframe.style.width = '210mm';
+  iframe.style.height = '297mm';
   iframe.style.border = '0';
-  iframe.style.visibility = 'hidden';
+  iframe.style.opacity = '0.01';
+  iframe.style.pointerEvents = 'none';
   document.body.appendChild(iframe);
 
   const doc = iframe.contentWindow?.document;
@@ -3617,7 +3628,7 @@ $('printReportPdf')?.addEventListener('click', () => {
   const printStyles = `
     @page {
       size: A4 portrait;
-      margin: 22mm 22mm 22mm 22mm;
+      margin: 18mm 18mm 18mm 18mm;
       background: #faf7f2;
       @top-left { content: "INKMAYIM"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.24em; color: #9a7038; }
       @top-right { content: "Mapa Numerológico"; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7pt; letter-spacing: 0.14em; color: #738079; text-transform: uppercase; }
@@ -3637,8 +3648,9 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-report { width: 100%; max-width: 100%; margin: 0; padding: 0; background: #faf7f2; color: #25362f; }
     .mono-page { width: 100%; max-width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; display: block; overflow: visible; break-after: page; page-break-after: always; background: transparent; }
     .mono-page:last-child { break-after: auto; page-break-after: auto; }
-    .mono-page.is-cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+    .mono-page.is-cover { min-height: 252mm; padding-top: 34mm; display: block; text-align: center; }
     .mono-frame { width: 100%; max-width: 100%; border: none; outline: none; padding: 0; display: block; background: transparent; overflow: visible; }
+    .mono-flow { display: block; width: 100%; max-width: 100%; overflow: visible; }
     .mono-header, .mono-footer { display: none; }
     .mono-cover-body { text-align: center; padding: 10mm 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .mono-cover-top { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.5pt; letter-spacing: 0.3em; text-transform: uppercase; color: #9a7038; margin-bottom: 14mm; }
@@ -3655,9 +3667,9 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-chapter-title { font: 400 23pt/1.2 Georgia, serif; letter-spacing: -0.01em; text-transform: none; color: #14251e; margin: 0 0 2.5mm; }
     .mono-diamond-rule { display: block; width: 16mm; height: 0.8pt; background: #9a7038; margin: 4.5mm 0 0; }
     .mono-diamond-rule::before, .mono-diamond-rule::after, .mono-diamond-rule span { display: none; }
-    .mono-chapter-sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 9.8pt; line-height: 1.55; color: #4e5d56; max-width: 140mm; margin: 0; }
+    .mono-chapter-sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 9.8pt; line-height: 1.55; color: #4e5d56; width: 100%; max-width: 100%; margin: 0; }
     .mono-calc-box { display: block; padding: 0; background: none; border: none; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.8pt; color: #738079; margin-top: 3mm; overflow-wrap: break-word; }
-    .mono-prose { width: 100%; max-width: 152mm; font: 400 10.6pt/1.72 Georgia, serif; color: #25362f; text-align: left; hyphens: none; overflow-wrap: break-word; word-break: normal; }
+    .mono-prose { width: 100%; max-width: 100%; font: 400 10.6pt/1.72 Georgia, serif; color: #25362f; text-align: left; hyphens: none; overflow-wrap: break-word; word-break: normal; }
     .mono-prose p { margin: 0 0 4.5mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
     .mono-prose ul, .mono-prose ol { margin: 0 0 4.5mm; padding-left: 5mm; max-width: 100%; }
     .mono-prose li { margin-bottom: 2.2mm; max-width: 100%; break-inside: avoid; page-break-inside: avoid; overflow-wrap: break-word; }
@@ -3683,9 +3695,9 @@ $('printReportPdf')?.addEventListener('click', () => {
     .mono-tile b { font: 400 11.5pt/1.2 Georgia, serif; color: #14251e; }
     .mono-tile span { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8pt; color: #9a7038; margin-top: 1mm; }
     .mono-letters-legend { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 8.5pt; color: #738079; margin: 4mm 0 0; }
-    .mono-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-bottom: 7mm; }
-    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-bottom: 7.5mm; }
-    .mono-card { background: transparent; border: none; border-top: 0.6pt solid #ddd4c5; padding: 2.8mm 0 0; break-inside: avoid; page-break-inside: avoid; }
+    .mono-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8mm; margin-bottom: 7mm; width: 100%; }
+    .mono-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6mm; margin-bottom: 7.5mm; width: 100%; }
+    .mono-card { min-width: 0; background: transparent; border: none; border-top: 0.6pt solid #ddd4c5; padding: 2.8mm 0 0; break-inside: avoid; page-break-inside: avoid; }
     .mono-card.is-active { border-top: 1.6pt solid #9a7038; }
     .mono-card small { display: block; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 7.4pt; letter-spacing: 0.14em; text-transform: uppercase; color: #738079; }
     .mono-card.is-active small { color: #9a7038; }
