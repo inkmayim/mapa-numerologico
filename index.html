@@ -2306,7 +2306,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 
       <section class="saved-maps" id="compatibilityPanel" hidden>
         <h4>Compatibilidade · Lição de Vida</h4>
-        <p>Ferramenta interna para gerar análises de compatibilidade entre duas pessoas a partir do número de <strong>Lição de Vida</strong>. Números mestres (11, 22 e 33) são reduzidos automaticamente para 2, 4 e 6 na combinação (45 pares únicos).</p>
+        <p>Ferramenta interna para gerar análises de compatibilidade entre duas pessoas a partir do número de <strong>Lição de Vida</strong>. Números mestres (11, 22 e 33) são reduzidos automaticamente para 2, 4 e 6 na combinação.</p>
 
         <div class="compat-grid">
           <div class="compat-person-card">
@@ -5489,7 +5489,7 @@ function renderCompatPairsGrid() {
       const isFilled = Boolean(row && String(row.descricao || '').trim());
       if (isFilled) filled++;
       const cls = 'compat-pair-chip' + (isFilled ? ' is-filled' : '') + (key === compatSelectedKey ? ' active' : '');
-      items.push(`<button type="button" class="${cls}" data-compat-pair="${key}" title="Par ${a} + ${b}">${a}+${b}</button>`);
+      items.push(`<button type="button" class="${cls}" data-compat-pair="${key}" title="Par ${a} e ${b}">${a} · ${b}</button>`);
     }
   }
   grid.innerHTML = items.join('');
@@ -5511,7 +5511,7 @@ function selectCompatPair(a, b) {
   const row = compatPairsCache[key];
   if ($('compatEditTitle')) $('compatEditTitle').value = row?.titulo || '';
   if ($('compatEditText')) $('compatEditText').value = row?.descricao || '';
-  if ($('compatEditorStatus')) $('compatEditorStatus').textContent = `Par ${na} + ${nb} selecionado.`;
+  if ($('compatEditorStatus')) $('compatEditorStatus').textContent = `Par ${na} e ${nb} selecionado.`;
   renderCompatPairsGrid();
 }
 
@@ -5614,7 +5614,7 @@ function buildCompatibilityReportMarkup(data) {
   const desc = (pairRow?.descricao || '').trim();
   const bodyHtml = desc
     ? renderMarkdown(desc)
-    : `<p>Ainda não há texto cadastrado para o par <strong>${na} + ${nb}</strong> no Supabase. Cadastre a análise na aba Descrições do painel administrativo.</p>`;
+    : `<p>Ainda não há texto cadastrado para o par <strong>${na} e ${nb}</strong>.</p>`;
 
   const wrapCompatPage = (inner, footerRight) =>
     '<section class="mono-page">' +
@@ -5627,8 +5627,8 @@ function buildCompatibilityReportMarkup(data) {
 
   const coverInner =
     '<section class="mono-page is-cover">' +
-      '<div class="mono-cover-body" style="min-height:220mm;">' +
-        '<p class="mono-cover-top">Estudo de Compatibilidade · Lição de Vida</p>' +
+      '<p style="position:absolute;top:14mm;left:0;right:0;margin:0;text-align:center;font-family:system-ui,-apple-system,\'Segoe UI\',sans-serif;font-size:7.5pt;letter-spacing:0.3em;text-transform:uppercase;color:#9a7038;">Estudo de Compatibilidade · Lição de Vida</p>' +
+      '<div class="mono-cover-body" style="position:absolute;top:24mm;bottom:24mm;left:18mm;right:18mm;display:flex;flex-direction:column;align-items:center;justify-content:center;">' +
         '<svg class="mono-cover-emblem" viewBox="0 0 180 180" aria-hidden="true">' +
           '<circle cx="90" cy="90" r="82" fill="none" stroke="#9a7038" stroke-width="0.9"/>' +
           '<circle cx="68" cy="90" r="36" fill="none" stroke="#14251e" stroke-width="0.9"/>' +
@@ -5652,7 +5652,7 @@ function buildCompatibilityReportMarkup(data) {
   const analysisInner =
     '<div class="mono-flow">' +
       '<div class="mono-chapter-top">' +
-        '<p class="mono-kicker">Combinação ' + escapeHtml(na) + ' + ' + escapeHtml(nb) + '</p>' +
+        '<p class="mono-kicker">Combinação ' + escapeHtml(na) + ' e ' + escapeHtml(nb) + '</p>' +
         '<h2 class="mono-chapter-title">' + escapeHtml(title) + '</h2>' +
         '<div class="mono-diamond-rule"><span></span></div>' +
       '</div>' +
@@ -5665,7 +5665,7 @@ function buildCompatibilityReportMarkup(data) {
 
   return '<div class="mono-report">' +
     coverInner +
-    wrapCompatPage(analysisInner, 'Compatibilidade ' + na + ' + ' + nb) +
+    wrapCompatPage(analysisInner, 'Compatibilidade ' + na + ' e ' + nb) +
   '</div>';
 }
 
@@ -5704,32 +5704,26 @@ $('calcCompatBtn')?.addEventListener('click', async () => {
 
   if (box) {
     const masterNote = (lp1.isMaster || lp2.isMaster)
-      ? '<p style="margin:6px 0 0;font-size:.78rem;color:var(--muted);">Número mestre reduzido automaticamente para a leitura do par ' + na + ' + ' + nb + '.</p>'
+      ? '<p style="margin:6px 0 0;font-size:.78rem;color:var(--muted);">Número mestre reduzido automaticamente para a leitura do par ' + na + ' e ' + nb + '.</p>'
       : '';
     box.innerHTML =
       '<div class="compat-result-head">' +
         '<div class="compat-pair-badges">' +
           '<div class="compat-badge"><small>' + escapeHtml(name1) + '</small><b>' + escapeHtml(lp1.display) + '</b></div>' +
-          '<span class="compat-plus">+</span>' +
+          '<span class="compat-plus">&amp;</span>' +
           '<div class="compat-badge"><small>' + escapeHtml(name2) + '</small><b>' + escapeHtml(lp2.display) + '</b></div>' +
         '</div>' +
-        '<button type="button" class="cta secondary" id="editMatchedCompatPairBtn">Editar par ' + na + '+' + nb + '</button>' +
       '</div>' +
       masterNote +
       '<div class="compat-preview-body">' +
         (pairRow && String(pairRow.descricao || '').trim()
-          ? '<h5>' + escapeHtml(pairRow.titulo || ('Par ' + na + ' + ' + nb)) + '</h5>' + renderMarkdown(pairRow.descricao)
-          : '<p>Ainda não há texto salvo para o par <strong>' + na + ' + ' + nb + '</strong>. Use o botão “Editar par ' + na + '+' + nb + '” para cadastrar no Supabase.</p>') +
+          ? '<h5>' + escapeHtml(pairRow.titulo || ('Par ' + na + ' e ' + nb)) + '</h5>' + renderMarkdown(pairRow.descricao)
+          : '<p>Ainda não há texto salvo para o par <strong>' + na + ' e ' + nb + '</strong>.</p>') +
       '</div>';
     box.hidden = false;
-    $('editMatchedCompatPairBtn')?.addEventListener('click', () => {
-      showAdminSection('descriptions');
-      selectCompatPair(na, nb);
-      setTimeout(() => $('compatEditTitle')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-    });
   }
   if (pdfBtn) pdfBtn.hidden = false;
-  if (status) status.textContent = `Compatibilidade calculada: ${lp1.display} e ${lp2.display} (par ${na} + ${nb}).`;
+  if (status) status.textContent = `Compatibilidade calculada: ${lp1.display} e ${lp2.display}.`;
 });
 
 $('openCompatReportBtn')?.addEventListener('click', () => {
@@ -5757,7 +5751,7 @@ $('saveCompatPairBtn')?.addEventListener('click', async () => {
   const descricao = ($('compatEditText')?.value || '').trim();
   const btn = $('saveCompatPairBtn');
   btn.disabled = true;
-  if (status) status.textContent = `Salvando par ${na} + ${nb}…`;
+  if (status) status.textContent = `Salvando par ${na} e ${nb}…`;
   try {
     const { data, error } = await supabaseClient
       .from(COMPAT_TABLE)
@@ -5777,7 +5771,7 @@ $('saveCompatPairBtn')?.addEventListener('click', async () => {
       lastCompatData.pairRow = data;
       $('calcCompatBtn')?.click();
     }
-    if (status) status.textContent = `Par ${na} + ${nb} salvo no Supabase com sucesso!`;
+    if (status) status.textContent = `Par ${na} e ${nb} salvo no Supabase com sucesso!`;
   } catch (err) {
     if (status) status.textContent = 'Erro ao salvar: ' + (err?.message || err);
   } finally {
