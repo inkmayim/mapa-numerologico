@@ -756,6 +756,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 }
 
 .mono-page {
+  position: relative;
   width: 210mm;
   max-width: 100%;
   min-height: 297mm;
@@ -783,7 +784,10 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   background: transparent;
 }
 .mono-sheet-head,
-.mono-sheet-body,
+.mono-sheet-body {
+  padding: 0;
+  vertical-align: top;
+}
 .mono-sheet-foot {
   padding: 0;
   vertical-align: bottom;
@@ -1484,6 +1488,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   }
   .mono-page.is-cover {
     padding: 40px 20px 36px;
+    min-height: 82vh;
   }
   .mono-print-sheet,
   .mono-print-sheet thead,
