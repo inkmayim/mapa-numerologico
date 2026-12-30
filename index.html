@@ -5457,22 +5457,27 @@ function populateCompatSavedPicks() {
   const pick1 = $('compatPick1');
   const pick2 = $('compatPick2');
   if (!pick1 || !pick2) return;
+  const prev1 = pick1.value;
+  const prev2 = pick2.value;
   const seen = new Set();
   const unique = [];
   for (const m of (savedMapsCache || [])) {
-    const nm = String(m.nome_completo || '').trim();
-    const dt = String(m.data_nascimento || '').trim();
-    if (!nm || !dt) continue;
-    const k = nm.toLowerCase() + '|' + dt;
+    const rawName = String(m.nome_completo || '').trim().replace(/\s+/g, ' ');
+    const dt = String(m.data_nascimento || '').trim().slice(0, 10);
+    if (!rawName || !dt) continue;
+    const normName = rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    const k = normName + '|' + dt;
     if (seen.has(k)) continue;
     seen.add(k);
-    unique.push({ nome: nm, data: dt });
+    unique.push({ nome: rawName.toLocaleUpperCase('pt-BR'), data: dt });
   }
   const optsHtml = '<option value="">— Selecionar mapa salvo —</option>' + unique.map(item =>
     `<option value="${escapeHtml(item.nome)}||${escapeHtml(item.data)}">${escapeHtml(item.nome)} (${escapeHtml(formatBirthDate(item.data))})</option>`
   ).join('');
   pick1.innerHTML = optsHtml;
   pick2.innerHTML = optsHtml;
+  if (prev1) pick1.value = prev1;
+  if (prev2) pick2.value = prev2;
 }
 
 function ensureCompatSelects() {
