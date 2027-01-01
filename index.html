@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#121813">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <title>INKMAYIM | Mapa Numerológico</title>
 <style>
 :root{
@@ -18,8 +18,9 @@
   --pale:#f2ece4;          /* marfim quente para leitura */
   --muted:#b7adb0;         /* apoio neutro-quente */
   --line:rgba(242,236,228,.16);
+  --display:'Antonio',system-ui,sans-serif;
   --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  --sans:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -2393,6 +2394,61 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
   #roda .hyb-nav{margin-top:22px;padding-top:14px}
   #roda .hyb-nav-arrow{padding:8px 14px;font-size:.62rem}
   #roda .hyb-nav-arrow .lbl{display:none}
+}
+
+/* ============ TRIO TIPOGRÁFICO 1 APROVADO (Antonio + DM Sans + Cormorant Garamond) ============ */
+body{font-family:var(--sans)}
+.hero h1,
+.section-head h2,
+#roda .hyb-text-col h3,
+.pillar h3,
+.card h3,
+.step h3,
+.form-card h2,
+.offer-card h3,
+.confirm-dialog h2,
+.privacy-dialog h2{
+  font-family:var(--display);
+  font-weight:300;
+  text-transform:uppercase;
+  letter-spacing:.035em;
+}
+.hero h1{
+  font-size:clamp(3.1rem,6.8vw,5.4rem);
+  line-height:1.22;
+  letter-spacing:.04em;
+}
+.hero h1 .gold{
+  font-style:normal;
+  font-weight:300;
+  color:#f0d49b;
+}
+.section-head h2{
+  font-size:clamp(2.2rem,4.6vw,3.4rem);
+  line-height:1.16;
+}
+.section-head h2 .gold{
+  color:#f0d49b;
+  font-style:normal;
+}
+#roda .hyb-text-col h3{
+  font-size:clamp(1.85rem,3vw,2.45rem);
+  line-height:1.18;
+}
+/* Números em Cormorant Garamond leve e delicada */
+#roda .hyb-tab,
+#roda .hyb-num,
+.result-num,
+.big-num,
+.cycle-num{
+  font-family:var(--serif);
+  font-weight:300;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+/* Rótulo ARQUÉTIPO e contador em Cinzel */
+#roda .hyb-num-label,
+#roda .hyb-counter{
+  font-family:'Cinzel',Georgia,serif;
 }
 </style>
 </head>
