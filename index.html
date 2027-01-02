@@ -3104,6 +3104,26 @@ body:not(.printing-report) #roda .hyb-counter{
   }
 }
 
+
+/* Garante margens corretas na visualização em tela do PDF (ex.: Admin -> Visualizar PDF Comentado) */
+body:not(.printing-report) #screenReportDialog .mono-page,
+body:not(.printing-report) #screenReportDialog .mono-page.is-comentada{
+  padding:20mm 22mm !important;
+  box-sizing:border-box !important;
+}
+body:not(.printing-report) #screenReportDialog .mono-sheet-head .mono-header,
+body:not(.printing-report) #screenReportDialog .mono-sheet-foot .mono-footer,
+body:not(.printing-report) #screenReportDialog .mono-sheet-body{
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+@media (max-width: 720px){
+  body:not(.printing-report) #screenReportDialog .mono-page,
+  body:not(.printing-report) #screenReportDialog .mono-page.is-comentada{
+    padding:22px 20px 26px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3328,7 +3348,7 @@ body:not(.printing-report) #roda .hyb-counter{
         </div>
 
         <div class="copy-row" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-          <button class="cta" id="savePdf" type="button" hidden disabled>Abrir relatório</button>
+          <button class="cta" id="savePdf" type="button" hidden disabled>Salvar PDF</button>
           <button class="cta secondary" id="copy" type="button">Copiar resultados</button>
         </div>
       </div>
@@ -5312,7 +5332,11 @@ $('savePdf')?.addEventListener('click', () => {
   const styles = document.querySelector('style')?.textContent || '';
   lastScreenReportHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHtml(lastReportTitle) + '</title><style>' + styles + '.sr-body{max-width:1020px;margin:0 auto}</style></head><body><div class="sr-body">' + bodyMarkup + '</div></body></html>';
 
-  screenReportDialog.showModal();
+  if ($('printReportPdf')) {
+    $('printReportPdf').click();
+  } else {
+    screenReportDialog.showModal();
+  }
 });
 
 $('closeScreenReport')?.addEventListener('click', () => screenReportDialog.close());
