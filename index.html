@@ -2790,6 +2790,16 @@ body:not(.printing-report) #loadMoreMaps{
     padding:20px 16px!important;
   }
 }
+
+/* Remove espaço ocioso na base de .calc-shell e garante ocultação de campos [hidden] */
+body:not(.printing-report) .calc-shell{padding:28px 26px!important}
+body:not(.printing-report) #error:empty,
+body:not(.printing-report) #mapSaveStatus:empty{display:none!important;min-height:0!important;margin:0!important}
+body:not(.printing-report) .editor-field[hidden]{display:none!important}
+body:not(.printing-report) #adminNoSaveWrap:not(.show){display:none!important}
+@media (max-width:760px){
+  body:not(.printing-report) .calc-shell{padding:22px 18px!important}
+}
 </style>
 </head>
 <body>
@@ -3117,7 +3127,7 @@ body:not(.printing-report) #loadMoreMaps{
         <div id="compatBankSection">
         <hr class="compat-divider">
 
-        <h4>Compatibilidade · Banco dos 45 pares (Supabase)</h4>
+        <h4>Compatibilidade · Banco dos 45 pares</h4>
         <p id="compatPairsSummary">Carregando combinações salvas…</p>
         <div class="compat-pairs-grid" id="compatPairsGrid" aria-label="Selecionar par de Lição de Vida"></div>
 
@@ -3130,7 +3140,7 @@ body:not(.printing-report) #loadMoreMaps{
             <label for="compatEditB">Lição de Vida B (1–9)</label>
             <select id="compatEditB"></select>
           </div>
-          <div class="editor-field full" hidden>
+          <div class="editor-field full" hidden style="display:none!important">
             <label for="compatEditTitle">Título da combinação</label>
             <input id="compatEditTitle" type="text" value="">
           </div>
@@ -3140,7 +3150,7 @@ body:not(.printing-report) #loadMoreMaps{
           </div>
         </div>
         <div class="editor-actions">
-          <button class="cta" id="saveCompatPairBtn" type="button">Salvar par no Supabase</button>
+          <button class="cta" id="saveCompatPairBtn" type="button">Salvar</button>
           <button class="cta secondary" id="clearCompatPairBtn" type="button">Limpar campos</button>
           <button class="cta secondary" id="refreshCompatPairsBtn" type="button">Recarregar banco</button>
         </div>
@@ -3163,7 +3173,6 @@ body:not(.printing-report) #loadMoreMaps{
 
       <section class="saved-maps" id="ordersPanel" hidden>
         <h4>Pedidos · Leitura Comentada</h4>
-        <p>Acompanhamento das compras com <code>sku = 'comentada'</code> registradas no Supabase. Marque como e-mail enviado após a entrega ou cancele em caso de reembolso/desistência.</p>
         <div class="maps-tools">
           <input id="orderSearch" type="search" placeholder="Buscar por nome, e-mail ou ID do pedido">
           <button class="cta secondary" id="refreshOrders" type="button">Atualizar lista</button>
@@ -6813,7 +6822,7 @@ $('saveCompatPairBtn')?.addEventListener('click', async () => {
 $('clearCompatPairBtn')?.addEventListener('click', () => {
   if ($('compatEditTitle')) $('compatEditTitle').value = '';
   if ($('compatEditText')) $('compatEditText').value = '';
-  if ($('compatEditorStatus')) $('compatEditorStatus').textContent = 'Campos limpos (clique em “Salvar par no Supabase” para gravar).';
+  if ($('compatEditorStatus')) $('compatEditorStatus').textContent = 'Campos limpos (clique em “Salvar” para gravar).';
 });
 
 $('refreshCompatPairsBtn')?.addEventListener('click', () => loadCompatPairs(true));
