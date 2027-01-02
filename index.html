@@ -224,7 +224,7 @@ section{padding:78px 0;border-top:1px solid rgba(240,236,228,.10)}
 .glass{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:25px}
 .glass h3{font:400 1.45rem var(--serif);margin:0 0 10px;color:var(--pale)}
 .glass p{margin:0;color:var(--muted);font-size:.94rem}
-.quote{margin:35px auto 0;text-align:center;max-width:760px;font:italic 1.25rem/1.55 var(--serif);color:var(--gold)}
+.quote{margin:35px auto 0;text-align:center;max-width:760px;font:400 1.05rem/1.6 'DM Sans',system-ui,sans-serif;letter-spacing:.01em;color:var(--gold)}
 .quote span{display:block;margin-top:8px;font:normal .85rem/1.4 var(--sans);color:var(--muted)}
 
 /* Roda dos números */
@@ -232,7 +232,7 @@ section{padding:78px 0;border-top:1px solid rgba(240,236,228,.10)}
 .wheel{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,rgba(203,183,141,.07),transparent 63%)}
 .wheel:before,.wheel:after{content:"";position:absolute;inset:9%;border:1px solid var(--line);border-radius:50%;transform:rotate(45deg)}
 .wheel:after{inset:20%;border-style:dashed;transform:rotate(-20deg)}
-.wheel-center{position:absolute;z-index:1;text-align:center;color:var(--muted);font:italic .85rem var(--serif);pointer-events:none}
+.wheel-center{position:absolute;z-index:1;text-align:center;color:var(--muted);font:400 .85rem 'DM Sans',system-ui,sans-serif;pointer-events:none}
 .num-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--deep);color:var(--pale);z-index:2;font:1.2rem var(--serif);transition:.25s}
 .num-btn:hover,.num-btn[aria-pressed=true]{background:var(--gold);color:#121a17;border-color:var(--gold);box-shadow:0 0 24px rgba(203,183,141,.26);transform:translate(-50%,-50%) scale(1.12)}
 .num-info{min-height:210px}
@@ -336,7 +336,7 @@ dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
 
 dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .meaning-modal h2{font:400 1.65rem/1.2 var(--serif);color:var(--gold);margin:0 38px 8px 0}
-.meaning-modal .meaning-subtitle{color:var(--pale);font:italic 1.05rem var(--serif);margin:0 0 18px}
+.meaning-modal .meaning-subtitle{color:var(--pale);font:400 .98rem/1.5 'DM Sans',system-ui,sans-serif;margin:0 0 18px}
 .meaning-modal p{color:var(--muted);margin:0 0 18px}
 .meaning-modal .meaning-calc{border-top:1px solid var(--line);padding-top:15px;font-size:.9rem}
 .meaning-modal .meaning-calc strong{color:var(--gold)}
@@ -626,7 +626,7 @@ dialog.meaning-modal{width:min(520px,calc(100% - 32px));padding:30px}
 .reading-card + .reading-card{margin-top:12px}
 .reading-card.master-reading{border-color:rgba(203,183,141,.55);background:rgba(203,183,141,.06)}
 .reading-card h5{font:400 1.3rem var(--serif);color:var(--gold);margin:0 0 4px}
-.reading-card .reading-subtitle{font:italic 1rem var(--serif);color:var(--pale);margin:0 0 16px}
+.reading-card .reading-subtitle{font:400 .95rem/1.5 'DM Sans',system-ui,sans-serif;color:var(--pale);margin:0 0 16px}
 .reading-card .reading-number{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .reading-card .reading-note{color:var(--muted);font-size:.82rem;line-height:1.6;margin:0}
 .reading-excerpt{color:var(--pale);font-size:.92rem;line-height:1.65;margin:0}
@@ -2800,6 +2800,310 @@ body:not(.printing-report) #adminNoSaveWrap:not(.show){display:none!important}
 @media (max-width:760px){
   body:not(.printing-report) .calc-shell{padding:22px 18px!important}
 }
+
+/* === #roda · Mandala Estrela de 9 Pontas (fineline, sem brilho, responsivo) === */
+body:not(.printing-report) #roda .hyb-ruler{
+  position:relative !important;
+  display:grid !important;
+  grid-template-columns:repeat(9, minmax(0, 1fr)) !important;
+  gap:0 !important;
+  max-width:920px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(242,236,228,.14) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  user-select:none;
+}
+body:not(.printing-report) #roda .hyb-tab{
+  position:relative !important;
+  appearance:none !important;
+  border:0 !important;
+  background:transparent !important;
+  cursor:pointer !important;
+  padding:14px 0 18px !important;
+  font-family:var(--num) !important;
+  font-variant-numeric:lining-nums tabular-nums !important;
+  font-size:21px !important;
+  font-weight:400 !important;
+  line-height:1 !important;
+  color:rgba(183,173,176,.52) !important;
+  transition:color .25s ease !important;
+  box-shadow:none !important;
+}
+body:not(.printing-report) #roda .hyb-tab:hover{
+  color:var(--pale) !important;
+}
+body:not(.printing-report) #roda .hyb-tab.active{
+  color:#f0d49b !important;
+}
+body:not(.printing-report) #roda .hyb-tab::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:7px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#f0d49b;
+  opacity:0;
+  transform:translateX(-50%) scale(.4);
+  transition:opacity .25s ease, transform .25s ease;
+}
+body:not(.printing-report) #roda .hyb-tab.active::after{
+  opacity:1;
+  transform:translateX(-50%) scale(1);
+}
+body:not(.printing-report) #roda .hyb-ind{
+  position:absolute !important;
+  bottom:-1px !important;
+  left:0 !important;
+  height:1.5px !important;
+  background:linear-gradient(90deg, transparent, #f0d49b 24%, #f0d49b 76%, transparent) !important;
+  box-shadow:none !important;
+  transition:transform .38s cubic-bezier(.22,.8,.26,1), width .38s cubic-bezier(.22,.8,.26,1) !important;
+  pointer-events:none !important;
+}
+
+body:not(.printing-report) #roda .hyb-stage{
+  position:relative !important;
+  max-width:920px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+body:not(.printing-report) #roda .hyb-content.mandala-stage{
+  position:relative !important;
+  display:grid !important;
+  grid-template-columns:256px minmax(0, 1fr) !important;
+  gap:0 52px !important;
+  align-items:center !important;
+  padding:48px 12px 44px !important;
+  min-height:336px !important;
+  transition:opacity .22s ease, transform .26s ease !important;
+}
+body:not(.printing-report) #roda .hyb-content.mandala-stage.is-switching{
+  opacity:0 !important;
+  transform:translateY(6px) !important;
+}
+body:not(.printing-report) #roda .mandala-col{
+  position:relative !important;
+  width:248px !important;
+  height:248px !important;
+  margin:0 auto !important;
+  display:grid !important;
+  place-items:center !important;
+}
+body:not(.printing-report) #roda .mandala-svg{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  pointer-events:none !important;
+  transition:transform .85s cubic-bezier(.22,.8,.26,1) !important;
+}
+body:not(.printing-report) #roda .mandala-num{
+  position:relative !important;
+  z-index:1 !important;
+  font-family:var(--num) !important;
+  font-variant-numeric:lining-nums tabular-nums !important;
+  font-weight:400 !important;
+  font-size:96px !important;
+  line-height:1 !important;
+  letter-spacing:-.02em !important;
+  color:rgba(240,212,155,.92) !important;
+}
+
+body:not(.printing-report) #roda .wm-content{
+  position:relative !important;
+  z-index:1 !important;
+  margin:0 !important;
+  padding:0 !important;
+  max-width:560px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:14px !important;
+}
+body:not(.printing-report) #roda .wm-title{
+  margin:0 !important;
+  font-family:'Antonio',sans-serif !important;
+  font-weight:300 !important;
+  text-transform:uppercase !important;
+  font-size:clamp(30px, 3.6vw, 42px) !important;
+  line-height:1.14 !important;
+  letter-spacing:.02em !important;
+  color:var(--pale) !important;
+}
+body:not(.printing-report) #roda .wm-desc{
+  margin:2px 0 0 !important;
+  font-family:'DM Sans',system-ui,sans-serif !important;
+  font-size:15.5px !important;
+  line-height:1.76 !important;
+  color:rgba(242,236,228,.84) !important;
+}
+body:not(.printing-report) #roda .wm-keys{
+  position:relative !important;
+  margin:8px 0 0 !important;
+  padding-top:15px !important;
+  font-family:'DM Sans',system-ui,sans-serif !important;
+  font-style:normal !important;
+  font-weight:400 !important;
+  font-size:13.5px !important;
+  letter-spacing:.025em !important;
+  line-height:1.7 !important;
+  color:#e8c98a !important;
+}
+body:not(.printing-report) #roda .wm-keys::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:0;
+  width:min(100%, 400px);
+  height:1px;
+  background:linear-gradient(90deg, rgba(201,155,78,.42) 0%, rgba(201,155,78,.1) 65%, transparent 100%);
+}
+body:not(.printing-report) #roda .wm-foot{
+  margin:2px 0 0 !important;
+  font-size:12px !important;
+  line-height:1.55 !important;
+  color:rgba(183,173,176,.58) !important;
+}
+
+body:not(.printing-report) #roda .hyb-nav{
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  margin-top:0 !important;
+  padding:18px 0 0 !important;
+  border:0 !important;
+  border-top:1px solid rgba(242,236,228,.1) !important;
+  background:transparent !important;
+}
+body:not(.printing-report) #roda .hyb-nav::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:-1px;
+  height:1px;
+  width:var(--wm-progress, 11.11%);
+  background:linear-gradient(90deg, rgba(201,155,78,.15), rgba(240,212,155,.68));
+  transition:width .42s cubic-bezier(.22,.8,.26,1);
+  pointer-events:none;
+}
+body:not(.printing-report) #roda .hyb-nav-arrow{
+  appearance:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  padding:6px 2px !important;
+  font-family:'Cinzel',Georgia,serif !important;
+  font-size:11px !important;
+  letter-spacing:.2em !important;
+  text-transform:uppercase !important;
+  color:var(--muted) !important;
+  cursor:pointer !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  box-shadow:none !important;
+  transition:color .2s ease !important;
+}
+body:not(.printing-report) #roda .hyb-nav-arrow:hover{
+  color:#f0d49b !important;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+body:not(.printing-report) #roda .hyb-nav-arrow .arrow{
+  font-family:'DM Sans',system-ui,sans-serif !important;
+  font-size:14px !important;
+  letter-spacing:0 !important;
+  color:var(--gold) !important;
+}
+body:not(.printing-report) #roda .hyb-counter{
+  font-family:'Cinzel',Georgia,serif !important;
+  font-size:11px !important;
+  letter-spacing:.22em !important;
+  color:rgba(183,173,176,.62) !important;
+}
+
+/* Tablet */
+@media (max-width: 820px){
+  body:not(.printing-report) #roda .hyb-content.mandala-stage{
+    grid-template-columns:196px minmax(0, 1fr) !important;
+    gap:0 32px !important;
+    padding:40px 4px 34px !important;
+    min-height:260px !important;
+  }
+  body:not(.printing-report) #roda .mandala-col{
+    width:190px !important;
+    height:190px !important;
+  }
+  body:not(.printing-report) #roda .mandala-num{
+    font-size:74px !important;
+  }
+}
+
+/* Celular */
+@media (max-width: 520px){
+  body:not(.printing-report) #roda .hyb-tab{
+    font-size:18px !important;
+    padding:12px 0 15px !important;
+  }
+  body:not(.printing-report) #roda .hyb-tab::after{
+    bottom:5px;
+  }
+  body:not(.printing-report) #roda .hyb-content.mandala-stage{
+    grid-template-columns:1fr !important;
+    gap:24px !important;
+    padding:30px 0 26px !important;
+    min-height:0 !important;
+    justify-items:center !important;
+  }
+  body:not(.printing-report) #roda .mandala-col{
+    width:170px !important;
+    height:170px !important;
+  }
+  body:not(.printing-report) #roda .mandala-num{
+    font-size:66px !important;
+  }
+  body:not(.printing-report) #roda .wm-content{
+    width:100% !important;
+    max-width:100% !important;
+  }
+  body:not(.printing-report) #roda .wm-title{
+    font-size:28px !important;
+    text-align:center !important;
+  }
+  body:not(.printing-report) #roda .wm-desc{
+    font-size:14px !important;
+    line-height:1.68 !important;
+  }
+  body:not(.printing-report) #roda .wm-keys{
+    font-size:12.5px !important;
+    line-height:1.65 !important;
+    padding-top:14px !important;
+  }
+  body:not(.printing-report) #roda .hyb-nav{
+    padding-top:14px !important;
+  }
+  body:not(.printing-report) #roda .hyb-nav-arrow{
+    font-size:10px !important;
+    letter-spacing:.16em !important;
+    gap:7px !important;
+  }
+  body:not(.printing-report) #roda .hyb-counter{
+    font-size:10px !important;
+    letter-spacing:.18em !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2866,32 +3170,23 @@ body:not(.printing-report) #adminNoSaveWrap:not(.show){display:none!important}
     </div>
 
     <div class="hyb-stage">
-      <span class="hyb-corner tl" aria-hidden="true"></span>
-      <span class="hyb-corner tr" aria-hidden="true"></span>
-      <span class="hyb-corner bl" aria-hidden="true"></span>
-      <span class="hyb-corner br" aria-hidden="true"></span>
-      <div class="hyb-dust-static" aria-hidden="true"></div>
-      <canvas id="stageDustCanvas" aria-hidden="true"></canvas>
-
-      <div class="hyb-content" id="hybContent" aria-live="polite">
-        <div class="hyb-num-col">
-          <div class="hyb-num-glow" aria-hidden="true"></div>
-          <div class="hyb-rays" aria-hidden="true"><svg viewBox="0 0 310 310"><line x1="211.0" y1="155.0" x2="303.0" y2="155.0" stroke="rgba(240,212,155,0.42)" stroke-width="0.85" stroke-linecap="round"/><line x1="210.1" y1="164.7" x2="271.2" y2="175.5" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="207.6" y1="174.2" x2="294.1" y2="205.6" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="203.5" y1="183.0" x2="257.2" y2="214.0" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="197.9" y1="191.0" x2="268.4" y2="250.1" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="191.0" y1="197.9" x2="230.8" y2="245.4" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="183.0" y1="203.5" x2="229.0" y2="283.2" stroke="rgba(240,212,155,0.42)" stroke-width="0.85" stroke-linecap="round"/><line x1="174.2" y1="207.6" x2="195.4" y2="265.9" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="164.7" y1="210.1" x2="180.7" y2="300.8" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="155.0" y1="211.0" x2="155.0" y2="273.0" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="145.3" y1="210.1" x2="129.3" y2="300.8" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="135.8" y1="207.6" x2="114.6" y2="265.9" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="127.0" y1="203.5" x2="81.0" y2="283.2" stroke="rgba(240,212,155,0.42)" stroke-width="0.85" stroke-linecap="round"/><line x1="119.0" y1="197.9" x2="79.2" y2="245.4" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="112.1" y1="191.0" x2="41.6" y2="250.1" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="106.5" y1="183.0" x2="52.8" y2="214.0" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="102.4" y1="174.2" x2="15.9" y2="205.6" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="99.9" y1="164.7" x2="38.8" y2="175.5" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="99.0" y1="155.0" x2="7.0" y2="155.0" stroke="rgba(240,212,155,0.42)" stroke-width="0.85" stroke-linecap="round"/><line x1="99.9" y1="145.3" x2="38.8" y2="134.5" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="102.4" y1="135.8" x2="15.9" y2="104.4" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="106.5" y1="127.0" x2="52.8" y2="96.0" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="112.1" y1="119.0" x2="41.6" y2="59.9" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="119.0" y1="112.1" x2="79.2" y2="64.6" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="127.0" y1="106.5" x2="81.0" y2="26.8" stroke="rgba(240,212,155,0.42)" stroke-width="0.85" stroke-linecap="round"/><line x1="135.8" y1="102.4" x2="114.6" y2="44.1" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="145.3" y1="99.9" x2="129.3" y2="9.2" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="155.0" y1="99.0" x2="155.0" y2="37.0" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="164.7" y1="99.9" x2="180.7" y2="9.2" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="174.2" y1="102.4" x2="195.4" y2="44.1" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="183.0" y1="106.5" x2="229.0" y2="26.8" stroke="rgba(240,212,155,0.42)" stroke-width="0.85" stroke-linecap="round"/><line x1="191.0" y1="112.1" x2="230.8" y2="64.6" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="197.9" y1="119.0" x2="268.4" y2="59.9" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="203.5" y1="127.0" x2="257.2" y2="96.0" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/><line x1="207.6" y1="135.8" x2="294.1" y2="104.4" stroke="rgba(240,212,155,0.42)" stroke-width="0.55" stroke-linecap="round"/><line x1="210.1" y1="145.3" x2="271.2" y2="134.5" stroke="rgba(240,212,155,0.19)" stroke-width="0.55" stroke-linecap="round"/></svg></div>
-          <div class="hyb-num" id="wheelNum">1</div>
-          <div class="hyb-num-label">Arquétipo</div>
+      <div class="hyb-content mandala-stage" id="hybContent" aria-live="polite">
+        <div class="mandala-col">
+          <svg class="mandala-svg" id="wheelMandalaSvg" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          <div class="mandala-num" id="wheelNum">1</div>
         </div>
-        <div class="hyb-text-col">
-          <h3 id="wheelTitle">A centelha da individualidade</h3>
-          <p class="hyb-body" id="wheelText"></p>
-          <div class="hyb-kw-chips" id="wheelKeywords"></div>
-          <p class="hyb-sym-note">Leitura simbólica: as descrições são referências para reflexão, não definições fixas da pessoa.</p>
+        <div class="wm-content">
+          <h3 class="wm-title" id="wheelTitle">A centelha da individualidade</h3>
+          <p class="wm-desc" id="wheelText"></p>
+          <div class="wm-keys" id="wheelKeywords"></div>
+          <p class="wm-foot">Leitura simbólica: as descrições são referências para reflexão, não definições fixas da pessoa.</p>
         </div>
       </div>
 
       <div class="hyb-nav">
-        <button type="button" class="hyb-nav-arrow" id="hybPrev">← <span class="lbl">Anterior</span></button>
+        <button type="button" class="hyb-nav-arrow" id="hybPrev"><span class="arrow">←</span> <span class="lbl">Anterior</span></button>
         <span class="hyb-counter" id="hybCounter">1 / 9</span>
-        <button type="button" class="hyb-nav-arrow" id="hybNext"><span class="lbl">Próximo</span> →</button>
+        <button type="button" class="hyb-nav-arrow" id="hybNext"><span class="lbl">Próximo</span> <span class="arrow">→</span></button>
       </div>
     </div>
   </section>
@@ -7126,6 +7421,35 @@ const hybRuler = document.getElementById('hybRuler');
 const hybInd = document.getElementById('hybInd');
 const hybContent = document.getElementById('hybContent');
 
+(function buildWheelMandala9(){
+  const svg = document.getElementById('wheelMandalaSvg');
+  if (!svg) return;
+  const cx = 130, cy = 130, rOut = 110;
+  let out = '<circle cx="' + cx + '" cy="' + cy + '" r="118" stroke="rgba(201,155,78,0.16)" stroke-width="0.6" />';
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" stroke="rgba(201,155,78,0.32)" stroke-width="0.7" />';
+  const pts = [];
+  for (let i = 0; i < 9; i++) {
+    const a = (-90 + i * 40) * Math.PI / 180;
+    pts.push([cx + rOut * Math.cos(a), cy + rOut * Math.sin(a)]);
+  }
+  const poly = (step, opacity, w) => {
+    let d = '';
+    for (let i = 0; i < 9; i++) {
+      const p1 = pts[i], p2 = pts[(i + step) % 9];
+      d += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="rgba(201,155,78,' + opacity + ')" stroke-width="' + w + '" />';
+    }
+    return d;
+  };
+  out += poly(3, 0.24, 0.62);
+  out += poly(2, 0.14, 0.55);
+  for (let i = 0; i < 9; i++) {
+    out += '<circle cx="' + pts[i][0].toFixed(1) + '" cy="' + pts[i][1].toFixed(1) + '" r="1.9" fill="rgba(240,212,155,0.55)" />';
+  }
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="58" fill="var(--night, #150c12)" stroke="rgba(201,155,78,0.20)" stroke-width="0.6" />';
+  svg.innerHTML = out;
+})();
+
+
 function updateHybInd() {
   if (!hybRuler || !hybInd) return;
   const tab = hybRuler.querySelector('.hyb-tab[data-num="' + activeWheelNum + '"]');
@@ -7145,7 +7469,7 @@ function renderWheelMeaning(n) {
   $('wheelText').textContent = m.text;
   const kwEl = $('wheelKeywords');
   if (kwEl) {
-    kwEl.innerHTML = m.keys.split(' · ').map(k => '<span class="hyb-kw-chip">' + k.trim() + '</span>').join('');
+    kwEl.textContent = m.keys;
   }
   const cEl = $('hybCounter');
   if (cEl) cEl.textContent = n + ' / 9';
@@ -7153,6 +7477,10 @@ function renderWheelMeaning(n) {
 
 function showMeaning(n, instant) {
   activeWheelNum = n;
+  const _navEl = document.querySelector('#roda .hyb-nav');
+  if (_navEl) _navEl.style.setProperty('--wm-progress', ((n / 9) * 100).toFixed(2) + '%');
+  const _mSvg = document.getElementById('wheelMandalaSvg');
+  if (_mSvg) _mSvg.style.transform = 'rotate(' + ((n - 1) * 40) + 'deg)';
   if (hybRuler) {
     hybRuler.querySelectorAll('.hyb-tab').forEach(b => {
       const on = Number(b.dataset.num) === n;
