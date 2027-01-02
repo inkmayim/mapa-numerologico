@@ -2732,6 +2732,64 @@ body:not(.printing-report) .section-head p{
 @media (max-width:760px){
   :root{--sec-pad:46px}
 }
+
+/* ============ ESPAÇAMENTOS DOS PAINÉIS ADMINISTRATIVOS & ARQUIVO DE MAPAS ============ */
+body:not(.printing-report) .saved-maps,
+body:not(.printing-report) .description-editor,
+body:not(.printing-report) .compat-panel{
+  padding:28px 26px!important;
+}
+body:not(.printing-report) .saved-maps h4{
+  margin:0 0 6px;
+}
+body:not(.printing-report) .saved-maps > p{
+  margin:0 0 18px;
+  line-height:1.5;
+}
+body:not(.printing-report) .maps-tools{
+  gap:12px;
+  margin:0 0 12px;
+  align-items:center;
+}
+body:not(.printing-report) .maps-tools input{
+  min-height:46px;
+}
+body:not(.printing-report) .maps-tools .cta{
+  min-height:46px;
+  margin-top:0;
+}
+body:not(.printing-report) .maps-status{
+  margin:0 0 16px;
+  line-height:1.45;
+}
+body:not(.printing-report) .saved-map-item,
+body:not(.printing-report) .saved-map-card{
+  padding:20px;
+  margin-bottom:16px;
+}
+body:not(.printing-report) .saved-map-results{
+  gap:10px;
+  margin:14px 0;
+}
+body:not(.printing-report) .saved-map-history{
+  margin:14px 0;
+  padding:14px 16px;
+}
+body:not(.printing-report) .saved-map-actions{
+  margin-top:14px;
+  padding-top:14px;
+  gap:10px;
+}
+body:not(.printing-report) #loadMoreMaps{
+  margin:20px auto 10px;
+}
+@media (max-width:760px){
+  body:not(.printing-report) .saved-maps,
+  body:not(.printing-report) .description-editor,
+  body:not(.printing-report) .compat-panel{
+    padding:20px 16px!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3072,9 +3130,9 @@ body:not(.printing-report) .section-head p{
             <label for="compatEditB">Lição de Vida B (1–9)</label>
             <select id="compatEditB"></select>
           </div>
-          <div class="editor-field full">
+          <div class="editor-field full" hidden>
             <label for="compatEditTitle">Título da combinação</label>
-            <input id="compatEditTitle" type="text" placeholder="Ex.: A Faísca e a Raiz">
+            <input id="compatEditTitle" type="text" value="">
           </div>
           <div class="editor-field full">
             <label for="compatEditText">Análise da combinação (suporta Markdown básico)</label>
@@ -4450,7 +4508,7 @@ async function calculate(options = {}) {
     if (saved === 'skipped') {
       // já informado acima
     } else if (saved === true) {
-      saveStatus.textContent = 'Mapa registrado no histórico permanente do INKMAYIM.';
+      saveStatus.textContent = '';
     } else if (saved === 'duplicate_blocked') {
       saveStatus.textContent = 'Mapa calculado. Para salvar cada recálculo no histórico, remova a restrição UNIQUE da tabela no Supabase.';
     } else {
@@ -5962,6 +6020,13 @@ function renderOrders() {
       actions.append(refundBtn);
     }
 
+    const deleteOrderBtn = document.createElement('button');
+    deleteOrderBtn.type = 'button';
+    deleteOrderBtn.className = 'cta secondary danger-btn';
+    deleteOrderBtn.textContent = 'Apagar registro';
+    deleteOrderBtn.addEventListener('click', () => deleteOrderRecord(order, deleteOrderBtn));
+    actions.append(deleteOrderBtn);
+
     const hint = document.createElement('div');
     hint.className = 'order-sent-hint';
     if (stNorm === 'cancelado') {
@@ -6248,6 +6313,40 @@ $('generateComentadaPdfBtn')?.addEventListener('click', async () => {
 
   screenReportDialog.showModal();
 });
+
+async function deleteOrderRecord(order, btn) {
+  if (!order || order.id == null) return;
+  const nome = String(order.nome_completo || 'este pedido').trim();
+  const ok = confirm(`Apagar permanentemente o registro de "${nome}"?\n\nEssa ação remove o pedido do banco de dados e não pode ser desfeita.`);
+  if (!ok) return;
+  const statusEl = $('ordersStatus');
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = 'Apagando registro…';
+  try {
+    const { error } = await supabaseClient
+      .from('entregas_relatorio')
+      .delete()
+      .eq('id', order.id);
+    if (error) {
+      if (statusEl) statusEl.textContent = 'Não foi possível apagar o registro (' + error.message + '). Verifique a permissão DELETE em entregas_relatorio no Supabase.';
+      if (btn) btn.disabled = false;
+      return;
+    }
+    ordersCache = (ordersCache || []).filter(o => o.id !== order.id);
+    const countAtivos = ordersCache.filter(o => normalizeOrderStatus(o) === 'ativo').length;
+    const countEnviados = ordersCache.filter(o => normalizeOrderStatus(o) === 'enviado').length;
+    const countConcluidos = ordersCache.filter(o => normalizeOrderStatus(o) === 'concluido').length;
+    const countCancelados = ordersCache.filter(o => normalizeOrderStatus(o) === 'cancelado').length;
+    updateOrdersBadge(countAtivos);
+    if (statusEl) {
+      statusEl.textContent = `Registro apagado. ${ordersCache.length} pedido(s) — ${countAtivos} pendente(s), ${countEnviados} enviado(s), ${countConcluidos} concluído(s), ${countCancelados} cancelado(s).`;
+    }
+    renderOrders();
+  } catch (err) {
+    if (statusEl) statusEl.textContent = 'Erro ao apagar registro: ' + (err?.message || err);
+    if (btn) btn.disabled = false;
+  }
+}
 
 let ordersBadgeTimer = null;
 
